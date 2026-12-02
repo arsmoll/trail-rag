@@ -166,6 +166,8 @@ def build(docs: list, parent_size: int | None = None, child_size: int | None = N
         for section in doc.sections:
             if not section.content.strip():
                 continue
+            if any(ex in section.heading for ex in cfg.index_exclude_sections):
+                continue
             for ptext, ctexts in chunk_section(section, parent_size, child_size, overlap):
                 meta = doc.meta.to_dict()
                 pid += 1
@@ -173,9 +175,12 @@ def build(docs: list, parent_size: int | None = None, child_size: int | None = N
                                       content=ptext, token_count=count_tokens(ptext), meta=meta))
                 for ctext in ctexts:
                     cid += 1
-                    children.append(Child(local_id=cid, parent_local_id=pid, doc_id=doc.id,
-                                          section_path=section.path, content=ctext,
-                                          token_count=count_tokens(ctext), meta=meta))
+                    head = section.path.split("/")[-1]
+                    children.append(Child(
+                        local_id=cid, parent_local_id=pid, doc_id=doc.id,
+                        section_path=section.path, content=ctext,
+                        token_count=count_tokens(ctext), meta=meta,
+                        embed_text=f"{doc.title}｜{head}\n{ctext}"))
     return parents, children
 
 

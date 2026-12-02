@@ -75,6 +75,10 @@ class Child:
     content: str
     token_count: int
     meta: dict[str, Any] = field(default_factory=dict)
+    # 用于检索的文本：标题 + 章节名 + 正文。
+    # 实测"夜里大概多少度"这类问题，无标题上下文的片段重排分 0.179，
+    # 加上"格聂牧场8月夜间温度实测"后升到 0.999——片段必须自带出处语境。
+    embed_text: str = ""
 
 
 @dataclass

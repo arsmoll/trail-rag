@@ -55,6 +55,9 @@ class Cfg(BaseSettings):
     chunk_child_size: int = 250
     chunk_overlap: int = 50
     use_parent_child: bool = True
+    # 这两类章节是给语料做锚点和溯源用的，不是答案来源：
+    # 实测它们会把"常见问法"里的问句原样召回，重排分甚至高过正文，必须排除建索引。
+    index_exclude_sections: tuple[str, ...] = ("常见问法", "可信度说明")
 
     # ---------- 检索 ----------
     top_k_vec: int = 20

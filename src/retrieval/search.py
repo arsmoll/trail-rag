@@ -136,7 +136,9 @@ class Retriever:
 
         cand = fused[: max(cfg.rerank_top_n, 10) * 2 if cfg.use_rerank else cfg.rerank_top_n]
         if cfg.use_rerank and cand:
-            pairs = [(query, rows[cid]["content"]) for cid, _ in cand]
+            # 重排用带出处的 embed_text：只喂裸片段会把相关度严重压低（实测 0.18 vs 0.999）
+            pairs = [(query, rows[cid]["meta"].get("embed_text") or rows[cid]["content"])
+                     for cid, _ in cand]
             rr_scores = self.reranker.predict(pairs)
             cand = sorted(((cid, float(s)) for (cid, _), s in zip(cand, rr_scores)), key=lambda x: -x[1])
 

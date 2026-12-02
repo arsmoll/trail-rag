@@ -48,6 +48,7 @@ def _rebuild_tables(conn, parents: list[dict], children: list[dict], vecs) -> di
         for c, v in zip(children, vecs):
             meta = dict(c["meta"])
             meta["section_path"] = c["section_path"]
+            meta["embed_text"] = c.get("embed_text") or c["content"]
             rows.append((pid_map[c["parent_local_id"]], c["doc_id"], c["content"],
                          c["token_count"], v.tolist(), json.dumps(meta, ensure_ascii=False)))
         cur.executemany(
@@ -58,7 +59,7 @@ def _rebuild_tables(conn, parents: list[dict], children: list[dict], vecs) -> di
 
 
 def _build_bm25(children: list[dict], chunk_db_ids: list[int]) -> dict:
-    toks = [list(jieba.cut(c["content"])) for c in children]
+    toks = [list(jieba.cut(c.get("embed_text") or c["content"])) for c in children]
     bm25 = BM25Okapi(toks)
     return {"chunk_ids": chunk_db_ids, "tokens": toks, "model": bm25}
 
@@ -91,7 +92,7 @@ def _load_gear_specs(conn) -> int:
 def build() -> dict:
     parents, children = _load_chunks()
     embedder = Embedder()
-    texts = [c["content"] for c in children]
+    texts = [c.get("embed_text") or c["content"] for c in children]
     print(f"[embed] {embedder.model_name} on {embedder.device}，{len(texts)} 个子块…")
     vecs = embedder.encode_documents(texts)
 
