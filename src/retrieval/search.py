@@ -44,12 +44,14 @@ class Retriever:
     @property
     def reranker(self):
         if self._reranker is None:
-            from sentence_transformers import CrossEncoder
+            from src.retrieval.rerank import Reranker
 
             local = self.cfg.data_dir / "models" / self.cfg.rerank_model.split("/")[-1]
             source = str(local) if local.exists() else self.cfg.rerank_model
             device = "cpu" if self.cfg.rerank_device == "auto" else self.cfg.rerank_device
-            self._reranker = CrossEncoder(source, device=device, max_length=512)
+            self._reranker = Reranker(source, device=device,
+                                      max_length=self.cfg.rerank_max_length,
+                                      batch_size=self.cfg.rerank_batch)
         return self._reranker
 
     # ---------- 过滤 ----------
@@ -134,7 +136,7 @@ class Retriever:
         if flt and flt.get("season"):
             fused = [(cid, s) for cid, s in fused if self._season_ok(rows[cid]["meta"], flt["season"])]
 
-        cand = fused[: max(cfg.rerank_top_n, 10) * 2 if cfg.use_rerank else cfg.rerank_top_n]
+        cand = fused[: cfg.rerank_pool] if cfg.use_rerank else fused[: cfg.rerank_top_n]
         if cfg.use_rerank and cand:
             # 重排用带出处的 embed_text：只喂裸片段会把相关度严重压低（实测 0.18 vs 0.999）
             pairs = [(query, rows[cid]["meta"].get("embed_text") or rows[cid]["content"])
@@ -158,16 +160,26 @@ class Retriever:
 
 
 def guard(hits: list[Hit], top_score: float, cfg: Cfg | None = None) -> tuple[bool, str]:
-    """检索阶段的硬闸门：任一条件不过就直接拒答，不劳模型编。"""
+    """检索阶段的硬闸门：向量分或重排分不过线就直接拒，不劳模型编。
+
+    两道线各管一件事：向量分是"语料里有没有这个话题"，
+    重排分是"最相关的那篇到底有多相关"。
+
+    为什么重排线只要 0.08（而不是 0.30）：实测跨路线比较题（"三条线睡袋余量差在哪"）
+    的 top 重排分天然只有 0.03–0.27——证据摊在几篇里，单篇自然不会高。原来一条 0.30
+    把 24 条 multi_hop 误拒了 11 条。把重排线压到 0.08 后单靠"向量线 0.35 + 重排线 0.08"
+    就能区分：越界题向量分 0.00–0.41 全被第一道线拦住（"推荐几部电影"0.349、
+    四姑娘山 0.490 但重排 0.053 被第二道拦住），不必再为一个题型造特例分支。
+    """
     cfg = cfg or default_cfg
     if not cfg.use_guard:
         return False, ""
-    if top_score < cfg.refuse_threshold:
-        return True, f"向量分 {top_score:.3f} < {cfg.refuse_threshold}"
-    if cfg.use_rerank and hits and hits[0].rerank_score < cfg.rerank_threshold:
-        return True, f"重排分 {hits[0].rerank_score:.3f} < {cfg.rerank_threshold}"
     if not hits:
         return True, "无召回结果"
+    if top_score < cfg.refuse_threshold:
+        return True, f"向量分 {top_score:.3f} < {cfg.refuse_threshold}"
+    if cfg.use_rerank and hits[0].rerank_score < cfg.rerank_threshold:
+        return True, f"重排分 {hits[0].rerank_score:.3f} < {cfg.rerank_threshold}"
     return False, ""
 
 
@@ -187,5 +199,5 @@ if __name__ == "__main__":
     for h in hits:
         print(f"  {h.doc_id:14s} vec={h.vec_score:.3f} bm25={h.bm25_score:.2f} "
               f"rrf={h.rrf_score:.4f} rerank={h.rerank_score:.3f} | {h.text[:40]}")
-    refuse, why = guard(hits, top)
+    refuse, why = guard(hits, top, cfg)
     print("拒答？", refuse, why)

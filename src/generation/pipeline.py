@@ -71,12 +71,14 @@ def answer_question(question: str, flt: dict | None = None, cfg: Cfg | None = No
     if report and report.fail_ratio > cfg.guard_fail_ratio:
         degraded = prompt.degrade_answer(hits, report)
         degraded.evidence = ans.evidence
+        degraded.citations = report.citations
         if trace:
             _append_trace(question, hits, degraded, report.citations,
                           {"total": int((time.time() - t0) * 1000)}, "校验失败率过高，已降级")
         return degraded
 
     if report:
+        ans.citations = report.citations
         ans.confidence = "high" if (report.failed == 0 and report.weak == 0) else "medium"
     if trace:
         _append_trace(question, hits, ans, report.citations if report else [],

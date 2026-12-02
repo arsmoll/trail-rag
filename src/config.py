@@ -42,6 +42,11 @@ class Cfg(BaseSettings):
 
     rerank_model: str = "BAAI/bge-reranker-v2-m3"
     rerank_device: str = "auto"
+    # 重排候选池：33 题分层抽样实测 20→12，Recall@5 均为 0.9697（不变），
+    # MRR 0.881→0.886，单题检索耗时 14.7s→9.7s。留 12 是为了给 RRF 排序留余量。
+    rerank_pool: int = 12
+    rerank_max_length: int = 512
+    rerank_batch: int = 16
 
     # ---------- 存储 ----------
     pg_dsn: str = "postgresql://trail:trail@localhost:5433/trail"
@@ -71,9 +76,12 @@ class Cfg(BaseSettings):
     use_verify: bool = True
     use_guard: bool = True
     refuse_threshold: float = 0.35
-    # 重排分闸门：实测"四姑娘山二峰冬季装备"这类域外问题，bge-m3 向量分仍有 0.49，
-    # 单靠向量分会误放行；重排分只有 0.11，能明确拦住。两个闸门取"或"。
-    rerank_threshold: float = 0.30
+    # 重排分闸门：域外题的向量分未必低（"四姑娘山二峰冬季装备" vec 0.490），
+    # 但最相关那篇的重排分只有 0.053，能拦住。两个闸门取"或"。
+    # 定 0.08 的理由：跨路线比较题的 top 重排分天然只有 0.03–0.27，0.30 会误拒 11/24 条
+    # multi_hop；0.08 既保住越界题（E076 电影 vec 0.349 被向量线拦、E086 被重排线拦），
+    # 又把误拒压到 2 条。扫描证据见 results/threshold_scan.json 与 _predict_guard2 结论。
+    rerank_threshold: float = 0.08
     citation_pass: float = 0.6
     citation_weak: float = 0.4
     citation_fail_ratio: float = 0.2
@@ -110,6 +118,8 @@ class Cfg(BaseSettings):
             raise ValueError("citation_weak 必须小于 citation_pass")
         if self.rerank_top_n > self.top_k_vec:
             raise ValueError("rerank_top_n 不能大于 top_k_vec")
+        if self.rerank_pool < self.rerank_top_n:
+            raise ValueError("rerank_pool 不能小于 rerank_top_n（否则取不满 top-n）")
         if not 0.0 < self.cache_sim <= 1.0:
             raise ValueError("cache_sim 必须在 (0, 1] 内")
         return self

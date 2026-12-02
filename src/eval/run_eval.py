@@ -18,7 +18,6 @@ from src.config import cfg as default_cfg
 from src.eval import metrics as M
 from src.generation.llm import OpenAICompatLLM
 from src.generation.pipeline import answer_question
-from src.generation.verify import verify
 from src.retrieval.search import Retriever
 
 
@@ -54,18 +53,22 @@ def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
         latency = (time.time() - t0) * 1000
 
         cite = {"pass": 0, "weak": 0, "fail": 0}
-        if not ans.refuse:
-            rep = verify(ans.answer, hits, retriever.reranker, cfg)
-            for x in rep.citations:
-                if x.verdict in cite:
-                    cite[x.verdict] += 1
+        # 校验结果随 Answer 返回，不再二次跑重排（那会让每条用例多花一倍重排时间）
+        for x in ans.citations:
+            if x.verdict in cite:
+                cite[x.verdict] += 1
 
         usage = getattr(llm, "last_usage", {}) or {}
         results.append({
             "id": c["id"], "type": c["type"], "question": c["question"],
             "gold_docs": c["gold_docs"], "must_refuse": c["must_refuse"],
             "hit_docs": hit_docs, "top5": hit_docs[:5],
+            # 保留逐条分数，离线做拒答阈值扫描用（05 文档第 6 节）
+            "hit_scores": [{"doc_id": h.doc_id, "vec": round(h.vec_score, 4),
+                            "rerank": round(h.rerank_score, 4)} for h in hits],
             "refused": ans.refuse, "refuse_reason": ans.refuse_reason or "",
+            # 存答案正文（截断）用于 badcase 归类，不存全量以免结果文件过大
+            "answer": "" if ans.refuse else ans.answer[:500],
             "degraded": ans.degraded, "confidence": ans.confidence,
             "cite_pass": cite["pass"], "cite_weak": cite["weak"], "cite_fail": cite["fail"],
             "latency_ms": round(latency, 1),
