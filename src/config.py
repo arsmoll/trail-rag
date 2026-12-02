@@ -68,6 +68,9 @@ class Cfg(BaseSettings):
     use_verify: bool = True
     use_guard: bool = True
     refuse_threshold: float = 0.35
+    # 重排分闸门：实测"四姑娘山二峰冬季装备"这类域外问题，bge-m3 向量分仍有 0.49，
+    # 单靠向量分会误放行；重排分只有 0.11，能明确拦住。两个闸门取"或"。
+    rerank_threshold: float = 0.30
     citation_pass: float = 0.6
     citation_weak: float = 0.4
     citation_fail_ratio: float = 0.2

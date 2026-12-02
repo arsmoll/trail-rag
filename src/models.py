@@ -83,6 +83,7 @@ class Hit:
 
     chunk_id: int
     parent_id: int
+    doc_id: str
     text: str
     parent_text: str
     vec_score: float = 0.0

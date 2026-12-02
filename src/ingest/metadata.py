@@ -96,19 +96,44 @@ def extract(text: str, meta: Meta | None = None) -> Meta:
     return meta
 
 
-def season_covers(field: str, month: int) -> bool:
-    """season 支持 '10月' / '6-8月' / '全年' / 'multi'，按区间包含判断。
+def to_month(value: str | int | None) -> int | None:
+    """把 '8月' / '八月' / 8 统一成月份整数；无法解析返回 None。"""
+    if isinstance(value, int):
+        return value if 1 <= value <= 12 else None
+    if not value:
+        return None
+    text = str(value).strip()
+    text = text.replace("月份", "月").replace("月", "")
+    for cn, num in zip("一二三四五六七八九十", range(1, 11)):
+        text = text.replace(cn, str(num))
+    if text.endswith("一月"):  # 十 一 月 已被替换成 11
+        text = text[:-1]
+    try:
+        m = int(text)
+    except ValueError:
+        return None
+    return m if 1 <= m <= 12 else None
 
-    multi（跨季综述）与 unknown 一律放行，避免元数据缺失造成误杀。
+
+def season_covers(field: str, month: str | int | None) -> bool:
+    """season 支持 '10月' / '6-8月' / '12-2月'（跨年） / '全年' / 'multi'。
+
+    multi（跨季综述）与 unknown 一律放行，避免元数据缺失造成误杀；
+    问句没给月份（None）也放行，交给后面的重排和拒答去判。
     """
     field = (field or "unknown").strip()
     if field in ("全年", "multi", "unknown", ""):
         return True
+    m = to_month(month)
+    if m is None:
+        return True
     span = RANGE_SEASON_RE.fullmatch(field)
     if span:
         low, high = int(span.group(1)), int(span.group(2))
-        return low <= month <= high
+        if low <= high:
+            return low <= m <= high
+        return m >= low or m <= high   # 跨年区间，如 12-2月
     single = SEASON_RE.fullmatch(field)
     if single:
-        return int(single.group(1)) == month
+        return int(single.group(1)) == m
     return True
