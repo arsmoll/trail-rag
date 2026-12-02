@@ -18,6 +18,7 @@ class OpenAICompatLLM:
         if not self.cfg.llm_api_key or self.cfg.llm_api_key.startswith("sk-replace"):
             raise LLMError("LLM_API_KEY 未配置：请在 .env 里填入真实 key")
         self.url = self.cfg.llm_api_base.rstrip("/") + "/chat/completions"
+        self.last_usage: dict = {}
 
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
     def _post(self, payload: dict) -> dict:
@@ -37,6 +38,8 @@ class OpenAICompatLLM:
             "max_tokens": self.cfg.llm_max_tokens,
         }
         data = self._post(payload)
+        # 评测要报平均 token，这里记下原始 usage（含 prompt/completion 拆分）
+        self.last_usage = data.get("usage") or {}
         try:
             return data["choices"][0]["message"]["content"].strip()
         except (KeyError, IndexError, TypeError) as e:

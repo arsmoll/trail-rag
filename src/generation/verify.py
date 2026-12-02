@@ -58,7 +58,7 @@ def verify(answer: str, hits: list[Hit], reranker, cfg: Cfg | None = None) -> Ci
     cfg = cfg or default_cfg
     report = CitationReport()
 
-    pairs, meta = [], []
+    refs: list[tuple[int, Hit, str, str]] = []  # (n, hit, 句子, 子块文本)
     for sent in split_sentences_with_marks(answer):
         clean = MARK_RE.sub("", sent).strip()
         idxs = cited_indices(sent, len(hits))
@@ -70,28 +70,29 @@ def verify(answer: str, hits: list[Hit], reranker, cfg: Cfg | None = None) -> Ci
             continue
         for n in idxs:
             h = hits[n - 1]
-            for text in ((h.meta or {}).get("embed_text") or h.text, h.parent_text):
-                pairs.append((clean, text))
-                meta.append((n, h, clean))
+            child = (h.meta or {}).get("embed_text") or h.text
+            refs.append((n, h, clean, child))
 
-    scores = reranker.predict(pairs) if pairs else []
-
-    # (n, 句子) 取子块/父块里较高的那个分，再按句子聚合
-    best: dict[tuple[int, str], tuple[float, int]] = {}
-    for (n, h, clean), sc in zip(meta, scores):
-        key = (n, clean)
-        s = float(sc)
-        if key not in best or s > best[key][0]:
-            best[key] = (s, h.chunk_id)
+    # 两级打分：先只比子块（便宜），子块分不够再看父块。
+    # 结论型句子常常只写在父块里（实测同一句 0.391 vs 0.914），但父块更长、更慢，
+    # 所以不无条件对每个引用跑两遍。
+    scores_child = [float(x) for x in reranker.predict([(c, child) for _, _, c, child in refs])] if refs else []
+    need_parent = [i for i, s in enumerate(scores_child) if s < cfg.citation_weak]
+    scores: list[float] = list(scores_child)
+    if need_parent:
+        parent_pairs = [(refs[i][2], refs[i][1].parent_text) for i in need_parent]
+        for i, s in zip(need_parent, reranker.predict(parent_pairs)):
+            if float(s) > scores[i]:
+                scores[i] = float(s)
 
     by_claim: dict[str, list[tuple[int, float, int]]] = {}
-    for (n, clean), (s, cid) in best.items():
-        by_claim.setdefault(clean, []).append((n, s, cid))
+    for (n, h, clean, _), s in zip(refs, scores):
+        by_claim.setdefault(clean, []).append((n, s, h.chunk_id))
 
-    for clean, refs in by_claim.items():
-        top = max(s for _, s, _ in refs)
+    for clean, claim_refs in by_claim.items():
+        top = max(s for _, s, _ in claim_refs)
         top_verdict = grade(top, cfg)
-        for n, s, cid in refs:
+        for n, s, cid in claim_refs:
             if grade(s, cfg) == "fail" and top_verdict != "fail":
                 verdict = "redundant"  # 这条资料并不支撑该句
             elif top_verdict == "fail":

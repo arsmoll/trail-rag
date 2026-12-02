@@ -1,0 +1,141 @@
+"""评测跑批：一个配置跑一遍评测集，输出逐条明细 + 汇总 + 分层。
+
+    python -m src.eval.run_eval --config C4 --out results/C4_run1.json
+    python -m src.eval.run_eval --config C4 --by-type
+
+纪律（05 文档 4.4）：温度 0、缓存关、索引定版、串行。这里逐条串行跑，不并发。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from collections import defaultdict
+from pathlib import Path
+
+from src.config import cfg as default_cfg
+from src.eval import metrics as M
+from src.generation.llm import OpenAICompatLLM
+from src.generation.pipeline import answer_question
+from src.generation.verify import verify
+from src.retrieval.search import Retriever
+
+
+def load_cases(path: Path) -> list[dict]:
+    cases = []
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                cases.append(json.loads(line))
+    return cases
+
+
+def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
+        out: str | None = None, by_type: bool = False, limit: int | None = None,
+        quiet: bool = False) -> dict:
+    cfg = default_cfg.with_preset(config)
+    cases = load_cases(Path(eval_path))
+    if limit:
+        cases = cases[:limit]
+
+    retriever = Retriever(cfg)
+    llm = OpenAICompatLLM(cfg)
+    results: list[dict] = []
+    t_all = time.time()
+
+    for i, c in enumerate(cases, 1):
+        t0 = time.time()
+        hits, _ = retriever.search(c["question"], None, cfg)
+        hit_docs = [h.doc_id for h in hits]
+        ans = answer_question(c["question"], cfg=cfg, llm=llm, retriever=retriever,
+                              trace=False, hits=hits)
+        latency = (time.time() - t0) * 1000
+
+        cite = {"pass": 0, "weak": 0, "fail": 0}
+        if not ans.refuse:
+            rep = verify(ans.answer, hits, retriever.reranker, cfg)
+            for x in rep.citations:
+                if x.verdict in cite:
+                    cite[x.verdict] += 1
+
+        usage = getattr(llm, "last_usage", {}) or {}
+        results.append({
+            "id": c["id"], "type": c["type"], "question": c["question"],
+            "gold_docs": c["gold_docs"], "must_refuse": c["must_refuse"],
+            "hit_docs": hit_docs, "top5": hit_docs[:5],
+            "refused": ans.refuse, "refuse_reason": ans.refuse_reason or "",
+            "degraded": ans.degraded, "confidence": ans.confidence,
+            "cite_pass": cite["pass"], "cite_weak": cite["weak"], "cite_fail": cite["fail"],
+            "latency_ms": round(latency, 1),
+            "tokens": (usage.get("prompt_tokens", 0) + usage.get("completion_tokens", 0)),
+        })
+        if not quiet:
+            mark = "拒" if ans.refuse else f"{cite['pass']}p/{cite['fail']}f"
+            print(f"[{i:3d}/{len(cases)}] {c['id']} {c['type'][:10]:10s} {mark:8s} {c['question'][:34]}")
+
+    answerable = [r for r in results if r["gold_docs"]]
+    summary = {
+        "config": config,
+        "eval_set": eval_path,
+        "n": len(results),
+        "recall@5": round(M.recall_at_k([r["top5"] for r in answerable],
+                                        [r["gold_docs"] for r in answerable]), 4),
+        "mrr@5": round(M.mrr([r["top5"] for r in answerable],
+                             [r["gold_docs"] for r in answerable]), 4),
+        **{k: round(v, 4) for k, v in M.refuse_metrics(results).items()},
+        **{k: (round(v, 4) if isinstance(v, float) else v)
+           for k, v in M.citation_stats(results).items()},
+        "p95_latency_ms": round(M.p95([r["latency_ms"] for r in results]), 1),
+        "avg_tokens": round(sum(r["tokens"] for r in results) / max(len(results), 1), 1),
+        "elapsed_s": round(time.time() - t_all, 1),
+    }
+
+    if by_type:
+        groups: dict[str, list[dict]] = defaultdict(list)
+        for r in results:
+            groups[r["type"]].append(r)
+        summary["by_type"] = {}
+        for t, rs in groups.items():
+            g = [r for r in rs if r["gold_docs"]]
+            summary["by_type"][t] = {
+                "n": len(rs),
+                "recall@5": round(M.recall_at_k([r["top5"] for r in g], [r["gold_docs"] for r in g]), 4) if g else None,
+                "citation_accuracy": round(M.citation_stats(rs)["citation_accuracy"], 4),
+                "refused": sum(1 for r in rs if r["refused"]),
+            }
+
+    payload = {"summary": summary, "results": results}
+    if out:
+        p = Path(out)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"\n已写入 {p}")
+
+    print("\n=== 汇总 ===")
+    for k, v in summary.items():
+        if k != "by_type":
+            print(f"{k:24s} {v}")
+    if by_type:
+        print("\n=== 分层 ===")
+        for t, s in summary["by_type"].items():
+            print(f"{t:14s} n={s['n']:3d} recall@5={s['recall@5']} "
+                  f"cite_acc={s['citation_accuracy']} refused={s['refused']}")
+    return payload
+
+
+if __name__ == "__main__":
+    import torch
+
+    # 4 物理核，默认开 8 线程会互相抢核；定死 4 线程测量才稳定
+    torch.set_num_threads(4)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="C4")
+    ap.add_argument("--eval", dest="eval_path", default="data/eval/eval_set_v0.1.jsonl")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--by-type", action="store_true")
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--quiet", action="store_true")
+    args = ap.parse_args()
+    run(args.config, args.eval_path, args.out, args.by_type, args.limit, args.quiet)

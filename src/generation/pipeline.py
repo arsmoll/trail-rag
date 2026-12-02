@@ -38,11 +38,15 @@ def _write_trace(conn, query: str, hits, ans: Answer, report, latency: dict, rea
 
 def answer_question(question: str, flt: dict | None = None, cfg: Cfg | None = None,
                     llm=None, retriever: Retriever | None = None,
-                    trace: bool = True) -> Answer:
+                    trace: bool = True, hits=None) -> Answer:
+    """hits 可外部传入（评测里复用同一次检索，避免把 rerank 跑两遍）。"""
     cfg = cfg or default_cfg
     retriever = retriever or Retriever(cfg)
     t0 = time.time()
-    hits, top = retriever.search(question, flt, cfg)
+    if hits is None:
+        hits, top = retriever.search(question, flt, cfg)
+    else:
+        top = max((h.vec_score for h in hits), default=0.0)
 
     refuse, why = guard(hits, top, cfg)
     if refuse:
