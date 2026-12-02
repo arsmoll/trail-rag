@@ -1,0 +1,31 @@
+# ---- secrets / local env ----
+.env
+.env.local
+*.pem
+
+# ---- python ----
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ---- data (版权与体积) ----
+data/raw/**
+!data/raw/README.md
+# 全文语料不进仓库：版权原因，公开仓库只留说明与摘要
+data/processed/
+data/structured/*.bak
+results/
+*.pkl
+*.log
+
+# ---- models ----
+models/
+*.safetensors
+*.bin
+
+# ---- os / ide ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,25 @@
+# Step 0 只装 requirements-core.txt。
+# torch + sentence-transformers 体积约 2.4GB，留到 Step 4（建索引）前再装：
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu   # 4GB 显存建议 CPU 或 fp16 单模型
+#   pip install sentence-transformers==3.3.1
+# 本文件保留完整清单，作为"最终环境"的声明，供别人复现。
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+sqlalchemy==2.0.36
+psycopg[binary]==3.2.3
+pgvector==0.3.6
+redis==5.2.1
+rank-bm25==0.2.2
+jieba==0.42.1
+numpy==1.26.4
+pandas==2.2.3
+pdfplumber==0.11.4
+markdown==3.7
+httpx==0.28.1
+tenacity==9.0.0
+tiktoken==0.8.0
+sentence-transformers==3.3.1
+pytest==8.3.4

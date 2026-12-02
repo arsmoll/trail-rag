@@ -1,0 +1,85 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+
+-- 父块：喂给模型的完整上下文
+CREATE TABLE IF NOT EXISTS parents (
+  id           BIGSERIAL PRIMARY KEY,
+  doc_id       TEXT NOT NULL,
+  section_path TEXT NOT NULL,
+  content      TEXT NOT NULL,
+  token_count  INT  NOT NULL,
+  meta         JSONB NOT NULL DEFAULT '{}'
+);
+
+-- 子块：检索单元
+CREATE TABLE IF NOT EXISTS chunks (
+  id          BIGSERIAL PRIMARY KEY,
+  parent_id   BIGINT NOT NULL REFERENCES parents(id) ON DELETE CASCADE,
+  doc_id      TEXT NOT NULL,
+  content     TEXT NOT NULL,
+  token_count INT NOT NULL,
+  embedding   VECTOR(1024),
+  meta        JSONB NOT NULL DEFAULT '{}'
+);
+
+CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX IF NOT EXISTS chunks_meta_idx      ON chunks USING gin (meta jsonb_path_ops);
+CREATE INDEX IF NOT EXISTS chunks_doc_idx       ON chunks (doc_id);
+
+-- 结构化装备参数
+CREATE TABLE IF NOT EXISTS gear_specs (
+  id               BIGSERIAL PRIMARY KEY,
+  category         TEXT NOT NULL,
+  brand            TEXT NOT NULL,
+  model            TEXT NOT NULL,
+  weight_g         INT,
+  waterproof_mm    INT,
+  breathability_g  INT,
+  comfort_temp_c   NUMERIC(4,1),
+  limit_temp_c     NUMERIC(4,1),
+  capacity_l       NUMERIC(4,1),
+  source_url       TEXT NOT NULL,
+  updated_at       DATE NOT NULL,
+  UNIQUE (brand, model, category)
+);
+CREATE INDEX IF NOT EXISTS gear_specs_cat_idx ON gear_specs (category);
+
+-- 评测集（文件是主源，表用于快速统计与回放）
+CREATE TABLE IF NOT EXISTS eval_cases (
+  id          TEXT PRIMARY KEY,
+  question    TEXT NOT NULL,
+  type        TEXT NOT NULL,
+  gold_docs   TEXT[] NOT NULL,
+  gold_answer TEXT,
+  must_refuse BOOLEAN NOT NULL DEFAULT FALSE,
+  difficulty  TEXT DEFAULT 'medium',
+  note        TEXT,
+  version     TEXT DEFAULT 'v0.1'
+);
+
+-- 全链路追踪
+CREATE TABLE IF NOT EXISTS traces (
+  id            BIGSERIAL PRIMARY KEY,
+  ts            TIMESTAMPTZ DEFAULT now(),
+  session_id    TEXT,
+  query         TEXT,
+  rewritten     JSONB,
+  intent        TEXT,
+  hits          JSONB,
+  answer        TEXT,
+  citations     JSONB,
+  refused       BOOLEAN,
+  refuse_reason TEXT,
+  degraded      BOOLEAN,
+  latency_ms    JSONB,
+  tokens        JSONB,
+  error         TEXT
+);
+CREATE INDEX IF NOT EXISTS traces_ts_idx ON traces (ts DESC);
+
+CREATE TABLE IF NOT EXISTS feedback (
+  id       BIGSERIAL PRIMARY KEY,
+  trace_id BIGINT REFERENCES traces(id),
+  label    TEXT,
+  note     TEXT,
+  ts       TIMESTAMPTZ DEFAULT now()
+);

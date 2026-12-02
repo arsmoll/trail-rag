@@ -1,0 +1,139 @@
+"""全项目唯一配置入口。
+
+所有阈值、模型名、开关只在这里读一次：
+- 扫阈值（05 文档）改 .env 里一个值即可
+- 跑消融（C0–C4）用 with_preset()，不改代码
+- 任何模块都不许自己硬编码参数
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from pydantic import model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+class Cfg(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=str(BASE_DIR / ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    app_env: str = "dev"
+
+    # ---------- 模型 ----------
+    llm_mode: str = "api"          # api | local
+    llm_api_base: str = ""
+    llm_api_key: str = ""
+    llm_model: str = "qwen2.5-7b-instruct"
+    llm_temperature: float = 0.0
+    llm_max_tokens: int = 512
+    llm_timeout_s: int = 60
+
+    embed_model: str = "BAAI/bge-m3"
+    embed_device: str = "auto"     # cuda | cpu | auto（4GB 显存建议 cpu）
+    embed_batch: int = 32
+    embed_dim: int = 1024          # 必须与 init.sql 的 VECTOR(1024) 一致
+
+    rerank_model: str = "BAAI/bge-reranker-v2-m3"
+    rerank_device: str = "auto"
+
+    # ---------- 存储 ----------
+    pg_dsn: str = "postgresql://trail:trail@localhost:5433/trail"
+    redis_url: str = "redis://localhost:6380/0"
+    cache_enabled: bool = True
+    cache_sim: float = 0.92
+    cache_ttl_s: int = 86400
+
+    # ---------- 切分 ----------
+    chunk_parent_size: int = 1000
+    chunk_child_size: int = 250
+    chunk_overlap: int = 50
+    use_parent_child: bool = True
+
+    # ---------- 检索 ----------
+    top_k_vec: int = 20
+    top_k_bm25: int = 20
+    rrf_k: int = 60
+    rerank_top_n: int = 5
+    use_bm25: bool = True
+    use_rerank: bool = True
+
+    # ---------- 生成与安全 ----------
+    use_verify: bool = True
+    use_guard: bool = True
+    refuse_threshold: float = 0.35
+    citation_pass: float = 0.6
+    citation_weak: float = 0.4
+    citation_fail_ratio: float = 0.2
+    guard_fail_ratio: float = 0.5
+
+    # ---------- 派生路径 ----------
+    @property
+    def data_dir(self) -> Path:
+        return BASE_DIR / "data"
+
+    @property
+    def raw_dir(self) -> Path:
+        return self.data_dir / "raw"
+
+    @property
+    def processed_dir(self) -> Path:
+        return self.data_dir / "processed"
+
+    @property
+    def structured_dir(self) -> Path:
+        return self.data_dir / "structured"
+
+    @property
+    def eval_dir(self) -> Path:
+        return self.data_dir / "eval"
+
+    @model_validator(mode="after")
+    def _check_ranges(self) -> "Cfg":
+        if self.chunk_child_size >= self.chunk_parent_size:
+            raise ValueError("chunk_child_size 必须小于 chunk_parent_size")
+        if self.chunk_overlap >= self.chunk_child_size:
+            raise ValueError("chunk_overlap 必须小于 chunk_child_size")
+        if self.citation_weak >= self.citation_pass:
+            raise ValueError("citation_weak 必须小于 citation_pass")
+        if self.rerank_top_n > self.top_k_vec:
+            raise ValueError("rerank_top_n 不能大于 top_k_vec")
+        if not 0.0 < self.cache_sim <= 1.0:
+            raise ValueError("cache_sim 必须在 (0, 1] 内")
+        return self
+
+    def with_preset(self, name: str) -> "Cfg":
+        """返回应用了消融档位的新配置，不修改全局 cfg。"""
+        if name not in ABLATION:
+            raise KeyError(f"未知配置档位：{name}，可选 {list(ABLATION)}")
+        return self.model_copy(update=ABLATION[name])
+
+
+# 05 文档 4.1 的五档 + 两个拆分档。
+# C4v / C4g 是为了修掉"C4 同时开校验与拒答、两变量同改"的问题：
+# 报告里可以按 C3 → C4v → C4g → C4 四行给更干净的归因。
+ABLATION: dict[str, dict[str, bool]] = {
+    "C0": {"use_parent_child": False, "use_bm25": False, "use_rerank": False,
+           "use_verify": False, "use_guard": False},
+    "C1": {"use_parent_child": True, "use_bm25": False, "use_rerank": False,
+           "use_verify": False, "use_guard": False},
+    "C2": {"use_parent_child": True, "use_bm25": True, "use_rerank": False,
+           "use_verify": False, "use_guard": False},
+    "C3": {"use_parent_child": True, "use_bm25": True, "use_rerank": True,
+           "use_verify": False, "use_guard": False},
+    "C4v": {"use_parent_child": True, "use_bm25": True, "use_rerank": True,
+            "use_verify": True, "use_guard": False},
+    "C4g": {"use_parent_child": True, "use_bm25": True, "use_rerank": True,
+            "use_verify": False, "use_guard": True},
+    "C4": {"use_parent_child": True, "use_bm25": True, "use_rerank": True,
+           "use_verify": True, "use_guard": True},
+}
+
+
+cfg = Cfg()
