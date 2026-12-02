@@ -42,9 +42,13 @@ class Cfg(BaseSettings):
 
     rerank_model: str = "BAAI/bge-reranker-v2-m3"
     rerank_device: str = "auto"
-    # 重排候选池：33 题分层抽样实测 20→12，Recall@5 均为 0.9697（不变），
-    # MRR 0.881→0.886，单题检索耗时 14.7s→9.7s。留 12 是为了给 RRF 排序留余量。
-    rerank_pool: int = 12
+    # 重排候选池：本机重排 1 对约 0.55–0.73s（bge-reranker-v2-m3，CPU 4 线程），池子大小几乎线性决定检索耗时。
+    # 33 题分层实测（scripts/bench_retrieval.py，results/bench_pool_small.json）：
+    #   pool12 recall 0.9697 / MRR 0.8864 / 10.6s，pool8 0.9697 / 0.9192 / 6.4s，
+    #   pool6 0.9697 / 0.9192 / 5.1s，pool4 1.0 / 0.9318 / 4.0s。
+    # 池子越小反而越准，是因为 RRF 已把 gold 排进前列，多喂候选只是给重排器更多"降权正确文档"的机会。
+    # 取 8 而不是 4/6：要给 top5 留替换余量，且 multi_hop 需要两篇不同文档同时在池内。
+    rerank_pool: int = 8
     rerank_max_length: int = 512
     rerank_batch: int = 16
 
@@ -69,6 +73,13 @@ class Cfg(BaseSettings):
     top_k_bm25: int = 20
     rrf_k: int = 60
     rerank_top_n: int = 5
+    # 重排候选池：本机重排 1 对约 0.55–0.73s（bge-reranker-v2-m3，CPU 4 线程），池子大小几乎线性决定检索耗时。
+    # 33 题分层实测（scripts/bench_retrieval.py，results/bench_pool_small.json）：
+    #   pool12 recall 0.9697 / MRR 0.8864 / 10.6s，pool8 0.9697 / 0.9192 / 6.4s，
+    #   pool6 0.9697 / 0.9192 / 5.1s，pool4 1.0 / 0.9318 / 4.0s。
+    # 池子越小反而越准，是因为 RRF 已把 gold 排进前列，多喂候选只是给重排器更多"降权正确文档"的机会。
+    # 取 8 而不是 4/6：要给 top5 留替换余量，且 multi_hop 需要两篇不同文档同时在池内。
+    rerank_pool: int = 8
     use_bm25: bool = True
     use_rerank: bool = True
 

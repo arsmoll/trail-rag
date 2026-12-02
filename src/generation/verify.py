@@ -76,14 +76,20 @@ def verify(answer: str, hits: list[Hit], reranker, cfg: Cfg | None = None) -> Ci
     # 两级打分：先只比子块（便宜），子块分不够再看父块。
     # 结论型句子常常只写在父块里（实测同一句 0.391 vs 0.914），但父块更长、更慢，
     # 所以不无条件对每个引用跑两遍。
-    scores_child = [float(x) for x in reranker.predict([(c, child) for _, _, c, child in refs])] if refs else []
+    # 去重：同一 (句子, 资料) 组合只打一次分（重复角标、多句引同一块都会撞上）。
+    keys = list({(claim, child) for _, _, claim, child in refs})
+    child_map = dict(zip(keys, reranker.predict(keys))) if keys else {}
+    scores_child = [float(child_map[(claim, child)]) for _, _, claim, child in refs]
+
     need_parent = [i for i, s in enumerate(scores_child) if s < cfg.citation_weak]
     scores: list[float] = list(scores_child)
     if need_parent:
-        parent_pairs = [(refs[i][2], refs[i][1].parent_text) for i in need_parent]
-        for i, s in zip(need_parent, reranker.predict(parent_pairs)):
-            if float(s) > scores[i]:
-                scores[i] = float(s)
+        pkeys = list({(refs[i][2], refs[i][1].parent_text) for i in need_parent})
+        parent_map = dict(zip(pkeys, reranker.predict(pkeys)))
+        for i in need_parent:
+            s = float(parent_map[(refs[i][2], refs[i][1].parent_text)])
+            if s > scores[i]:
+                scores[i] = s
 
     by_claim: dict[str, list[tuple[int, float, int]]] = {}
     for (n, h, clean, _), s in zip(refs, scores):

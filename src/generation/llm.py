@@ -19,16 +19,21 @@ class OpenAICompatLLM:
             raise LLMError("LLM_API_KEY 未配置：请在 .env 里填入真实 key")
         self.url = self.cfg.llm_api_base.rstrip("/") + "/chat/completions"
         self.last_usage: dict = {}
+        # 复用一个 Client：每次新建都要重做一次 DNS + TLS 握手，实测 120–260ms/次，
+        # 每题 1–2 次调用，跑 86 题白扔掉十几秒。
+        self._client = httpx.Client(
+            timeout=self.cfg.llm_timeout_s,
+            limits=httpx.Limits(max_keepalive_connections=4, max_connections=8),
+            headers={"Authorization": f"Bearer {self.cfg.llm_api_key}",
+                     "Content-Type": "application/json"},
+        )
 
     @retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=2, max=10))
     def _post(self, payload: dict) -> dict:
-        headers = {"Authorization": f"Bearer {self.cfg.llm_api_key}",
-                   "Content-Type": "application/json"}
-        with httpx.Client(timeout=self.cfg.llm_timeout_s) as client:
-            r = client.post(self.url, json=payload, headers=headers)
-            if r.status_code >= 400:
-                raise LLMError(f"LLM {r.status_code}: {r.text[:200]}")
-            return r.json()
+        r = self._client.post(self.url, json=payload)
+        if r.status_code >= 400:
+            raise LLMError(f"LLM {r.status_code}: {r.text[:200]}")
+        return r.json()
 
     def chat(self, messages: list[dict]) -> str:
         payload = {

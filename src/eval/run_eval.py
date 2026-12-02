@@ -40,6 +40,11 @@ def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
         cases = cases[:limit]
 
     retriever = Retriever(cfg)
+    # 冷启动（加载 bge-m3 + reranker）实测 80–90s，不计入任何一题的延迟
+    warm = retriever.warmup()
+    if not quiet:
+        print(f"[warmup] 模型预热 {warm['total_ms'] / 1000:.1f}s"
+              f"（embed {warm['embed_ms']}ms / rerank {warm['rerank_ms']}ms）", flush=True)
     llm = OpenAICompatLLM(cfg)
     results: list[dict] = []
     t_all = time.time()

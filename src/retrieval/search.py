@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import pickle
+import time
 from dataclasses import replace
 
 import jieba
@@ -112,6 +113,26 @@ class Retriever:
         for rank, (cid, _) in enumerate(bm, 1):
             score[cid] = score.get(cid, 0.0) + 1.0 / (k + rank)
         return sorted(score.items(), key=lambda x: -x[1])
+
+    # ---------- 预热 ----------
+    def warmup(self) -> dict:
+        """把模型加载与首次推理的成本从"第一个用户问题"挪到启动阶段。
+
+        实测冷启动首题检索 90.3s、第二题起 6–8s：差的那 80 多秒全在
+        加载 bge-m3 / reranker 与 cuDNN 之外的首批算子初始化，
+        跑批时它会直接顶高 p95，线上则是第一个用户白等一分半。
+        """
+        t0 = time.time()
+        t_embed = time.time()
+        self.embedder.encode_query("预热")
+        embed_ms = int((time.time() - t_embed) * 1000)
+        t_rr = time.time()
+        self.reranker.predict([("预热", "预热文本")])
+        rerank_ms = int((time.time() - t_rr) * 1000)
+        # BM25 是本地文件，顺手载入，避免首题多一次 IO
+        _ = self.bm25
+        return {"embed_ms": embed_ms, "rerank_ms": rerank_ms,
+                "total_ms": int((time.time() - t0) * 1000)}
 
     def search(self, query: str, flt: dict | None = None,
                cfg: Cfg | None = None) -> tuple[list[Hit], float]:
