@@ -112,10 +112,25 @@ class CitationReport:
 
     @property
     def fail_ratio(self) -> float:
-        if not self.citations:
+        # 分母排除 exempt（缺口陈述）与 redundant（多余角标）：
+        # 它们都不是"编造"，不能拿来拉低通过率。
+        judged = [c for c in self.citations if c.verdict in ("pass", "weak", "fail")]
+        if not judged:
             return 0.0
-        failed = sum(1 for c in self.citations if c.verdict == "fail")
-        return failed / len(self.citations)
+        failed = sum(1 for c in judged if c.verdict == "fail")
+        return failed / len(judged)
+
+    @property
+    def failed(self) -> int:
+        return sum(1 for c in self.citations if c.verdict == "fail")
+
+    @property
+    def redundant(self) -> int:
+        return sum(1 for c in self.citations if c.verdict == "redundant")
+
+    @property
+    def exempt(self) -> int:
+        return sum(1 for c in self.citations if c.verdict == "exempt")
 
     @property
     def passed(self) -> int:

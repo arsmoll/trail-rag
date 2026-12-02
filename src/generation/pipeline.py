@@ -1,0 +1,97 @@
+"""问答主链：闸门 → 检索 → 生成 → 独立校验 → 重生成 → 降级 → 追踪落库。
+
+用法：
+    python -m src.generation.pipeline "格聂八月带舒适温标5℃的睡袋够不够"
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import time
+
+import psycopg
+
+from src.config import Cfg, cfg as default_cfg
+from src.generation import prompt, verify
+from src.generation.llm import OpenAICompatLLM
+from src.models import Answer
+from src.retrieval.search import Retriever, guard
+
+
+def _write_trace(conn, query: str, hits, ans: Answer, report, latency: dict, reason: str = "") -> None:
+    with conn.cursor() as cur:
+        cur.execute(
+            "INSERT INTO traces (query, hits, answer, citations, refused, refuse_reason, degraded, latency_ms)"
+            " VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
+            (query,
+             json.dumps([{"doc_id": h.doc_id, "chunk_id": h.chunk_id,
+                          "vec": round(h.vec_score, 4), "bm25": round(h.bm25_score, 3),
+                          "rrf": round(h.rrf_score, 4), "rerank": round(h.rerank_score, 4)}
+                         for h in hits], ensure_ascii=False),
+             ans.answer,
+             json.dumps([{"n": c.n, "verdict": c.verdict, "score": c.score,
+                          "claim": c.claim[:80]} for c in report.citations], ensure_ascii=False),
+             ans.refuse, ans.refuse_reason, ans.degraded, json.dumps(latency)),
+        )
+
+
+def answer_question(question: str, flt: dict | None = None, cfg: Cfg | None = None,
+                    llm=None, retriever: Retriever | None = None,
+                    trace: bool = True) -> Answer:
+    cfg = cfg or default_cfg
+    retriever = retriever or Retriever(cfg)
+    t0 = time.time()
+    hits, top = retriever.search(question, flt, cfg)
+
+    refuse, why = guard(hits, top, cfg)
+    if refuse:
+        ans = Answer(answer=prompt.REFUSE_ANSWER, refuse=True, refuse_reason=why, confidence="low")
+        ans.evidence = []
+        ans.uncertainty = "提问超出语料覆盖范围或检索不到可靠依据。"
+        if trace:
+            _append_trace(question, hits, ans, [], {"total": int((time.time() - t0) * 1000)}, why)
+        return ans
+
+    llm = llm or OpenAICompatLLM(cfg)
+    raw = llm.chat(prompt.build_messages(question, hits))
+    ans = Answer(answer=raw, evidence=[{"doc_id": h.doc_id, "chunk_id": h.chunk_id} for h in hits[:3]])
+    report = verify.verify(raw, hits, retriever.reranker, cfg) if cfg.use_verify else None
+
+    if report and report.fail_ratio > cfg.citation_fail_ratio:
+        bad = verify.bad_claims(report)
+        raw2 = llm.chat(prompt.build_messages(question, hits, bad))
+        ans = Answer(answer=raw2, evidence=ans.evidence, uncertainty="已按校验反馈重写过一次。")
+        report = verify.verify(raw2, hits, retriever.reranker, cfg)
+
+    if report and report.fail_ratio > cfg.guard_fail_ratio:
+        degraded = prompt.degrade_answer(hits, report)
+        degraded.evidence = ans.evidence
+        if trace:
+            _append_trace(question, hits, degraded, report.citations,
+                          {"total": int((time.time() - t0) * 1000)}, "校验失败率过高，已降级")
+        return degraded
+
+    if report:
+        ans.confidence = "high" if (report.failed == 0 and report.weak == 0) else "medium"
+    if trace:
+        _append_trace(question, hits, ans, report.citations if report else [],
+                      {"total": int((time.time() - t0) * 1000)})
+    return ans
+
+
+def _append_trace(question, hits, ans, citations, latency, reason="") -> None:
+    """追踪落库失败不应影响回答本身。"""
+    try:
+        with psycopg.connect(default_cfg.pg_dsn) as conn:
+            _write_trace(conn, question, hits, ans, type("R", (), {"citations": citations})(), latency, reason)
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] trace 写入失败：{e}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    q = " ".join(sys.argv[1:]) or "格聂八月带舒适温标5℃的睡袋够不够"
+    a = answer_question(q)
+    print("拒答:", a.refuse, a.refuse_reason)
+    print("降级:", a.degraded, "| 置信:", a.confidence)
+    print(a.answer)
