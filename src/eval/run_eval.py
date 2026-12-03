@@ -19,6 +19,7 @@ from src.eval import metrics as M
 from src.generation.llm import OpenAICompatLLM
 from src.generation.pipeline import answer_question
 from src.retrieval.search import Retriever
+from src.retrieval.rewrite import dual_search, rewrite_query
 
 
 def load_cases(path: Path) -> list[dict]:
@@ -33,9 +34,15 @@ def load_cases(path: Path) -> list[dict]:
 
 def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
         out: str | None = None, by_type: bool = False, limit: int | None = None,
-        quiet: bool = False) -> dict:
+        quiet: bool = False, only_types: str | None = None, only_ids: str | None = None) -> dict:
     cfg = default_cfg.with_preset(config)
     cases = load_cases(Path(eval_path))
+    if only_types:
+        allowed = set(only_types.split(","))
+        cases = [c for c in cases if c["type"] in allowed]
+    if only_ids:
+        allowed_ids = set(only_ids.split(","))
+        cases = [c for c in cases if c["id"] in allowed_ids]
     if limit:
         cases = cases[:limit]
 
@@ -51,10 +58,23 @@ def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
 
     for i, c in enumerate(cases, 1):
         t0 = time.time()
-        hits, _ = retriever.search(c["question"], None, cfg)
+        rewritten = c["question"]
+        if c["type"] == "spec":
+            # 参数题不需要为 doc Recall 白跑一次向量检索；命中行由 spec_ok 单独评价。
+            hits = []
+            ans = answer_question(c["question"], cfg=cfg, llm=llm, retriever=retriever,
+                                  trace=False, hits=hits)
+        elif c["type"] == "colloquial":
+            rewritten = rewrite_query(c["question"], c.get("history"), llm)
+            hits, _ = dual_search(c["question"], rewritten, retriever, None, cfg)
+            # 用独立完整问题生成；原问已在双路检索中保留，改写错时仍有兜底。
+            ans = answer_question(rewritten, cfg=cfg, llm=llm, retriever=retriever,
+                                  trace=False, hits=hits)
+        else:
+            hits, _ = retriever.search(c["question"], None, cfg)
+            ans = answer_question(c["question"], cfg=cfg, llm=llm, retriever=retriever,
+                                  trace=False, hits=hits)
         hit_docs = [h.doc_id for h in hits]
-        ans = answer_question(c["question"], cfg=cfg, llm=llm, retriever=retriever,
-                              trace=False, hits=hits)
         latency = (time.time() - t0) * 1000
 
         cite = {"pass": 0, "weak": 0, "fail": 0}
@@ -64,6 +84,14 @@ def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
                 cite[x.verdict] += 1
 
         usage = getattr(llm, "last_usage", {}) or {}
+        spec_ok = None
+        if c["type"] == "spec":
+            text = ans.answer or ""
+            spec_ok = (all(model in text for model in c.get("gold_specs", []))
+                       and (bool(c.get("gold_gap")) or
+                            all(f"{field}=" in text for field in c.get("spec_fields", [])))
+                       and ("来源：" in text)
+                       and (not c.get("gold_gap") or c["gold_gap"] in text))
         results.append({
             "id": c["id"], "type": c["type"], "question": c["question"],
             "gold_docs": c["gold_docs"], "must_refuse": c["must_refuse"],
@@ -74,7 +102,9 @@ def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
                             "rerank": round(h.rerank_score, 4)} for h in hits],
             "refused": ans.refuse, "refuse_reason": ans.refuse_reason or "",
             # 存答案正文（截断）用于 badcase 归类，不存全量以免结果文件过大
-            "answer": "" if ans.refuse else ans.answer[:500],
+            "answer": "" if ans.refuse else (ans.answer if c["type"] == "spec" else ans.answer[:500]),
+            "rewritten": rewritten, "rewritten_gold": c.get("rewritten_question", ""),
+            "gold_specs": c.get("gold_specs", []), "spec_ok": spec_ok,
             "degraded": ans.degraded, "confidence": ans.confidence,
             "cite_pass": cite["pass"], "cite_weak": cite["weak"], "cite_fail": cite["fail"],
             "latency_ms": round(latency, 1),
@@ -96,6 +126,8 @@ def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
         **{k: round(v, 4) for k, v in M.refuse_metrics(results).items()},
         **{k: (round(v, 4) if isinstance(v, float) else v)
            for k, v in M.citation_stats(results).items()},
+        **{k: (round(v, 4) if isinstance(v, float) else v)
+           for k, v in M.spec_stats(results).items()},
         "p95_latency_ms": round(M.p95([r["latency_ms"] for r in results]), 1),
         "avg_tokens": round(sum(r["tokens"] for r in results) / max(len(results), 1), 1),
         "elapsed_s": round(time.time() - t_all, 1),
@@ -113,6 +145,7 @@ def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
                 "recall@5": round(M.recall_at_k([r["top5"] for r in g], [r["gold_docs"] for r in g]), 4) if g else None,
                 "citation_accuracy": round(M.citation_stats(rs)["citation_accuracy"], 4),
                 "refused": sum(1 for r in rs if r["refused"]),
+                "spec_accuracy": round(M.spec_stats(rs)["spec_accuracy"], 4) if t == "spec" else None,
             }
 
     payload = {"summary": summary, "results": results}
@@ -141,10 +174,13 @@ if __name__ == "__main__":
     torch.set_num_threads(4)
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="C4")
-    ap.add_argument("--eval", dest="eval_path", default="data/eval/eval_set_v0.2.jsonl")
+    ap.add_argument("--eval", dest="eval_path", default="data/eval/eval_set_v1.0.jsonl")
     ap.add_argument("--out", default=None)
     ap.add_argument("--by-type", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--only-types", default=None, help="如 spec,colloquial")
+    ap.add_argument("--only-ids", default=None, help="如 E113,E128，用于 badcase 回归")
     args = ap.parse_args()
-    run(args.config, args.eval_path, args.out, args.by_type, args.limit, args.quiet)
+    run(args.config, args.eval_path, args.out, args.by_type, args.limit, args.quiet,
+        args.only_types, args.only_ids)

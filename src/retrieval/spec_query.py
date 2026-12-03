@@ -73,13 +73,14 @@ class SpecQuery:
     conditions: list[Condition] = field(default_factory=list)
     category: str | None = None
     model: str | None = None
+    variant: str | None = None  # 如 45°F / Regular，避免同系列不同温标/尺码混答
     limit: int = 5
 
 
 # 形如"防水15000""防水 15000mm 以上""15000 克"的片段
 _COND_RE = re.compile(
     r"(?P<alias>防水指数|耐水压|防水|透湿指数|透湿|透气|舒适温标|极限温标|充绒量|充绒|容量|升数|克重|重量)"
-    r"\s*(?:为|是|有|达|达到)?\s*(?P<value>\d+(?:\.\d+)?)\s*"
+    r"\s*(?:为|是|有|达|达到)?\s*(?P<value>-?\d+(?:\.\d+)?)\s*"
     r"(?:mmH2O|mm|毫米|克|g|升|L|℃|度)?\s*"
     r"(?P<op>以上|以下|以内|及以上|及以下)?"
 )
@@ -92,7 +93,25 @@ MODEL_ALIASES: dict[str, str] = {
     "经典3.0": "山野经典 3.0", "经典 3.0": "山野经典 3.0",
     "山野3.0": "山野经典 3.0", "山野 3.0": "山野经典 3.0",
     "玛丁图": "玛丁图", "mardingtop": "玛丁图",
+    # 公共参数表的系列别名；长名在前，避免 Spark Pro 被 Spark 截走。
+    "spark pro": "Spark Pro Down Sleeping Bag", "spark down": "Spark Down Sleeping Bag",
+    "spark": "Spark Down Sleeping Bag", "boab": "Boab Synthetic Sleeping Bag",
+    "hamelin": "Hamelin Synthetic Sleeping Bag", "circuit": "Circuit Down Sleeping Bag",
+    "ember": "Ember Down Quilt", "traveller": "Traveller Down Sleeping Bag",
+    "trek": "Trek Down Sleeping Bag", "basecamp": "Basecamp Down Sleeping Bag",
+    "alpine": "Alpine Down Sleeping Bag", "tanami": "Tanami Down Comforter",
+    "ascent": "Ascent Women's Down Sleeping Bag",
+    "ether light xr pro": "Ether Light XR Pro Insulated Air Sleeping Pad",
+    "ether light xr": "Ether Light XR Insulated Air Sleeping Pad",
+    "ultralight xr": "Ultralight XR Insulated Air Sleeping Pad",
+    "pursuit": "Pursuit Self Inflating Sleeping Pad",
+    "comfort deluxe": "Comfort Deluxe Self Inflating Sleeping Pad",
 }
+
+_VARIANT_RE = re.compile(
+    r"(?P<temp>-?\d+)\s*(?:°\s*F|华氏度)?\s*(?:/|｜|\s)+"
+    r"(?P<size>Regular|Long|Double|Small|Large)", re.I
+)
 
 
 def parse_question(question: str) -> SpecQuery:
@@ -131,7 +150,15 @@ def parse_question(question: str) -> SpecQuery:
         if word.lower() in lowered:
             model = m
             break
-    return SpecQuery(conditions=conds, category=category, model=model)
+    variant = None
+    vm = _VARIANT_RE.search(question)
+    if vm:
+        variant = f"{vm.group('temp')}°F / {vm.group('size').title()}"
+    elif category == "sleeping_pad":
+        sm = re.search(r"(?<![A-Za-z])(Regular|Long|Double|Small|Large)(?![A-Za-z])", question, re.I)
+        if sm:
+            variant = sm.group(1).title()
+    return SpecQuery(conditions=conds, category=category, model=model, variant=variant)
 
 
 def requested_fields(question: str) -> set[str]:
@@ -164,6 +191,11 @@ def query_specs(q: SpecQuery, cfg: Cfg | None = None) -> list[dict]:
         where.append(sql.SQL("(model ILIKE %s OR brand ILIKE %s)"))
         params.extend([f"%{q.model}%", f"%{q.model}%"])
 
+    if q.variant:
+        where.append(sql.SQL("model ILIKE %s"))
+        # 温度档/尺码在末尾，用右锚避免 Regular 命中 Regular Wide。
+        params.append(f"%{q.variant}")
+
     stmt = sql.SQL(
         "SELECT category, brand, model, weight_g, fill_weight_g, waterproof_mm, breathability_g,"
         " comfort_temp_c, limit_temp_c, capacity_l, source_url, updated_at, test_standard, evidence_type"
@@ -171,7 +203,7 @@ def query_specs(q: SpecQuery, cfg: Cfg | None = None) -> list[dict]:
     )
     if where:
         stmt += sql.SQL(" WHERE ") + sql.SQL(" AND ").join(where)
-    stmt += sql.SQL(" ORDER BY updated_at DESC LIMIT %s")
+    stmt += sql.SQL(" ORDER BY updated_at DESC, brand ASC, model ASC LIMIT %s")
     params.append(max(1, min(q.limit, 20)))
 
     with psycopg.connect(cfg.pg_dsn) as conn, conn.cursor() as cur:

@@ -44,6 +44,12 @@ def test_parse_model_alias():
     assert parse_question("推荐一件冲锋衣").model is None
 
 
+def test_parse_negative_temperature_condition():
+    q = parse_question("极限温标-10度以下的睡袋")
+    assert (q.conditions[0].field, q.conditions[0].op, q.conditions[0].value) == \
+        ("limit_temp_c", "<=", -10.0)
+
+
 def test_parse_fill_weight_is_not_total_weight():
     """"充绒量1050g"必须落到 fill_weight_g，绝不能当成整件重量。"""
     q = parse_question("北极狼睡袋充绒量1050")
@@ -64,6 +70,17 @@ def test_parse_new_model_aliases():
     assert parse_question("经典3.0冲锋衣").model == "山野经典 3.0"
     assert parse_question("玛丁图背包多重").model == "玛丁图"
     assert parse_question("Mardingtop 70L").model == "玛丁图"
+
+
+def test_parse_public_model_variant():
+    q = parse_question("Spark Down 45 Regular睡袋多重")
+    assert q.model == "Spark Down Sleeping Bag"
+    assert q.variant == "45°F / Regular"
+    q2 = parse_question("Spark Pro 30 Long睡袋重量")
+    assert q2.model == "Spark Pro Down Sleeping Bag"
+    assert q2.variant == "30°F / Long"
+    q3 = parse_question("Ether Light XR Regular睡垫多重")
+    assert q3.variant == "Regular"  # 中文紧跟英文时不能用 \b 判边界
 
 
 def test_parse_no_condition_is_empty():

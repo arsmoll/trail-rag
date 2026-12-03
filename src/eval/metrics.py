@@ -51,6 +51,13 @@ def refuse_metrics(results: list[dict]) -> dict:
     }
 
 
+def spec_stats(results: list[dict]) -> dict:
+    """结构化题独立口径：指定参数行 + 所问字段 + 缺口说明，不走 doc Recall。"""
+    specs = [r for r in results if r["type"] == "spec"]
+    return {"spec_accuracy": sum(1 for r in specs if r.get("spec_ok")) / max(len(specs), 1),
+            "spec_n": len(specs)}
+
+
 def p95(values: list[float]) -> float:
     if not values:
         return 0.0
