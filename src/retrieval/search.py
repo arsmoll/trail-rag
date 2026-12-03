@@ -220,5 +220,5 @@ if __name__ == "__main__":
     for h in hits:
         print(f"  {h.doc_id:14s} vec={h.vec_score:.3f} bm25={h.bm25_score:.2f} "
               f"rrf={h.rrf_score:.4f} rerank={h.rerank_score:.3f} | {h.text[:40]}")
-    refuse, why = guard(hits, top, cfg)
+    refuse, why = guard(hits, top, r.cfg)
     print("拒答？", refuse, why)
