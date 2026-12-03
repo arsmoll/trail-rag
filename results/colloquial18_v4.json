@@ -1,0 +1,1196 @@
+{
+  "summary": {
+    "config": "C4",
+    "eval_set": "data/eval/eval_set_v1.0.jsonl",
+    "n": 18,
+    "recall@5": 1.0,
+    "mrr@5": 0.963,
+    "refuse_rate": 0.0,
+    "false_refuse_rate": 0.0,
+    "gap_answer_rate": 0.0,
+    "gap_refused": 0,
+    "gap_n": 0,
+    "cite_pass": 92,
+    "cite_weak": 0,
+    "cite_fail": 1,
+    "citation_accuracy": 0.9892,
+    "cite_total": 93,
+    "spec_accuracy": 0.0,
+    "spec_n": 0,
+    "p95_latency_ms": 30219.3,
+    "avg_tokens": 957.9,
+    "elapsed_s": 407.7
+  },
+  "results": [
+    {
+      "id": "E111",
+      "type": "colloquial",
+      "question": "那睡袋够不够",
+      "gold_docs": [
+        "gn-gear-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "gn-gear-01",
+        "wg-gear-01",
+        "gn-gear-01",
+        "wg-climate-01",
+        "wg-gear-01"
+      ],
+      "top5": [
+        "gn-gear-01",
+        "wg-gear-01",
+        "gn-gear-01",
+        "wg-climate-01",
+        "wg-gear-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "gn-gear-01",
+          "vec": 0.6778,
+          "rerank": 0.997
+        },
+        {
+          "doc_id": "wg-gear-01",
+          "vec": 0.5923,
+          "rerank": 0.9876
+        },
+        {
+          "doc_id": "gn-gear-01",
+          "vec": 0.6041,
+          "rerank": 0.9716
+        },
+        {
+          "doc_id": "wg-climate-01",
+          "vec": 0.5889,
+          "rerank": 0.9714
+        },
+        {
+          "doc_id": "wg-gear-01",
+          "vec": 0.564,
+          "rerank": 0.9052
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "格聂八月这套舒适温标 5℃ 的睡袋不够用，因为帐外体感约 0℃（体感估计、未实测）、5 级风、仅蛋巢垫、入睡只穿速干内衣，温标安全余量基本用光，前半夜即偏冷、凌晨被冷醒两次[1][3]。同一睡袋在武功山 12 月夜里体感约 10℃ 时够用、还有约 5℃ 余量，说明结论取决于温度而非路线名字[2][4][5]。资料中 0℃ 与\"凌晨更低\"均为体感判断，未携带温度计、非实测值[3]。资料里没有记录该睡袋经 EN 13537 标准验证的温标数据，厂商标称舒适 5℃/极限 -20℃ 仅作参考[3]。",
+      "rewritten": "格聂八月睡袋够不够用",
+      "rewritten_gold": "格聂八月睡袋够不够",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 7,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 28823.8,
+      "tokens": 1518
+    },
+    {
+      "id": "E112",
+      "type": "colloquial",
+      "question": "冲锋衣怎么样",
+      "gold_docs": [
+        "gn-gear-02"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "gn-gear-02",
+        "gn-gear-02",
+        "gn-gear-02",
+        "wg-gear-02",
+        "gn-gear-02"
+      ],
+      "top5": [
+        "gn-gear-02",
+        "gn-gear-02",
+        "gn-gear-02",
+        "wg-gear-02",
+        "gn-gear-02"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.5704,
+          "rerank": 0.9907
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.4893,
+          "rerank": 0.9821
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.4804,
+          "rerank": 0.9731
+        },
+        {
+          "doc_id": "wg-gear-02",
+          "vec": 0.5033,
+          "rerank": 0.9483
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.516,
+          "rerank": 0.9162
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "伯希和冲锋衣在格聂牧场8月这程的防水撑住了，每天下午到傍晚最大的雨里没有被击穿，外层湿、内层没湿透[1]。该结论来自格聂C线2026年8月9–13日、4人5天、每天18公里、每天下午到傍晚有雨的实测条件[5]。资料里没有记录该冲锋衣的透气性、耐磨性或长期使用表现。",
+      "rewritten": "格聂冲锋衣表现如何",
+      "rewritten_gold": "格聂冲锋衣表现怎么样",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 2,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 14380.5,
+      "tokens": 909
+    },
+    {
+      "id": "E113",
+      "type": "colloquial",
+      "question": "天梯呢",
+      "gold_docs": [
+        "nth-route-02"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "nth-route-02",
+        "nth-route-02",
+        "nth-route-02",
+        "nth-route-02",
+        "nth-gear-02"
+      ],
+      "top5": [
+        "nth-route-02",
+        "nth-route-02",
+        "nth-route-02",
+        "nth-route-02",
+        "nth-gear-02"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "nth-route-02",
+          "vec": 0.5993,
+          "rerank": 0.9918
+        },
+        {
+          "doc_id": "nth-route-02",
+          "vec": 0.6101,
+          "rerank": 0.985
+        },
+        {
+          "doc_id": "nth-route-02",
+          "vec": 0.5925,
+          "rerank": 0.9838
+        },
+        {
+          "doc_id": "nth-route-02",
+          "vec": 0.6124,
+          "rerank": 0.9733
+        },
+        {
+          "doc_id": "nth-gear-02",
+          "vec": 0.5044,
+          "rerank": 0.3356
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "南太行天梯段在8月雨天能通过但很难走，代价是速度和心态[2]；本次实测天梯段完整走过去了，没有绕行、没有中途折返[4]，也没有出现需要绕行或等待的情况[3]。天梯难度大，台阶连续往上、抬头看不到尽头，心理消耗比体力消耗更大[1]；雨天石阶湿滑、鞋里进水，走起来\"有点崩溃\"[1]，湿台阶上需要降低速度、踩实再迈，本次没有摔倒[5]。这类\"看不见尽头\"的段落不能用平均速度估算，按平路节奏排计划当天一定晚到营地[2]。雨后是否有落石、是否有管制，资料里没有记录[3]。",
+      "rewritten": "南太行天梯段通过性如何",
+      "rewritten_gold": "南太行天梯难走吗",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 8,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 15781.6,
+      "tokens": 842
+    },
+    {
+      "id": "E114",
+      "type": "colloquial",
+      "question": "装备怎么带",
+      "gold_docs": [
+        "wg-gear-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "wg-climate-01",
+        "wg-climate-01",
+        "wg-gear-01",
+        "wg-gear-01",
+        "wg-climate-01"
+      ],
+      "top5": [
+        "wg-climate-01",
+        "wg-climate-01",
+        "wg-gear-01",
+        "wg-gear-01",
+        "wg-climate-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "wg-climate-01",
+          "vec": 0.6848,
+          "rerank": 0.9947
+        },
+        {
+          "doc_id": "wg-climate-01",
+          "vec": 0.6605,
+          "rerank": 0.9871
+        },
+        {
+          "doc_id": "wg-gear-01",
+          "vec": 0.6486,
+          "rerank": 0.9772
+        },
+        {
+          "doc_id": "wg-gear-01",
+          "vec": 0.6774,
+          "rerank": 0.9721
+        },
+        {
+          "doc_id": "wg-climate-01",
+          "vec": 0.6846,
+          "rerank": 0.9641
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "武功山12月夜里体感约10℃、中等风力持续的情况下，舒适温标5℃的睡袋够用，还有约5℃余量[3][4]。夜里约10℃是体感判断而非温度计实测，昼夜温差约10℃，不需要为夜间准备极寒装备，一件正常的三季睡袋就够[1]。风是全程中等风力、随时都有，草甸段地表开阔无遮挡[5]；同一睡袋在格聂体感约0℃加5级风时不够、凌晨冷醒两次，说明装备是否可行必须带上温度和风力判断[4]。资料里没有记录除睡袋外的具体装备清单。",
+      "rewritten": "武功山十二月夜里约10度有风，装备怎么带？",
+      "rewritten_gold": "武功山十二月装备怎么带",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 5,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 20717.2,
+      "tokens": 969
+    },
+    {
+      "id": "E115",
+      "type": "colloquial",
+      "question": "鞋子表现呢",
+      "gold_docs": [
+        "nth-gear-02"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "nth-gear-02",
+        "nth-gear-01",
+        "nth-gear-02",
+        "nth-risk-01",
+        "nth-gear-02"
+      ],
+      "top5": [
+        "nth-gear-02",
+        "nth-gear-01",
+        "nth-gear-02",
+        "nth-risk-01",
+        "nth-gear-02"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "nth-gear-02",
+          "vec": 0.6746,
+          "rerank": 0.9891
+        },
+        {
+          "doc_id": "nth-gear-01",
+          "vec": 0.6267,
+          "rerank": 0.9734
+        },
+        {
+          "doc_id": "nth-gear-02",
+          "vec": 0.6272,
+          "rerank": 0.9614
+        },
+        {
+          "doc_id": "nth-risk-01",
+          "vec": 0.6417,
+          "rerank": 0.8972
+        },
+        {
+          "doc_id": "nth-gear-02",
+          "vec": 0.6447,
+          "rerank": 0.8924
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "南太行8月大雨大风下这双安踏欧文一（黑武士）篮球鞋不防水、大雨中必进水，是失温链条的第一环[3][5]。鞋内进水后脚一直泡在湿鞋里，这是三趟里第二次出现（第一次在格聂）[1]。湿台阶上外底不是为湿岩面设计的，需要降速、踩实再迈，本次放慢速度后没有摔倒[1][3]。合脚度没问题，全程没有磨脚、没有起泡[1][3]。资料里没有记录这双鞋在大风下的保温表现。",
+      "rewritten": "南太行大雨大风天气下鞋子表现如何",
+      "rewritten_gold": "南太行鞋子表现怎么样",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 7,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 27828.7,
+      "tokens": 933
+    },
+    {
+      "id": "E116",
+      "type": "colloquial",
+      "question": "队友失温怎么处理",
+      "gold_docs": [
+        "gn-risk-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "gn-risk-01",
+        "gn-route-02",
+        "gn-risk-01",
+        "gn-risk-01",
+        "nth-risk-01"
+      ],
+      "top5": [
+        "gn-risk-01",
+        "gn-route-02",
+        "gn-risk-01",
+        "gn-risk-01",
+        "nth-risk-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "gn-risk-01",
+          "vec": 0.6695,
+          "rerank": 0.9922
+        },
+        {
+          "doc_id": "gn-route-02",
+          "vec": 0.5457,
+          "rerank": 0.8983
+        },
+        {
+          "doc_id": "gn-risk-01",
+          "vec": 0.6105,
+          "rerank": 0.8423
+        },
+        {
+          "doc_id": "gn-risk-01",
+          "vec": 0.5902,
+          "rerank": 0.6593
+        },
+        {
+          "doc_id": "nth-risk-01",
+          "vec": 0.5338,
+          "rerank": 0.5043
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "格聂队友轻度失温的处理是脱去湿衣服、裹进睡袋、喝热水，核心是先切断\"湿+风\"两个持续散热源再补热量[1]。这次队内一次轻度失温靠原地处理缓过来——休息、补糖、换干衣、裹睡袋、喝热水——没有触发下撤[2]。失温的触发条件是\"天天下雨+鞋进水+湿衣\"，湿衣不换，喝再多热水也止不住掉温[3]。资料里没有记录更具体的失温处理细节（如复温速度、用药）。",
+      "rewritten": "格聂队友失温怎么处理",
+      "rewritten_gold": "格聂队友失温怎么处理",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 3,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 16944.3,
+      "tokens": 959
+    },
+    {
+      "id": "E117",
+      "type": "colloquial",
+      "question": "补给方便吗",
+      "gold_docs": [
+        "wg-faq-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "wg-faq-01",
+        "gn-faq-01",
+        "wg-faq-01",
+        "gn-faq-01",
+        "nth-faq-01"
+      ],
+      "top5": [
+        "wg-faq-01",
+        "gn-faq-01",
+        "wg-faq-01",
+        "gn-faq-01",
+        "nth-faq-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "wg-faq-01",
+          "vec": 0.7266,
+          "rerank": 0.9884
+        },
+        {
+          "doc_id": "gn-faq-01",
+          "vec": 0.667,
+          "rerank": 0.9832
+        },
+        {
+          "doc_id": "wg-faq-01",
+          "vec": 0.6693,
+          "rerank": 0.9654
+        },
+        {
+          "doc_id": "gn-faq-01",
+          "vec": 0.5873,
+          "rerank": 0.9142
+        },
+        {
+          "doc_id": "nth-faq-01",
+          "vec": 0.594,
+          "rerank": 0.9121
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "武功山补给方便，中途都是补给点，沿途能买到水和吃的[1][3]。在本人三次行程的实际体验排序中，武功山是三条线里补给最方便的一条，格聂最稀疏、南太行居中[1][2][5]。该排序口径是本人实际体验排序，不是按里程或补给点数量做的统计[1][2][5]。资料里没有记录补给点的具体数量与价格。",
+      "rewritten": "武功山补给方便吗",
+      "rewritten_gold": "武功山补给方便吗",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 8,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 21941.2,
+      "tokens": 1018
+    },
+    {
+      "id": "E118",
+      "type": "colloquial",
+      "question": "花了多少钱",
+      "gold_docs": [
+        "nth-faq-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "nth-faq-01",
+        "nth-faq-01",
+        "gn-faq-01",
+        "nth-faq-01",
+        "nth-route-01"
+      ],
+      "top5": [
+        "nth-faq-01",
+        "nth-faq-01",
+        "gn-faq-01",
+        "nth-faq-01",
+        "nth-route-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "nth-faq-01",
+          "vec": 0.6361,
+          "rerank": 0.9881
+        },
+        {
+          "doc_id": "nth-faq-01",
+          "vec": 0.5768,
+          "rerank": 0.2453
+        },
+        {
+          "doc_id": "gn-faq-01",
+          "vec": 0.456,
+          "rerank": 0.0923
+        },
+        {
+          "doc_id": "nth-faq-01",
+          "vec": 0.6352,
+          "rerank": 0.0557
+        },
+        {
+          "doc_id": "nth-route-01",
+          "vec": 0.4883,
+          "rerank": 0.0435
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "南太行打车到马武寨约 70 元/人，按 5 人分摊[1]。该行程起点是马武寨、终点是韩口[1][5]。资料里没有记录包车总价或单人独乘的价格。",
+      "rewritten": "南太行打车去起点花了多少钱",
+      "rewritten_gold": "南太行交通和门票多少钱",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 3,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 15768.7,
+      "tokens": 710
+    },
+    {
+      "id": "E119",
+      "type": "colloquial",
+      "question": "在哪能下撤",
+      "gold_docs": [
+        "gn-route-02"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "gn-route-02",
+        "gn-faq-01",
+        "gn-route-02",
+        "gn-route-01",
+        "gn-gear-02"
+      ],
+      "top5": [
+        "gn-route-02",
+        "gn-faq-01",
+        "gn-route-02",
+        "gn-route-01",
+        "gn-gear-02"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "gn-route-02",
+          "vec": 0.5523,
+          "rerank": 0.8802
+        },
+        {
+          "doc_id": "gn-faq-01",
+          "vec": 0.5551,
+          "rerank": 0.8556
+        },
+        {
+          "doc_id": "gn-route-02",
+          "vec": 0.5411,
+          "rerank": 0.8305
+        },
+        {
+          "doc_id": "gn-route-01",
+          "vec": 0.5743,
+          "rerank": 0.6113
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.5156,
+          "rerank": 0.564
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "格聂每天18公里的C线可下撤的位置包括日照金山营地（海拔4,288米）、夯达营地以及沿途多处开阔平地[1][4]。日照金山营地是本次行程最高的营地，状态不行时往下撤比继续翻过去划算[1]；夯达营地是终点营地，撤到这里等于提前结束行程[1]；沿途平地不是正式营地、没有补给，但可以就地扎营等待或原路折返[1]。资料里没有记录除这三类以外的其他下撤点。",
+      "rewritten": "格聂每天18公里的路线在哪能下撤",
+      "rewritten_gold": "格聂在哪里能下撤",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 5,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 16757.3,
+      "tokens": 936
+    },
+    {
+      "id": "E120",
+      "type": "colloquial",
+      "question": "几点下",
+      "gold_docs": [
+        "gn-climate-02"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "gn-climate-02",
+        "gn-climate-02",
+        "gn-gear-02",
+        "gn-gear-02",
+        "gn-climate-02"
+      ],
+      "top5": [
+        "gn-climate-02",
+        "gn-climate-02",
+        "gn-gear-02",
+        "gn-gear-02",
+        "gn-climate-02"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "gn-climate-02",
+          "vec": 0.67,
+          "rerank": 0.9913
+        },
+        {
+          "doc_id": "gn-climate-02",
+          "vec": 0.6435,
+          "rerank": 0.9692
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.6183,
+          "rerank": 0.9688
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.5652,
+          "rerank": 0.8987
+        },
+        {
+          "doc_id": "gn-climate-02",
+          "vec": 0.5694,
+          "rerank": 0.7732
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "格聂8月这5天每天都有雨，起雨集中在下午2–4点、傍晚6–7点雨势明显加大[1][3]。依据是8月9日至13日实测记录：下午2–4点开始起雨、多为阵性降水，傍晚6–7点是当天最大的一段[1]；同期格聂C线的记录也写\"每天下午到傍晚有雨\"[3]。另外早上有雾且雾很大、能见度差，白天散掉[1]。资料里没有记录除这几个时段外其他具体几点下雨。",
+      "rewritten": "格聂八月每天几点下雨",
+      "rewritten_gold": "格聂八月一般几点下雨",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 5,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 30219.3,
+      "tokens": 939
+    },
+    {
+      "id": "E121",
+      "type": "colloquial",
+      "question": "有雾吗",
+      "gold_docs": [
+        "nth-climate-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "nth-climate-01",
+        "nth-climate-01",
+        "nth-climate-02",
+        "nth-climate-01",
+        "nth-climate-01"
+      ],
+      "top5": [
+        "nth-climate-01",
+        "nth-climate-01",
+        "nth-climate-02",
+        "nth-climate-01",
+        "nth-climate-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "nth-climate-01",
+          "vec": 0.6256,
+          "rerank": 0.9924
+        },
+        {
+          "doc_id": "nth-climate-01",
+          "vec": 0.6567,
+          "rerank": 0.9885
+        },
+        {
+          "doc_id": "nth-climate-02",
+          "vec": 0.5491,
+          "rerank": 0.9825
+        },
+        {
+          "doc_id": "nth-climate-01",
+          "vec": 0.6352,
+          "rerank": 0.9821
+        },
+        {
+          "doc_id": "nth-climate-01",
+          "vec": 0.6229,
+          "rerank": 0.9544
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "资料里没有记录南太行八月夜间是否有雾[1][2]。资料只记录了两条线“早上都有雾”，以及雾是阵发的、起来时能见度骤降[1][2]。资料里没有记录夜间起雾的情况。",
+      "rewritten": "南太行八月夜里有雾吗",
+      "rewritten_gold": "南太行八月有雾吗",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 4,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 27222.9,
+      "tokens": 847
+    },
+    {
+      "id": "E122",
+      "type": "colloquial",
+      "question": "有磨脚吗",
+      "gold_docs": [
+        "wg-gear-02"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "wg-gear-02",
+        "gn-gear-02",
+        "nth-gear-02",
+        "nth-gear-02",
+        "nth-gear-02"
+      ],
+      "top5": [
+        "wg-gear-02",
+        "gn-gear-02",
+        "nth-gear-02",
+        "nth-gear-02",
+        "nth-gear-02"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "wg-gear-02",
+          "vec": 0.6077,
+          "rerank": 0.9703
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.5587,
+          "rerank": 0.8738
+        },
+        {
+          "doc_id": "nth-gear-02",
+          "vec": 0.5057,
+          "rerank": 0.6495
+        },
+        {
+          "doc_id": "nth-gear-02",
+          "vec": 0.5222,
+          "rerank": 0.4439
+        },
+        {
+          "doc_id": "nth-gear-02",
+          "vec": 0.5885,
+          "rerank": 0.2035
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "资料里没有记录武功山穿篮球鞋是否磨脚。资料[1]的武功山记录只提到鞋没有进水、没有明显打滑、也没有磨脚，但未写明所穿鞋款[1]；资料[5]称武功山与格聂、南太行是同一双安踏欧文一（黑武士）篮球鞋[5]，而资料[2]格聂记录为不磨脚[2]、资料[3]南太行记录为全程没有磨脚、没有起泡[3]，但这两条都不是武功山的实测记录。",
+      "rewritten": "武功山穿篮球鞋有磨脚吗",
+      "rewritten_gold": "武功山篮球鞋磨脚吗",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 8,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 31571.5,
+      "tokens": 960
+    },
+    {
+      "id": "E123",
+      "type": "colloquial",
+      "question": "武功山也够吗",
+      "gold_docs": [
+        "wg-gear-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "wg-gear-01",
+        "wg-climate-01",
+        "wg-gear-01",
+        "wg-climate-01",
+        "gn-gear-01"
+      ],
+      "top5": [
+        "wg-gear-01",
+        "wg-climate-01",
+        "wg-gear-01",
+        "wg-climate-01",
+        "gn-gear-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "wg-gear-01",
+          "vec": 0.6705,
+          "rerank": 0.9973
+        },
+        {
+          "doc_id": "wg-climate-01",
+          "vec": 0.6881,
+          "rerank": 0.9965
+        },
+        {
+          "doc_id": "wg-gear-01",
+          "vec": 0.6882,
+          "rerank": 0.9905
+        },
+        {
+          "doc_id": "wg-climate-01",
+          "vec": 0.533,
+          "rerank": 0.983
+        },
+        {
+          "doc_id": "gn-gear-01",
+          "vec": 0.577,
+          "rerank": 0.9752
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "舒适温标 5℃ 的睡袋在武功山 12 月夜里体感约 10℃ 的条件下够用，因为温标余量还有约 5℃、躺下不觉得冷也没被冷醒[1][3]。这一判断是体感估计而非温度计实测，资料明确说没有带温度计、只有体感判断[4]。同一睡袋在格聂 8 月体感约 0℃ 的那晚不够、凌晨被冷醒两次，说明结论取决于温度而非路线名字[2][3][5]。资料之间没有不一致的说法。",
+      "rewritten": "武功山睡袋够吗",
+      "rewritten_gold": "武功山同一套睡袋够吗",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "medium",
+      "cite_pass": 6,
+      "cite_weak": 0,
+      "cite_fail": 1,
+      "latency_ms": 29666.3,
+      "tokens": 1115
+    },
+    {
+      "id": "E124",
+      "type": "colloquial",
+      "question": "南太行那次呢",
+      "gold_docs": [
+        "nth-gear-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "nth-gear-01",
+        "gn-gear-02",
+        "wg-gear-02",
+        "nth-gear-01",
+        "wg-gear-02"
+      ],
+      "top5": [
+        "nth-gear-01",
+        "gn-gear-02",
+        "wg-gear-02",
+        "nth-gear-01",
+        "wg-gear-02"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "nth-gear-01",
+          "vec": 0.5423,
+          "rerank": 0.9484
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.531,
+          "rerank": 0.8074
+        },
+        {
+          "doc_id": "wg-gear-02",
+          "vec": 0.4815,
+          "rerank": 0.7946
+        },
+        {
+          "doc_id": "nth-gear-01",
+          "vec": 0.5322,
+          "rerank": 0.6757
+        },
+        {
+          "doc_id": "wg-gear-02",
+          "vec": 0.4761,
+          "rerank": 0.6017
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "南太行8月那趟冲锋衣外层撑住了，没有出现被彻底击穿的情况[1]。同程的短板在鞋而非冲锋衣，篮球鞋没有防水膜，大雨下持续行走必然进水[1][4]。湿透衣物叠加阵大风导致轻微失温，处理是喝热水、脱掉湿透的衣物[1]。资料里没有记录该次冲锋衣的具体型号。",
+      "rewritten": "南太行那次冲锋衣表现如何",
+      "rewritten_gold": "南太行冲锋衣表现怎样",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 4,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 22234.4,
+      "tokens": 834
+    },
+    {
+      "id": "E125",
+      "type": "colloquial",
+      "question": "格聂有下撤点吗",
+      "gold_docs": [
+        "gn-route-02"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "gn-route-02",
+        "gn-route-02",
+        "gn-route-02",
+        "gn-risk-01",
+        "gn-faq-01"
+      ],
+      "top5": [
+        "gn-route-02",
+        "gn-route-02",
+        "gn-route-02",
+        "gn-risk-01",
+        "gn-faq-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "gn-route-02",
+          "vec": 0.6047,
+          "rerank": 0.9914
+        },
+        {
+          "doc_id": "gn-route-02",
+          "vec": 0.5491,
+          "rerank": 0.9894
+        },
+        {
+          "doc_id": "gn-route-02",
+          "vec": 0.5721,
+          "rerank": 0.967
+        },
+        {
+          "doc_id": "gn-risk-01",
+          "vec": 0.5132,
+          "rerank": 0.9417
+        },
+        {
+          "doc_id": "gn-faq-01",
+          "vec": 0.4812,
+          "rerank": 0.6965
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "格聂牧场路线有可当撤退节点的地方，但本次8月行程没有启用任何撤退点[2][3]。可作撤退节点的有三类：日照金山营地（海拔4,288米，本次行程最高、最冷的营地，状态不行时往下撤比继续翻过去划算）、夯达营地（本次终点营地，撤到这里等于提前结束行程）、沿途各个平地（C线多处开阔平地，可扎营等待或原路折返，但不是正式营地、没有补给）[3]。是否下撤的实际依据是队员状态而非里程，本次高反和一次轻度失温都靠原地处理缓过来，没有触发下撤[1][4]。资料里没有记录这三类节点之外的其他下撤点。",
+      "rewritten": "格聂有下撤点吗",
+      "rewritten_gold": "格聂有哪些下撤点",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 5,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 18349.5,
+      "tokens": 969
+    },
+    {
+      "id": "E126",
+      "type": "colloquial",
+      "question": "武功山呢",
+      "gold_docs": [
+        "wg-faq-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "wg-faq-01",
+        "gn-faq-01",
+        "wg-faq-01",
+        "gn-faq-01",
+        "nth-faq-01"
+      ],
+      "top5": [
+        "wg-faq-01",
+        "gn-faq-01",
+        "wg-faq-01",
+        "gn-faq-01",
+        "nth-faq-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "wg-faq-01",
+          "vec": 0.7266,
+          "rerank": 0.9884
+        },
+        {
+          "doc_id": "gn-faq-01",
+          "vec": 0.667,
+          "rerank": 0.9832
+        },
+        {
+          "doc_id": "wg-faq-01",
+          "vec": 0.6693,
+          "rerank": 0.9654
+        },
+        {
+          "doc_id": "gn-faq-01",
+          "vec": 0.5873,
+          "rerank": 0.9142
+        },
+        {
+          "doc_id": "nth-faq-01",
+          "vec": 0.594,
+          "rerank": 0.9121
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "武功山补给方便，中途都是补给点，沿途能买到水和吃的[1][3]。在本人三次行程的实际体验排序中，武功山是三条线里补给最方便的一条，排序为格聂最稀疏 < 南太行少量 < 武功山最方便[2][5]。该排序口径是本人实际体验排序，不是按里程或补给点数量做的统计[1][2]。资料里没有记录具体的补给点数量或价格。",
+      "rewritten": "武功山补给方便吗",
+      "rewritten_gold": "武功山补给方便吗",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 6,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 25120.5,
+      "tokens": 1023
+    },
+    {
+      "id": "E127",
+      "type": "colloquial",
+      "question": "南太行失温呢",
+      "gold_docs": [
+        "nth-risk-01"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-gear-01"
+      ],
+      "top5": [
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-gear-01"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "nth-risk-01",
+          "vec": 0.6195,
+          "rerank": 0.983
+        },
+        {
+          "doc_id": "nth-risk-01",
+          "vec": 0.5804,
+          "rerank": 0.9692
+        },
+        {
+          "doc_id": "nth-risk-01",
+          "vec": 0.5937,
+          "rerank": 0.9122
+        },
+        {
+          "doc_id": "nth-risk-01",
+          "vec": 0.5619,
+          "rerank": 0.9055
+        },
+        {
+          "doc_id": "nth-gear-01",
+          "vec": 0.553,
+          "rerank": 0.8797
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "南太行这趟出现了轻微失温，诱因是湿透衣物叠加阵大风[4][5]。失温发生在8月大雨+大风、下午到傍晚温度下行三个条件同时成立时，缺任何一条大概只到\"淋湿了不舒服\"，不会到失温前兆[1]。处理是喝热水加脱掉湿透的衣物，先切断湿衣持续带走体温这条链[2]。资料里没有记录失温的具体体温数值或严重程度分级。",
+      "rewritten": "南太行失温情况如何",
+      "rewritten_gold": "南太行失温怎么处理",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 4,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 22597.2,
+      "tokens": 897
+    },
+    {
+      "id": "E128",
+      "type": "colloquial",
+      "question": "格聂几点下",
+      "gold_docs": [
+        "gn-climate-02"
+      ],
+      "must_refuse": false,
+      "boundary_kind": "",
+      "hit_docs": [
+        "gn-climate-02",
+        "gn-gear-02",
+        "gn-climate-02",
+        "gn-gear-02",
+        "wg-gear-02"
+      ],
+      "top5": [
+        "gn-climate-02",
+        "gn-gear-02",
+        "gn-climate-02",
+        "gn-gear-02",
+        "wg-gear-02"
+      ],
+      "hit_scores": [
+        {
+          "doc_id": "gn-climate-02",
+          "vec": 0.5864,
+          "rerank": 0.8355
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.551,
+          "rerank": 0.6987
+        },
+        {
+          "doc_id": "gn-climate-02",
+          "vec": 0.5492,
+          "rerank": 0.5808
+        },
+        {
+          "doc_id": "gn-gear-02",
+          "vec": 0.5465,
+          "rerank": 0.3559
+        },
+        {
+          "doc_id": "wg-gear-02",
+          "vec": 0.4926,
+          "rerank": 0.3284
+        }
+      ],
+      "refused": false,
+      "refuse_reason": "",
+      "answer": "格聂8月午后到傍晚的阵性降水从下午2–4点起雨、傍晚6–7点加大[1]。另一份格聂8月实测只记\"每天下午到傍晚有雨\"，未给出具体起止钟点[2]。资料里没有记录其他更精确的降雨时刻。",
+      "rewritten": "格聂几点下雨",
+      "rewritten_gold": "格聂一般几点下雨",
+      "gold_specs": [],
+      "spec_ok": null,
+      "degraded": false,
+      "confidence": "high",
+      "cite_pass": 2,
+      "cite_weak": 0,
+      "cite_fail": 0,
+      "latency_ms": 21717.1,
+      "tokens": 865
+    }
+  ]
+}

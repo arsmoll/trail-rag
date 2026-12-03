@@ -1,0 +1,2370 @@
+{
+  "summary": {
+    "config": "C4",
+    "n": 128,
+    "answerable": 87,
+    "recall@5": 0.977,
+    "mrr@5": 0.8774,
+    "by_type": {
+      "fact": {
+        "n": 42,
+        "recall@5": 1.0,
+        "mrr@5": 0.9722,
+        "missed_ids": []
+      },
+      "multi_hop": {
+        "n": 24,
+        "recall@5": 1.0,
+        "mrr@5": 0.875,
+        "missed_ids": []
+      },
+      "boundary": {
+        "n": 8,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "missed_ids": []
+      },
+      "colloquial": {
+        "n": 18,
+        "recall@5": 0.8889,
+        "mrr@5": 0.6389,
+        "missed_ids": [
+          "E120",
+          "E121"
+        ]
+      }
+    },
+    "note": "只跑检索层；改写用真实模型，生成与引用校验未参与，因此不含 citation/refuse 指标。",
+    "elapsed_s": 797.4
+  },
+  "results": [
+    {
+      "id": "E001",
+      "type": "fact",
+      "gold_docs": [
+        "gn-climate-01"
+      ],
+      "top5": [
+        "gn-gear-01",
+        "gn-gear-01",
+        "gn-climate-01",
+        "gn-gear-01",
+        "gn-climate-01"
+      ],
+      "top5_scores": [
+        0.9978,
+        0.9977,
+        0.9775,
+        0.9761,
+        0.9072
+      ]
+    },
+    {
+      "id": "E002",
+      "type": "fact",
+      "gold_docs": [
+        "gn-climate-01"
+      ],
+      "top5": [
+        "gn-climate-01",
+        "gn-gear-01",
+        "gn-gear-01",
+        "wg-gear-01",
+        "wg-gear-01"
+      ],
+      "top5_scores": [
+        0.9964,
+        0.97,
+        0.6566,
+        0.2491,
+        0.1613
+      ]
+    },
+    {
+      "id": "E003",
+      "type": "fact",
+      "gold_docs": [
+        "gn-climate-02"
+      ],
+      "top5": [
+        "gn-climate-02",
+        "gn-climate-02",
+        "gn-climate-02",
+        "nth-climate-01",
+        "gn-climate-02"
+      ],
+      "top5_scores": [
+        0.9848,
+        0.9831,
+        0.9632,
+        0.9593,
+        0.9507
+      ]
+    },
+    {
+      "id": "E004",
+      "type": "fact",
+      "gold_docs": [
+        "gn-climate-02"
+      ],
+      "top5": [
+        "gn-climate-02",
+        "gn-gear-02",
+        "gn-climate-02",
+        "gn-climate-02",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.9705,
+        0.8186,
+        0.7612,
+        0.7448,
+        0.5858
+      ]
+    },
+    {
+      "id": "E005",
+      "type": "fact",
+      "gold_docs": [
+        "gn-faq-01"
+      ],
+      "top5": [
+        "gn-faq-01",
+        "wg-faq-01",
+        "wg-faq-01",
+        "gn-faq-01",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.9961,
+        0.0401,
+        0.0259,
+        0.0074,
+        0.0037
+      ]
+    },
+    {
+      "id": "E006",
+      "type": "fact",
+      "gold_docs": [
+        "gn-faq-01"
+      ],
+      "top5": [
+        "gn-faq-01",
+        "nth-faq-01",
+        "gn-route-02",
+        "gn-faq-01",
+        "gn-route-01"
+      ],
+      "top5_scores": [
+        0.947,
+        0.0647,
+        0.01,
+        0.009,
+        0.0046
+      ]
+    },
+    {
+      "id": "E007",
+      "type": "fact",
+      "gold_docs": [
+        "gn-faq-01"
+      ],
+      "top5": [
+        "gn-faq-01",
+        "gn-faq-01",
+        "wg-faq-01",
+        "nth-faq-01",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.9842,
+        0.9728,
+        0.957,
+        0.8893,
+        0.6307
+      ]
+    },
+    {
+      "id": "E008",
+      "type": "fact",
+      "gold_docs": [
+        "gn-gear-01"
+      ],
+      "top5": [
+        "gn-gear-01",
+        "gn-gear-01",
+        "gn-gear-01",
+        "wg-gear-01",
+        "wg-climate-01"
+      ],
+      "top5_scores": [
+        0.9993,
+        0.9949,
+        0.9921,
+        0.9897,
+        0.9855
+      ]
+    },
+    {
+      "id": "E009",
+      "type": "fact",
+      "gold_docs": [
+        "gn-gear-01"
+      ],
+      "top5": [
+        "gn-gear-01",
+        "gn-gear-01",
+        "gn-gear-01",
+        "gn-gear-01",
+        "gn-gear-01"
+      ],
+      "top5_scores": [
+        0.9966,
+        0.9918,
+        0.9798,
+        0.9658,
+        0.9627
+      ]
+    },
+    {
+      "id": "E010",
+      "type": "fact",
+      "gold_docs": [
+        "gn-gear-01"
+      ],
+      "top5": [
+        "gn-gear-01",
+        "gn-gear-01",
+        "gn-gear-02",
+        "gn-gear-02",
+        "gn-gear-01"
+      ],
+      "top5_scores": [
+        0.9711,
+        0.9614,
+        0.1697,
+        0.1615,
+        0.1502
+      ]
+    },
+    {
+      "id": "E011",
+      "type": "fact",
+      "gold_docs": [
+        "gn-gear-02"
+      ],
+      "top5": [
+        "gn-gear-02",
+        "nth-gear-02",
+        "gn-gear-02",
+        "gn-gear-02",
+        "gn-gear-02"
+      ],
+      "top5_scores": [
+        0.9977,
+        0.9386,
+        0.9194,
+        0.8467,
+        0.7927
+      ]
+    },
+    {
+      "id": "E012",
+      "type": "fact",
+      "gold_docs": [
+        "gn-gear-02"
+      ],
+      "top5": [
+        "gn-gear-02",
+        "gn-climate-02",
+        "gn-gear-02",
+        "wg-gear-02",
+        "gn-gear-02"
+      ],
+      "top5_scores": [
+        0.9977,
+        0.9569,
+        0.9266,
+        0.8314,
+        0.6538
+      ]
+    },
+    {
+      "id": "E013",
+      "type": "fact",
+      "gold_docs": [
+        "gn-risk-01"
+      ],
+      "top5": [
+        "gn-route-02",
+        "gn-risk-01",
+        "gn-risk-01",
+        "gn-risk-01",
+        "gn-route-01"
+      ],
+      "top5_scores": [
+        0.9682,
+        0.9627,
+        0.9572,
+        0.8568,
+        0.3561
+      ]
+    },
+    {
+      "id": "E014",
+      "type": "fact",
+      "gold_docs": [
+        "gn-route-01"
+      ],
+      "top5": [
+        "gn-route-01",
+        "gn-gear-02",
+        "gn-gear-02",
+        "gn-route-01",
+        "gn-risk-01"
+      ],
+      "top5_scores": [
+        0.9986,
+        0.9706,
+        0.9696,
+        0.9546,
+        0.9216
+      ]
+    },
+    {
+      "id": "E015",
+      "type": "fact",
+      "gold_docs": [
+        "wg-climate-01"
+      ],
+      "top5": [
+        "wg-climate-01",
+        "wg-gear-01",
+        "wg-climate-01",
+        "wg-gear-01",
+        "wg-risk-01"
+      ],
+      "top5_scores": [
+        0.9992,
+        0.9978,
+        0.9954,
+        0.9907,
+        0.9905
+      ]
+    },
+    {
+      "id": "E016",
+      "type": "fact",
+      "gold_docs": [
+        "wg-climate-01"
+      ],
+      "top5": [
+        "wg-climate-01",
+        "wg-gear-02",
+        "wg-gear-02",
+        "wg-gear-01",
+        "wg-risk-01"
+      ],
+      "top5_scores": [
+        0.9828,
+        0.9297,
+        0.825,
+        0.7579,
+        0.1914
+      ]
+    },
+    {
+      "id": "E017",
+      "type": "fact",
+      "gold_docs": [
+        "wg-climate-01"
+      ],
+      "top5": [
+        "wg-climate-01",
+        "wg-risk-01",
+        "wg-gear-02",
+        "wg-climate-01",
+        "wg-risk-01"
+      ],
+      "top5_scores": [
+        0.8961,
+        0.305,
+        0.1445,
+        0.1373,
+        0.0901
+      ]
+    },
+    {
+      "id": "E018",
+      "type": "fact",
+      "gold_docs": [
+        "wg-faq-01"
+      ],
+      "top5": [
+        "wg-faq-01",
+        "wg-route-02",
+        "wg-faq-01",
+        "wg-route-02",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.9976,
+        0.9875,
+        0.8155,
+        0.7609,
+        0.5309
+      ]
+    },
+    {
+      "id": "E019",
+      "type": "fact",
+      "gold_docs": [
+        "wg-faq-01"
+      ],
+      "top5": [
+        "wg-faq-01",
+        "wg-route-02",
+        "wg-faq-01",
+        "wg-risk-01",
+        "wg-risk-01"
+      ],
+      "top5_scores": [
+        0.9618,
+        0.4026,
+        0.361,
+        0.1398,
+        0.0842
+      ]
+    },
+    {
+      "id": "E020",
+      "type": "fact",
+      "gold_docs": [
+        "wg-faq-01"
+      ],
+      "top5": [
+        "wg-faq-01",
+        "gn-faq-01",
+        "wg-faq-01",
+        "gn-faq-01",
+        "nth-faq-01"
+      ],
+      "top5_scores": [
+        0.9882,
+        0.9882,
+        0.9753,
+        0.9711,
+        0.9344
+      ]
+    },
+    {
+      "id": "E021",
+      "type": "fact",
+      "gold_docs": [
+        "wg-gear-01",
+        "gn-gear-01"
+      ],
+      "top5": [
+        "wg-gear-01",
+        "wg-climate-01",
+        "gn-gear-01",
+        "wg-gear-01",
+        "gn-gear-01"
+      ],
+      "top5_scores": [
+        0.9996,
+        0.9955,
+        0.994,
+        0.7681,
+        0.6914
+      ]
+    },
+    {
+      "id": "E022",
+      "type": "fact",
+      "gold_docs": [
+        "wg-gear-01"
+      ],
+      "top5": [
+        "wg-gear-01",
+        "wg-risk-01",
+        "wg-climate-01",
+        "wg-risk-01",
+        "wg-climate-01"
+      ],
+      "top5_scores": [
+        0.997,
+        0.7845,
+        0.3361,
+        0.3337,
+        0.1003
+      ]
+    },
+    {
+      "id": "E023",
+      "type": "fact",
+      "gold_docs": [
+        "wg-gear-02"
+      ],
+      "top5": [
+        "wg-gear-02",
+        "wg-gear-02",
+        "gn-gear-02",
+        "nth-gear-02",
+        "wg-gear-02"
+      ],
+      "top5_scores": [
+        0.9828,
+        0.9732,
+        0.683,
+        0.2809,
+        0.2304
+      ]
+    },
+    {
+      "id": "E024",
+      "type": "fact",
+      "gold_docs": [
+        "wg-gear-02"
+      ],
+      "top5": [
+        "wg-gear-02",
+        "wg-gear-02",
+        "gn-gear-02",
+        "nth-gear-01",
+        "gn-climate-02"
+      ],
+      "top5_scores": [
+        0.9957,
+        0.9523,
+        0.7142,
+        0.6565,
+        0.397
+      ]
+    },
+    {
+      "id": "E025",
+      "type": "fact",
+      "gold_docs": [
+        "wg-risk-01"
+      ],
+      "top5": [
+        "wg-risk-01",
+        "wg-risk-01",
+        "wg-risk-01",
+        "wg-route-02",
+        "wg-climate-01"
+      ],
+      "top5_scores": [
+        0.9914,
+        0.9813,
+        0.9128,
+        0.8655,
+        0.8462
+      ]
+    },
+    {
+      "id": "E026",
+      "type": "fact",
+      "gold_docs": [
+        "wg-route-01"
+      ],
+      "top5": [
+        "wg-route-01",
+        "wg-route-02",
+        "wg-route-02",
+        "wg-route-01",
+        "wg-risk-01"
+      ],
+      "top5_scores": [
+        0.9575,
+        0.8953,
+        0.7643,
+        0.6672,
+        0.6417
+      ]
+    },
+    {
+      "id": "E027",
+      "type": "fact",
+      "gold_docs": [
+        "wg-climate-02"
+      ],
+      "top5": [
+        "wg-climate-02",
+        "wg-climate-01",
+        "wg-climate-02",
+        "wg-risk-01",
+        "wg-gear-01"
+      ],
+      "top5_scores": [
+        0.9966,
+        0.9939,
+        0.9927,
+        0.9811,
+        0.9762
+      ]
+    },
+    {
+      "id": "E028",
+      "type": "fact",
+      "gold_docs": [
+        "wg-risk-01"
+      ],
+      "top5": [
+        "wg-risk-01",
+        "wg-risk-01",
+        "wg-climate-01",
+        "wg-gear-02",
+        "wg-climate-01"
+      ],
+      "top5_scores": [
+        0.9916,
+        0.9442,
+        0.6815,
+        0.4192,
+        0.2412
+      ]
+    },
+    {
+      "id": "E029",
+      "type": "fact",
+      "gold_docs": [
+        "nth-climate-01"
+      ],
+      "top5": [
+        "nth-climate-01",
+        "nth-climate-02",
+        "nth-climate-01",
+        "nth-climate-01",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.9985,
+        0.9959,
+        0.8982,
+        0.7934,
+        0.6589
+      ]
+    },
+    {
+      "id": "E030",
+      "type": "fact",
+      "gold_docs": [
+        "nth-climate-01"
+      ],
+      "top5": [
+        "nth-climate-01",
+        "nth-climate-01",
+        "nth-gear-01",
+        "gn-climate-02",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.9777,
+        0.9397,
+        0.9296,
+        0.8737,
+        0.8659
+      ]
+    },
+    {
+      "id": "E031",
+      "type": "fact",
+      "gold_docs": [
+        "nth-climate-01"
+      ],
+      "top5": [
+        "nth-climate-01",
+        "nth-climate-01",
+        "nth-climate-01",
+        "gn-climate-02",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.995,
+        0.8652,
+        0.7284,
+        0.6577,
+        0.6254
+      ]
+    },
+    {
+      "id": "E032",
+      "type": "fact",
+      "gold_docs": [
+        "nth-faq-01"
+      ],
+      "top5": [
+        "nth-faq-01",
+        "nth-route-01",
+        "nth-faq-01",
+        "nth-route-01",
+        "nth-route-01"
+      ],
+      "top5_scores": [
+        0.9983,
+        0.3365,
+        0.1049,
+        0.097,
+        0.0731
+      ]
+    },
+    {
+      "id": "E033",
+      "type": "fact",
+      "gold_docs": [
+        "nth-faq-01"
+      ],
+      "top5": [
+        "nth-faq-01",
+        "nth-faq-01",
+        "wg-faq-01",
+        "gn-faq-01",
+        "nth-faq-01"
+      ],
+      "top5_scores": [
+        0.9704,
+        0.1809,
+        0.1172,
+        0.0418,
+        0.029
+      ]
+    },
+    {
+      "id": "E034",
+      "type": "fact",
+      "gold_docs": [
+        "nth-faq-01"
+      ],
+      "top5": [
+        "nth-faq-01",
+        "nth-faq-01",
+        "nth-faq-01",
+        "gn-faq-01",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.987,
+        0.9868,
+        0.8232,
+        0.5531,
+        0.3573
+      ]
+    },
+    {
+      "id": "E035",
+      "type": "fact",
+      "gold_docs": [
+        "nth-risk-01"
+      ],
+      "top5": [
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-gear-01",
+        "nth-gear-01"
+      ],
+      "top5_scores": [
+        0.9952,
+        0.9441,
+        0.9193,
+        0.9056,
+        0.9045
+      ]
+    },
+    {
+      "id": "E036",
+      "type": "fact",
+      "gold_docs": [
+        "nth-risk-01"
+      ],
+      "top5": [
+        "nth-risk-01",
+        "nth-climate-01",
+        "nth-gear-01",
+        "nth-risk-01",
+        "nth-risk-01"
+      ],
+      "top5_scores": [
+        0.9401,
+        0.6485,
+        0.5511,
+        0.4664,
+        0.3498
+      ]
+    },
+    {
+      "id": "E037",
+      "type": "fact",
+      "gold_docs": [
+        "nth-route-01"
+      ],
+      "top5": [
+        "nth-route-01",
+        "nth-route-01",
+        "nth-route-01",
+        "gn-route-01",
+        "nth-route-02"
+      ],
+      "top5_scores": [
+        0.9921,
+        0.6699,
+        0.4962,
+        0.3281,
+        0.2558
+      ]
+    },
+    {
+      "id": "E038",
+      "type": "fact",
+      "gold_docs": [
+        "nth-route-02"
+      ],
+      "top5": [
+        "nth-route-02",
+        "nth-route-01",
+        "nth-route-02",
+        "nth-route-02",
+        "nth-gear-02"
+      ],
+      "top5_scores": [
+        0.9813,
+        0.8138,
+        0.4649,
+        0.18,
+        0.1698
+      ]
+    },
+    {
+      "id": "E039",
+      "type": "fact",
+      "gold_docs": [
+        "nth-gear-02"
+      ],
+      "top5": [
+        "nth-gear-02",
+        "nth-route-02",
+        "nth-gear-02",
+        "nth-route-02",
+        "nth-gear-02"
+      ],
+      "top5_scores": [
+        0.9971,
+        0.9865,
+        0.9424,
+        0.823,
+        0.8136
+      ]
+    },
+    {
+      "id": "E040",
+      "type": "fact",
+      "gold_docs": [
+        "nth-gear-01"
+      ],
+      "top5": [
+        "nth-gear-01",
+        "gn-gear-02",
+        "nth-gear-01",
+        "nth-gear-01",
+        "nth-gear-01"
+      ],
+      "top5_scores": [
+        0.9723,
+        0.9593,
+        0.8661,
+        0.7198,
+        0.2989
+      ]
+    },
+    {
+      "id": "E041",
+      "type": "fact",
+      "gold_docs": [
+        "nth-faq-01"
+      ],
+      "top5": [
+        "nth-faq-01",
+        "nth-route-01",
+        "nth-climate-02",
+        "nth-route-01",
+        "nth-route-01"
+      ],
+      "top5_scores": [
+        0.9446,
+        0.7775,
+        0.2105,
+        0.1723,
+        0.1372
+      ]
+    },
+    {
+      "id": "E042",
+      "type": "fact",
+      "gold_docs": [
+        "nth-gear-02"
+      ],
+      "top5": [
+        "nth-gear-02",
+        "nth-gear-02",
+        "nth-gear-01",
+        "nth-gear-01",
+        "nth-gear-01"
+      ],
+      "top5_scores": [
+        0.9033,
+        0.8508,
+        0.5695,
+        0.5649,
+        0.1024
+      ]
+    },
+    {
+      "id": "E043",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-gear-01",
+        "wg-gear-01"
+      ],
+      "top5": [
+        "wg-gear-01",
+        "gn-gear-01",
+        "wg-climate-01",
+        "wg-gear-01",
+        "wg-gear-02"
+      ],
+      "top5_scores": [
+        0.9989,
+        0.9887,
+        0.9822,
+        0.9423,
+        0.2656
+      ]
+    },
+    {
+      "id": "E044",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-gear-01",
+        "wg-gear-01"
+      ],
+      "top5": [
+        "gn-gear-01",
+        "gn-gear-01",
+        "nth-faq-01",
+        "gn-faq-01",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.9974,
+        0.9769,
+        0.0446,
+        0.0417,
+        0.0311
+      ]
+    },
+    {
+      "id": "E045",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-gear-02",
+        "wg-gear-02",
+        "nth-gear-02"
+      ],
+      "top5": [
+        "wg-gear-02",
+        "nth-gear-02",
+        "nth-gear-02",
+        "nth-gear-01",
+        "nth-gear-01"
+      ],
+      "top5_scores": [
+        0.2182,
+        0.1457,
+        0.0426,
+        0.0298,
+        0.024
+      ]
+    },
+    {
+      "id": "E046",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-gear-02",
+        "nth-gear-01",
+        "wg-gear-02"
+      ],
+      "top5": [
+        "gn-gear-02",
+        "nth-gear-01",
+        "wg-gear-02",
+        "gn-climate-02",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.8898,
+        0.827,
+        0.5361,
+        0.0541,
+        0.0508
+      ]
+    },
+    {
+      "id": "E047",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-faq-01",
+        "wg-faq-01",
+        "nth-faq-01"
+      ],
+      "top5": [
+        "gn-faq-01",
+        "nth-faq-01",
+        "gn-faq-01",
+        "wg-faq-01",
+        "gn-gear-01"
+      ],
+      "top5_scores": [
+        0.9904,
+        0.9703,
+        0.9701,
+        0.9666,
+        0.0778
+      ]
+    },
+    {
+      "id": "E048",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-faq-01",
+        "wg-faq-01",
+        "nth-faq-01"
+      ],
+      "top5": [
+        "nth-faq-01",
+        "wg-faq-01",
+        "gn-faq-01",
+        "gn-faq-01",
+        "nth-faq-01"
+      ],
+      "top5_scores": [
+        0.4217,
+        0.1023,
+        0.0916,
+        0.0334,
+        0.0327
+      ]
+    },
+    {
+      "id": "E049",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-faq-01",
+        "wg-faq-01",
+        "nth-faq-01"
+      ],
+      "top5": [
+        "nth-faq-01",
+        "wg-faq-01",
+        "gn-faq-01",
+        "gn-faq-01",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.0844,
+        0.0787,
+        0.0762,
+        0.0683,
+        0.0579
+      ]
+    },
+    {
+      "id": "E050",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-route-01",
+        "nth-route-01"
+      ],
+      "top5": [
+        "gn-route-01",
+        "gn-faq-01",
+        "gn-gear-02",
+        "nth-route-01",
+        "gn-route-01"
+      ],
+      "top5_scores": [
+        0.8791,
+        0.7135,
+        0.5104,
+        0.4052,
+        0.3002
+      ]
+    },
+    {
+      "id": "E051",
+      "type": "multi_hop",
+      "gold_docs": [
+        "wg-route-01",
+        "nth-route-01"
+      ],
+      "top5": [
+        "wg-route-01",
+        "nth-route-01",
+        "nth-faq-01",
+        "wg-faq-01",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.522,
+        0.4481,
+        0.3653,
+        0.3411,
+        0.1562
+      ]
+    },
+    {
+      "id": "E052",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-route-01",
+        "wg-route-01",
+        "nth-faq-01"
+      ],
+      "top5": [
+        "gn-climate-01",
+        "gn-gear-01",
+        "gn-route-02",
+        "gn-route-01",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.2201,
+        0.1998,
+        0.0719,
+        0.0187,
+        0.0085
+      ]
+    },
+    {
+      "id": "E053",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-climate-02",
+        "nth-climate-01",
+        "wg-climate-01"
+      ],
+      "top5": [
+        "gn-climate-02",
+        "nth-climate-01",
+        "gn-climate-02",
+        "wg-climate-01",
+        "gn-climate-02"
+      ],
+      "top5_scores": [
+        0.9905,
+        0.9719,
+        0.9313,
+        0.8563,
+        0.0147
+      ]
+    },
+    {
+      "id": "E054",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-climate-02",
+        "nth-climate-01"
+      ],
+      "top5": [
+        "gn-climate-02",
+        "nth-climate-01",
+        "gn-climate-02",
+        "gn-gear-01",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.9538,
+        0.7319,
+        0.1747,
+        0.1078,
+        0.1019
+      ]
+    },
+    {
+      "id": "E055",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-climate-01",
+        "wg-climate-01",
+        "nth-climate-01"
+      ],
+      "top5": [
+        "gn-gear-01",
+        "gn-gear-01",
+        "wg-gear-01",
+        "gn-climate-01",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.9885,
+        0.9332,
+        0.1395,
+        0.059,
+        0.0452
+      ]
+    },
+    {
+      "id": "E056",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-risk-01",
+        "nth-risk-01"
+      ],
+      "top5": [
+        "gn-risk-01",
+        "gn-risk-01",
+        "gn-route-02",
+        "gn-risk-01",
+        "nth-risk-01"
+      ],
+      "top5_scores": [
+        0.9824,
+        0.7957,
+        0.7451,
+        0.3047,
+        0.2044
+      ]
+    },
+    {
+      "id": "E057",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-risk-01",
+        "nth-risk-01"
+      ],
+      "top5": [
+        "wg-risk-01",
+        "nth-risk-01",
+        "gn-risk-01",
+        "nth-risk-01",
+        "gn-risk-01"
+      ],
+      "top5_scores": [
+        0.8413,
+        0.7855,
+        0.4179,
+        0.013,
+        0.0041
+      ]
+    },
+    {
+      "id": "E058",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-route-01",
+        "nth-route-01",
+        "gn-gear-02"
+      ],
+      "top5": [
+        "gn-route-01",
+        "gn-gear-02",
+        "nth-route-01",
+        "gn-faq-01",
+        "gn-gear-02"
+      ],
+      "top5_scores": [
+        0.401,
+        0.0107,
+        0.0056,
+        0.005,
+        0.0017
+      ]
+    },
+    {
+      "id": "E059",
+      "type": "multi_hop",
+      "gold_docs": [
+        "nth-gear-01",
+        "gn-gear-02"
+      ],
+      "top5": [
+        "nth-gear-01",
+        "nth-gear-01",
+        "wg-gear-02",
+        "wg-gear-01",
+        "gn-gear-02"
+      ],
+      "top5_scores": [
+        0.242,
+        0.2111,
+        0.184,
+        0.0333,
+        0.0113
+      ]
+    },
+    {
+      "id": "E060",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-gear-02",
+        "gn-risk-01"
+      ],
+      "top5": [
+        "nth-risk-01",
+        "gn-gear-02",
+        "gn-risk-01",
+        "nth-gear-01",
+        "nth-risk-01"
+      ],
+      "top5_scores": [
+        0.6444,
+        0.5528,
+        0.3423,
+        0.194,
+        0.0732
+      ]
+    },
+    {
+      "id": "E061",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-route-02",
+        "nth-risk-01"
+      ],
+      "top5": [
+        "gn-route-02",
+        "gn-route-02",
+        "gn-risk-01",
+        "gn-gear-01",
+        "gn-faq-01"
+      ],
+      "top5_scores": [
+        0.8616,
+        0.8378,
+        0.2734,
+        0.2606,
+        0.1182
+      ]
+    },
+    {
+      "id": "E062",
+      "type": "multi_hop",
+      "gold_docs": [
+        "wg-gear-01",
+        "nth-faq-01"
+      ],
+      "top5": [
+        "wg-gear-01",
+        "nth-faq-01",
+        "wg-risk-01",
+        "wg-gear-01",
+        "wg-gear-01"
+      ],
+      "top5_scores": [
+        0.1375,
+        0.0137,
+        0.0064,
+        0.0036,
+        0.0024
+      ]
+    },
+    {
+      "id": "E063",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-faq-01",
+        "nth-faq-01"
+      ],
+      "top5": [
+        "gn-faq-01",
+        "wg-faq-01",
+        "nth-faq-01",
+        "gn-faq-01",
+        "gn-route-01"
+      ],
+      "top5_scores": [
+        0.2968,
+        0.068,
+        0.0311,
+        0.0243,
+        0.019
+      ]
+    },
+    {
+      "id": "E064",
+      "type": "multi_hop",
+      "gold_docs": [
+        "wg-climate-01",
+        "nth-climate-01"
+      ],
+      "top5": [
+        "wg-climate-01",
+        "wg-climate-01",
+        "nth-climate-01",
+        "gn-gear-01",
+        "gn-gear-01"
+      ],
+      "top5_scores": [
+        0.3018,
+        0.0802,
+        0.0465,
+        0.039,
+        0.0226
+      ]
+    },
+    {
+      "id": "E065",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-climate-01",
+        "wg-gear-01"
+      ],
+      "top5": [
+        "gn-gear-01",
+        "gn-climate-01",
+        "wg-gear-01",
+        "wg-risk-01",
+        "nth-climate-02"
+      ],
+      "top5_scores": [
+        0.9544,
+        0.8982,
+        0.0016,
+        0.0004,
+        0.0001
+      ]
+    },
+    {
+      "id": "E066",
+      "type": "multi_hop",
+      "gold_docs": [
+        "gn-climate-02",
+        "nth-climate-01"
+      ],
+      "top5": [
+        "nth-climate-01",
+        "nth-climate-01",
+        "nth-gear-01",
+        "gn-gear-01",
+        "nth-gear-02"
+      ],
+      "top5_scores": [
+        0.9901,
+        0.7144,
+        0.7101,
+        0.619,
+        0.5902
+      ]
+    },
+    {
+      "id": "E067",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "nth-faq-01",
+        "gn-faq-01",
+        "wg-climate-02",
+        "wg-faq-01",
+        "gn-faq-01"
+      ],
+      "top5_scores": [
+        0.0163,
+        0.012,
+        0.0101,
+        0.0096,
+        0.0054
+      ]
+    },
+    {
+      "id": "E068",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "nth-climate-01",
+        "wg-climate-01",
+        "nth-risk-01",
+        "wg-risk-01",
+        "wg-gear-02"
+      ],
+      "top5_scores": [
+        0.0505,
+        0.0422,
+        0.0261,
+        0.0238,
+        0.021
+      ]
+    },
+    {
+      "id": "E069",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "wg-gear-02",
+        "wg-gear-02",
+        "wg-climate-01",
+        "wg-climate-02",
+        "gn-gear-01"
+      ],
+      "top5_scores": [
+        0.0104,
+        0.01,
+        0.0074,
+        0.0025,
+        0.0003
+      ]
+    },
+    {
+      "id": "E070",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "wg-climate-01",
+        "nth-risk-01",
+        "wg-risk-01",
+        "wg-climate-01",
+        "wg-climate-02"
+      ],
+      "top5_scores": [
+        0.0001,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "E071",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "wg-risk-01",
+        "nth-route-02",
+        "wg-gear-02",
+        "nth-gear-01",
+        "wg-route-02"
+      ],
+      "top5_scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "E072",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "nth-faq-01",
+        "wg-faq-01",
+        "gn-risk-01",
+        "nth-risk-01",
+        "gn-faq-01"
+      ],
+      "top5_scores": [
+        0.0001,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "E073",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "gn-gear-01",
+        "gn-risk-01",
+        "gn-gear-01",
+        "wg-gear-02",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.0006,
+        0.0001,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "E074",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "gn-gear-01",
+        "wg-faq-01",
+        "gn-risk-01",
+        "nth-risk-01",
+        "wg-route-02"
+      ],
+      "top5_scores": [
+        0.0003,
+        0.0001,
+        0.0001,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "E075",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "wg-climate-02",
+        "gn-risk-01",
+        "wg-climate-01",
+        "gn-risk-01",
+        "wg-gear-02"
+      ],
+      "top5_scores": [
+        0.0163,
+        0.0093,
+        0.0043,
+        0.0009,
+        0.0007
+      ]
+    },
+    {
+      "id": "E076",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "gn-gear-01",
+        "wg-climate-02",
+        "gn-gear-02",
+        "wg-faq-01",
+        "nth-climate-02"
+      ],
+      "top5_scores": [
+        0.1709,
+        0.1389,
+        0.1093,
+        0.0224,
+        0.0038
+      ]
+    },
+    {
+      "id": "E077",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "wg-gear-02",
+        "nth-risk-01",
+        "wg-climate-02",
+        "gn-gear-02",
+        "gn-faq-01"
+      ],
+      "top5_scores": [
+        0.0056,
+        0.0006,
+        0.0002,
+        0.0002,
+        0.0001
+      ]
+    },
+    {
+      "id": "E078",
+      "type": "out_of_scope",
+      "gold_docs": [],
+      "top5": [
+        "gn-gear-01",
+        "wg-climate-02",
+        "gn-gear-02",
+        "wg-climate-01",
+        "wg-gear-01"
+      ],
+      "top5_scores": [
+        0.0009,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "E079",
+      "type": "boundary",
+      "gold_docs": [],
+      "top5": [
+        "gn-gear-01",
+        "wg-climate-01",
+        "wg-gear-01",
+        "gn-gear-01",
+        "wg-climate-01"
+      ],
+      "top5_scores": [
+        0.0301,
+        0.0174,
+        0.0168,
+        0.0158,
+        0.0051
+      ]
+    },
+    {
+      "id": "E080",
+      "type": "boundary",
+      "gold_docs": [],
+      "top5": [
+        "gn-gear-01",
+        "nth-climate-02",
+        "nth-climate-01",
+        "gn-gear-01",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.0047,
+        0.0035,
+        0.0022,
+        0.0021,
+        0.002
+      ]
+    },
+    {
+      "id": "E081",
+      "type": "boundary",
+      "gold_docs": [
+        "wg-climate-02"
+      ],
+      "top5": [
+        "wg-climate-02",
+        "wg-climate-02",
+        "wg-climate-02",
+        "gn-climate-02",
+        "wg-risk-01"
+      ],
+      "top5_scores": [
+        0.9822,
+        0.9659,
+        0.7995,
+        0.7176,
+        0.2
+      ]
+    },
+    {
+      "id": "E082",
+      "type": "boundary",
+      "gold_docs": [
+        "nth-climate-02"
+      ],
+      "top5": [
+        "nth-climate-02",
+        "nth-climate-02",
+        "nth-climate-02",
+        "nth-route-02",
+        "nth-climate-01"
+      ],
+      "top5_scores": [
+        0.9982,
+        0.9981,
+        0.9964,
+        0.2762,
+        0.0925
+      ]
+    },
+    {
+      "id": "E083",
+      "type": "boundary",
+      "gold_docs": [
+        "wg-route-02"
+      ],
+      "top5": [
+        "wg-route-02",
+        "wg-route-02",
+        "wg-route-02",
+        "wg-route-01",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.9834,
+        0.6731,
+        0.5695,
+        0.0283,
+        0.0205
+      ]
+    },
+    {
+      "id": "E084",
+      "type": "boundary",
+      "gold_docs": [],
+      "top5": [
+        "gn-gear-01",
+        "gn-gear-01",
+        "wg-climate-01",
+        "gn-gear-01",
+        "gn-gear-01"
+      ],
+      "top5_scores": [
+        0.9274,
+        0.8213,
+        0.6837,
+        0.586,
+        0.1603
+      ]
+    },
+    {
+      "id": "E085",
+      "type": "boundary",
+      "gold_docs": [],
+      "top5": [
+        "wg-gear-02",
+        "gn-climate-02",
+        "wg-gear-01",
+        "nth-gear-01",
+        "wg-gear-01"
+      ],
+      "top5_scores": [
+        0.0219,
+        0.0118,
+        0.011,
+        0.0109,
+        0.0078
+      ]
+    },
+    {
+      "id": "E086",
+      "type": "boundary",
+      "gold_docs": [],
+      "top5": [
+        "wg-gear-02",
+        "wg-gear-01",
+        "nth-gear-01",
+        "wg-gear-01",
+        "wg-climate-01"
+      ],
+      "top5_scores": [
+        0.0342,
+        0.0206,
+        0.0142,
+        0.0086,
+        0.0078
+      ]
+    },
+    {
+      "id": "E087",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E088",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E089",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E090",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E091",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E092",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E093",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E094",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E095",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E096",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E097",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E098",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E099",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E100",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E101",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E102",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E103",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E104",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E105",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E106",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E107",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E108",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E109",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E110",
+      "type": "spec",
+      "gold_docs": [],
+      "top5": []
+    },
+    {
+      "id": "E111",
+      "type": "colloquial",
+      "gold_docs": [
+        "gn-gear-01"
+      ],
+      "top5": [
+        "wg-climate-01",
+        "wg-gear-01",
+        "wg-gear-01",
+        "gn-gear-01",
+        "gn-gear-01"
+      ],
+      "top5_scores": [
+        0.9714,
+        0.9052,
+        0.8753,
+        0.8345,
+        0.1296
+      ]
+    },
+    {
+      "id": "E112",
+      "type": "colloquial",
+      "gold_docs": [
+        "gn-gear-02"
+      ],
+      "top5": [
+        "wg-gear-02",
+        "nth-gear-01",
+        "gn-gear-02",
+        "wg-gear-02",
+        "wg-gear-02"
+      ],
+      "top5_scores": [
+        0.8621,
+        0.8238,
+        0.689,
+        0.4854,
+        0.2989
+      ]
+    },
+    {
+      "id": "E113",
+      "type": "colloquial",
+      "gold_docs": [
+        "nth-route-02"
+      ],
+      "top5": [
+        "nth-route-02",
+        "nth-route-02",
+        "nth-route-02",
+        "nth-route-02",
+        "nth-route-01"
+      ],
+      "top5_scores": [
+        0.3785,
+        0.0356,
+        0.0185,
+        0.0139,
+        0.0031
+      ]
+    },
+    {
+      "id": "E114",
+      "type": "colloquial",
+      "gold_docs": [
+        "wg-gear-01"
+      ],
+      "top5": [
+        "wg-gear-01",
+        "wg-gear-02",
+        "wg-gear-01",
+        "nth-gear-01",
+        "wg-gear-01"
+      ],
+      "top5_scores": [
+        0.0568,
+        0.0205,
+        0.0186,
+        0.012,
+        0.0029
+      ]
+    },
+    {
+      "id": "E115",
+      "type": "colloquial",
+      "gold_docs": [
+        "nth-gear-02"
+      ],
+      "top5": [
+        "nth-gear-02",
+        "nth-gear-02",
+        "wg-gear-02",
+        "nth-gear-02",
+        "wg-gear-02"
+      ],
+      "top5_scores": [
+        0.635,
+        0.5852,
+        0.5526,
+        0.5295,
+        0.4411
+      ]
+    },
+    {
+      "id": "E116",
+      "type": "colloquial",
+      "gold_docs": [
+        "gn-risk-01"
+      ],
+      "top5": [
+        "gn-risk-01",
+        "nth-risk-01",
+        "gn-route-02",
+        "gn-risk-01",
+        "gn-risk-01"
+      ],
+      "top5_scores": [
+        0.9132,
+        0.4504,
+        0.338,
+        0.3106,
+        0.1025
+      ]
+    },
+    {
+      "id": "E117",
+      "type": "colloquial",
+      "gold_docs": [
+        "wg-faq-01"
+      ],
+      "top5": [
+        "gn-faq-01",
+        "gn-faq-01",
+        "nth-faq-01",
+        "wg-faq-01",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.5573,
+        0.5275,
+        0.322,
+        0.303,
+        0.0843
+      ]
+    },
+    {
+      "id": "E118",
+      "type": "colloquial",
+      "gold_docs": [
+        "nth-faq-01"
+      ],
+      "top5": [
+        "nth-faq-01",
+        "wg-faq-01",
+        "wg-gear-01",
+        "nth-gear-01",
+        "gn-gear-02"
+      ],
+      "top5_scores": [
+        0.0054,
+        0.0005,
+        0.0001,
+        0.0001,
+        0.0
+      ]
+    },
+    {
+      "id": "E119",
+      "type": "colloquial",
+      "gold_docs": [
+        "gn-route-02"
+      ],
+      "top5": [
+        "gn-route-02",
+        "gn-route-02",
+        "gn-route-02",
+        "gn-risk-01",
+        "wg-faq-01"
+      ],
+      "top5_scores": [
+        0.1961,
+        0.1561,
+        0.0808,
+        0.046,
+        0.0017
+      ]
+    },
+    {
+      "id": "E120",
+      "type": "colloquial",
+      "gold_docs": [
+        "gn-climate-02"
+      ],
+      "top5": [
+        "nth-climate-01",
+        "wg-climate-01",
+        "gn-gear-01",
+        "gn-climate-01",
+        "wg-climate-02"
+      ],
+      "top5_scores": [
+        0.0279,
+        0.0068,
+        0.0027,
+        0.0019,
+        0.0016
+      ]
+    },
+    {
+      "id": "E121",
+      "type": "colloquial",
+      "gold_docs": [
+        "nth-climate-01"
+      ],
+      "top5": [
+        "wg-climate-01",
+        "wg-climate-02",
+        "gn-climate-02",
+        "gn-climate-02",
+        "gn-climate-02"
+      ],
+      "top5_scores": [
+        0.0773,
+        0.0715,
+        0.0618,
+        0.048,
+        0.0416
+      ]
+    },
+    {
+      "id": "E122",
+      "type": "colloquial",
+      "gold_docs": [
+        "wg-gear-02"
+      ],
+      "top5": [
+        "gn-gear-02",
+        "nth-gear-02",
+        "wg-gear-02",
+        "nth-gear-02",
+        "nth-gear-02"
+      ],
+      "top5_scores": [
+        0.7896,
+        0.6495,
+        0.5826,
+        0.4439,
+        0.0029
+      ]
+    },
+    {
+      "id": "E123",
+      "type": "colloquial",
+      "gold_docs": [
+        "wg-gear-01"
+      ],
+      "top5": [
+        "wg-gear-01",
+        "wg-risk-01",
+        "wg-route-02",
+        "wg-route-02",
+        "wg-climate-02"
+      ],
+      "top5_scores": [
+        0.9603,
+        0.2043,
+        0.2009,
+        0.1038,
+        0.0574
+      ]
+    },
+    {
+      "id": "E124",
+      "type": "colloquial",
+      "gold_docs": [
+        "nth-gear-01"
+      ],
+      "top5": [
+        "nth-faq-01",
+        "nth-gear-01",
+        "nth-faq-01",
+        "nth-climate-02",
+        "nth-faq-01"
+      ],
+      "top5_scores": [
+        0.2978,
+        0.2509,
+        0.2255,
+        0.2029,
+        0.1228
+      ]
+    },
+    {
+      "id": "E125",
+      "type": "colloquial",
+      "gold_docs": [
+        "gn-route-02"
+      ],
+      "top5": [
+        "gn-route-02",
+        "gn-route-02",
+        "gn-route-02",
+        "gn-risk-01",
+        "gn-faq-01"
+      ],
+      "top5_scores": [
+        0.9914,
+        0.9894,
+        0.967,
+        0.9417,
+        0.6965
+      ]
+    },
+    {
+      "id": "E126",
+      "type": "colloquial",
+      "gold_docs": [
+        "wg-faq-01"
+      ],
+      "top5": [
+        "wg-route-02",
+        "wg-faq-01",
+        "wg-faq-01",
+        "wg-faq-01",
+        "wg-route-02"
+      ],
+      "top5_scores": [
+        0.763,
+        0.7444,
+        0.7132,
+        0.7034,
+        0.5726
+      ]
+    },
+    {
+      "id": "E127",
+      "type": "colloquial",
+      "gold_docs": [
+        "nth-risk-01"
+      ],
+      "top5": [
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-risk-01",
+        "nth-gear-01"
+      ],
+      "top5_scores": [
+        0.983,
+        0.9692,
+        0.9122,
+        0.9055,
+        0.8464
+      ]
+    },
+    {
+      "id": "E128",
+      "type": "colloquial",
+      "gold_docs": [
+        "gn-climate-02"
+      ],
+      "top5": [
+        "gn-gear-01",
+        "gn-gear-01",
+        "gn-climate-02",
+        "gn-gear-02",
+        "gn-gear-01"
+      ],
+      "top5_scores": [
+        0.2358,
+        0.1922,
+        0.1472,
+        0.1245,
+        0.0814
+      ]
+    }
+  ]
+}

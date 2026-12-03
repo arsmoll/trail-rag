@@ -5,6 +5,8 @@
 语料来自三次真实徒步：格聂牧场（8 月）、武功山（12 月）、南太行（8 月）。系统把本人实测、公开商品标称、结构化参数查询分开；资料不足时明确拒答或指出缺口，不用网上同款替代实物，不编造数字。
 
 > 仓库地址：<https://github.com/arsmoll/trail-rag>　｜　语料与评测集全部可复现，指标均为本机实测，未跑过的项目会显式标注为未验证。
+>
+> ![CI](https://github.com/arsmoll/trail-rag/actions/workflows/ci.yml/badge.svg)　测试只依赖 `requirements-core.txt`，不装 torch，CI 里 8 秒跑完。
 
 ## 界面
 
@@ -121,6 +123,8 @@ SSE 当前是在完整答案校验后分片推送，不宣称 LLM 原生逐 toke
 
 分层：fact 42、multi_hop 24、out_of_scope 12、boundary 8、spec 24、colloquial 18。
 
+原始结果已随仓库提交，可直接核对每题得分：`results/C4_128_combined.json`（128 题合并）、`results/ablation_C4.json`（C4 档逐题）。
+
 ### 第二轮修复后的检索层复验
 
 `chunker` 把路线名/季节拼进向量文本、参数路由加判断意图护栏之后，用 `scripts/eval_retrieval_only.py` 重测了检索层（不跑生成，13 分钟跑完 128 题）：
@@ -134,7 +138,7 @@ SSE 当前是在完整答案校验后分片推送，不宣称 LLM 原生逐 toke
 | colloquial 引用准确率 | 0.9881 | **0.9892** |
 | spec_accuracy（护栏上线后） | 1.0000 | **1.0000（24/24）** |
 
-上表四个指标来自 `results/C4_run9_retrieval_only.json`、`results/colloquial18_v4.json`、`results/spec24_v2.json`。**86 题的生成层指标（引用/拒答）本轮没有重跑**，正文表格里 0.9816、1.0 仍是上一轮的实测值，未复验就不改写。
+上表四个指标来自 `results/C4_run9_retrieval_only.json`、`results/colloquial18_v4.json`、`results/spec24_v2.json`（三份均已提交，每题命中与分数可查）。**86 题的生成层指标（引用/拒答）本轮没有重跑**，正文表格里 0.9816、1.0 仍是上一轮的实测值，未复验就不改写。
 
 **128 题合并自三批真实结果，不是一次连续 128 题跑批**。不同批机器负载不同，因此不合并 P95，不做跨批延迟比较。来源与计算见 `results/C4_128_combined.json` 和 `scripts/combine_eval_results.py`。
 

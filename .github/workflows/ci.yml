@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      # 单元/契约测试全部 mock 掉了 Redis、pgvector、模型，因此不装 torch
+      - name: Install core deps
+        run: pip install -r requirements-core.txt
+      - name: Run tests
+        run: pytest tests -q
+        env:
+          PYTHONPATH: .
