@@ -107,7 +107,22 @@ SSE 当前是在完整答案校验后分片推送，不宣称 LLM 原生逐 toke
 | spec_accuracy | **1.0000（24/24）** |
 | colloquial Recall@5 | **1.0000（18/18）** |
 
-分层：fact 42、multi_hop 24、out_of_scope 12、boundary 8、spec 24、colloquial 18。84 道有文档 gold 的题命中 83 道，仍有一道 multi_hop 漏检。
+分层：fact 42、multi_hop 24、out_of_scope 12、boundary 8、spec 24、colloquial 18。
+
+### 第二轮修复后的检索层复验
+
+`chunker` 把路线名/季节拼进向量文本、参数路由加判断意图护栏之后，用 `scripts/eval_retrieval_only.py` 重测了检索层（不跑生成，13 分钟跑完 128 题）：
+
+| 指标 | 修复前 | 修复后 |
+|---|---:|---:|
+| 74 道文档题 Recall@5 | 0.9855 | **1.0000** |
+| 74 道文档题 MRR@5 | 0.9239 | **0.9396** |
+| multi_hop Recall@5 | 0.9583 | **1.0000** |
+| colloquial Recall@5 / MRR@5 | 1.0 / 0.8519 | **1.0 / 0.9630** |
+| colloquial 引用准确率 | 0.9881 | **0.9892** |
+| spec_accuracy（护栏上线后） | 1.0000 | **1.0000（24/24）** |
+
+上表四个指标来自 `results/C4_run9_retrieval_only.json`、`results/colloquial18_v4.json`、`results/spec24_v2.json`。**86 题的生成层指标（引用/拒答）本轮没有重跑**，正文表格里 0.9816、1.0 仍是上一轮的实测值，未复验就不改写。
 
 **128 题合并自三批真实结果，不是一次连续 128 题跑批**。不同批机器负载不同，因此不合并 P95，不做跨批延迟比较。来源与计算见 `results/C4_128_combined.json` 和 `scripts/combine_eval_results.py`。
 

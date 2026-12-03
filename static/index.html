@@ -13,7 +13,7 @@ header strong{font-size:20px;letter-spacing:.4px}header span{color:#d4e5da}#heal
 .msg{margin:0 0 18px;max-width:88%}.msg.user{margin-left:auto}.bubble{padding:11px 14px;border-radius:12px;white-space:pre-wrap;word-break:break-word;background:#f0f2ee}.user .bubble{background:var(--green);color:#fff}.msg.assistant .bubble{background:#fff;border:1px solid var(--line)}.meta{font-size:12px;color:var(--muted);margin-top:5px}.badge{display:inline-block;padding:1px 7px;border-radius:10px;background:var(--soft);color:var(--green);margin-right:6px}.badge.warn{background:#fff0e8;color:var(--warn)}
 .cite{display:inline-block;border:0;background:var(--soft);color:var(--green);border-radius:4px;padding:0 3px;cursor:pointer;font:inherit}.composer{border-top:1px solid var(--line);padding:14px}.controls{display:flex;gap:8px;margin-bottom:9px}select,button,textarea{font:inherit}select{border:1px solid var(--line);border-radius:8px;padding:7px;background:#fff;color:var(--ink)}.inputrow{display:flex;gap:10px}textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:68px;color:var(--ink)}textarea:focus{outline:2px solid #8db9a2}.send{border:0;border-radius:10px;background:var(--green);color:#fff;padding:0 22px;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}
 .evidence{height:calc(100vh - 105px);min-height:600px;display:flex;flex-direction:column}.sidehead,.dochead{padding:15px 18px;border-bottom:1px solid var(--line);font-weight:600}.cards{padding:14px;overflow:auto}.card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;cursor:pointer}.card:hover,.card.active{border-color:var(--green);background:#f5faf6}.card h3{font-size:14px;margin:0 0 5px}.card p{margin:6px 0 0;color:var(--muted);font-size:12px}.num{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--green);color:#fff;margin-right:7px;font-size:12px}.placeholder{color:var(--muted);text-align:center;margin-top:50px}
-#docview{display:none;height:100%;flex-direction:column}#doccontent{padding:18px;overflow:auto;white-space:pre-wrap;word-break:break-word}.back{border:0;background:none;color:var(--green);cursor:pointer;margin-right:10px}.status{font-size:12px;color:var(--muted);margin-top:8px}.error{color:var(--warn)}
+#docview{display:none;height:100%;flex-direction:column}#doccontent{padding:18px;overflow:auto;word-break:break-word;line-height:1.75;font-size:13px}#doccontent p{margin:0 0 10px}#doccontent p.sub{font-weight:700;color:var(--green);margin:14px 0 8px}#doccontent ul{margin:0 0 10px;padding-left:20px}.back{border:0;background:none;color:var(--green);cursor:pointer;margin-right:10px}.status{font-size:12px;color:var(--muted);margin-top:8px}.error{color:var(--warn)}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.chat,.evidence{height:auto;min-height:480px}.messages{min-height:400px}.evidence{min-height:300px}header span{display:none}.msg{max-width:96%}}
 </style>
 </head>
@@ -50,11 +50,29 @@ function renderEvidence(items){
     const p=document.createElement('p');p.textContent=e.excerpt||e.source_url||'点击参数表来源可查看答案中的原始链接';c.appendChild(p);
     c.onclick=()=>openDoc(i);cards.appendChild(c)});
 }
-async function openDoc(i){
-  const e=evidence[i];if(!e)return;document.querySelectorAll('.card').forEach(x=>x.classList.toggle('active',Number(x.dataset.i)===i));
+// 只渲染语料里实际用到的几种标记：加粗、小标题、无序列表、空行分段。
+// 一律先转义再替换，宁可少渲染也不让原文里的尖括号变成标签。
+function miniMarkdown(src){
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  const blocks=[];
+  let list=null;
+  const flush=()=>{if(list){blocks.push('<ul>'+list.join('')+'</ul>');list=null}};
+  src.split(/\r?\n/).forEach(raw=>{
+    const line=raw.trim();
+    if(!line){flush();return}
+    if(/^[-*]\s+/.test(line)){list=list||[];list.push('<li>'+inline(line.replace(/^[-*]\s+/,''))+'</li>');return}
+    flush();
+    if(/^#{1,4}\s+/.test(line)){blocks.push('<p class="sub">'+inline(line.replace(/^#{1,4}\s+/,''))+'</p>');return}
+    blocks.push('<p>'+inline(line)+'</p>');
+  });
+  flush();
+  return blocks.join('');
+}
+async function openDoc(i){  const e=evidence[i];if(!e)return;document.querySelectorAll('.card').forEach(x=>x.classList.toggle('active',Number(x.dataset.i)===i));
   if(!e.doc_id){alert(e.source_url||'参数表来源已列在答案正文中');return}
   const res=await fetch('/api/docs/'+encodeURIComponent(e.doc_id));if(!res.ok){alert('原文读取失败');return}
-  const d=await res.json();$('#doctitle').textContent=d.title||d.doc_id;$('#doccontent').textContent=d.content||'';
+  const d=await res.json();$('#doctitle').textContent=d.title||d.doc_id;$('#doccontent').innerHTML=miniMarkdown(d.content||'');
   $('#evidenceview').style.display='none';$('#docview').style.display='flex';
 }
 $('#back').onclick=()=>{$('#docview').style.display='none';$('#evidenceview').style.display='flex'};

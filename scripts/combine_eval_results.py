@@ -8,8 +8,8 @@ from pathlib import Path
 from src.eval import metrics as M
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUTS = ["results/C4_run8_corpus_v2.json", "results/spec24_v1.json", "results/colloquial18_v3.json"]
-OUT = ROOT / "results" / "C4_128_combined.json"
+INPUTS = ["results/C4_run9_meta_embed.json", "results/spec24_v2.json", "results/colloquial18_v4.json"]
+OUT = ROOT / "results" / "C4_128_combined_v2.json"
 
 
 def main():
