@@ -6,7 +6,7 @@
 
 > 仓库地址：<https://github.com/arsmoll/trail-rag>　｜　语料与评测集全部可复现，指标均为本机实测，未跑过的项目会显式标注为未验证。
 >
-> ![CI](https://github.com/arsmoll/trail-rag/actions/workflows/ci.yml/badge.svg)　测试只依赖 `requirements-core.txt`，不装 torch，CI 里 8 秒跑完。
+> ![CI](https://github.com/arsmoll/trail-rag/actions/workflows/ci.yml/badge.svg)　测试只依赖 `requirements-core.txt`，不装 torch；GitHub Runner 上 100 项约 3 秒跑完，当前为 passing。
 
 ## 界面
 
