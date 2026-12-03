@@ -39,9 +39,15 @@ CREATE TABLE IF NOT EXISTS gear_specs (
   capacity_l       NUMERIC(4,1),
   source_url       TEXT NOT NULL,
   updated_at       DATE NOT NULL,
-  UNIQUE (brand, model, category)
+  -- 测试标准与证据类型：同一件硬壳日标 JIS 与国标 GB 的防水/透湿可差一倍，
+  -- 没有这两列，"防水 15000 以上"这类查询会给出看似精确、实际错误的答案。
+  test_standard    TEXT,
+  evidence_type    TEXT
 );
 CREATE INDEX IF NOT EXISTS gear_specs_cat_idx ON gear_specs (category);
+-- 唯一约束用表达式索引：test_standard 允许 NULL（未标），而普通 UNIQUE 遇 NULL 不去重。
+CREATE UNIQUE INDEX IF NOT EXISTS gear_specs_uniq
+  ON gear_specs (brand, model, category, COALESCE(test_standard, ''));
 
 -- 评测集（文件是主源，表用于快速统计与回放）
 CREATE TABLE IF NOT EXISTS eval_cases (

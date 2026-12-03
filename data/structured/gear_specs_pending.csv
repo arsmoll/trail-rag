@@ -1,0 +1,5 @@
+category,brand,model,weight_g,waterproof_mm,breathability_g,comfort_temp_c,limit_temp_c,capacity_l,test_standard,evidence_type,source_url,updated_at,status,note
+shoes,安踏,KAI 1 黑武士,330,,,,,,未标,官方标称（识货商品页）,http://m.shihuo.cn/page/supplierList/453892204?id=3833142&sku_id=453892204,2026-12-03,ready,单只重量330g；鞋底为全地形CPU抓地橡胶大底，适用场地标注室外水泥地；美国站同款配色名Yin货号8126C1102S-10与中文市场货号不同，勿混用
+shell_jacket,伯希和,待补货号,,,,,,,,,,2026-12-03,blocked,在售岩壳/城市户外/山径/追风防水10000-20000mm不等，语料未写型号；岩壳同件日标20000mm/30000g与国标10000mm/9700g并存，必须带测试标准
+sleeping_bag,北极狼,待补充绒量或型号,,,,5.0,-20.0,,厂商标称（非EN13537）,本人实物吊牌,local://self/gn-gear-01,2026-12-03,blocked,实物标称舒适5/极限-20相差25度不可直接采信；公开在售款标称体系与1050g对不上，需吊牌核对，温标暂存待核不录入正式表
+backpack,待补品牌,75L,,,,,,75.0,未标,本人实测,local://self/gn-gear-02,2026-12-03,blocked,仅有容量75L与负重60斤，无品牌型号不采参数

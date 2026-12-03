@@ -73,18 +73,27 @@ def _load_gear_specs(conn) -> int:
     if not rows:
         return 0
     with conn.cursor() as cur:
+        # 兼容老库：只加列，不改已有数据；新库由 scripts/init.sql 建好。
+        cur.execute("ALTER TABLE gear_specs ADD COLUMN IF NOT EXISTS test_standard TEXT")
+        cur.execute("ALTER TABLE gear_specs ADD COLUMN IF NOT EXISTS evidence_type TEXT")
+        cur.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS gear_specs_uniq ON gear_specs"
+            " (brand, model, category, COALESCE(test_standard, ''))"
+        )
         cur.execute("TRUNCATE gear_specs RESTART IDENTITY")
         for r in rows:
             cur.execute(
                 "INSERT INTO gear_specs (category, brand, model, weight_g, waterproof_mm,"
-                " breathability_g, comfort_temp_c, limit_temp_c, capacity_l, source_url, updated_at)"
-                " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+                " breathability_g, comfort_temp_c, limit_temp_c, capacity_l, source_url,"
+                " updated_at, test_standard, evidence_type)"
+                " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
                 (r["category"], r["brand"], r["model"], int(r["weight_g"] or 0) or None,
                  int(r["waterproof_mm"] or 0) or None, int(r["breathability_g"] or 0) or None,
                  float(r["comfort_temp_c"]) if r["comfort_temp_c"] else None,
                  float(r["limit_temp_c"]) if r["limit_temp_c"] else None,
                  float(r["capacity_l"]) if r["capacity_l"] else None,
-                 r["source_url"], r["updated_at"]),
+                 r["source_url"], r["updated_at"],
+                 r.get("test_standard") or None, r.get("evidence_type") or None),
             )
     return len(rows)
 

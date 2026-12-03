@@ -17,6 +17,7 @@ from src.generation import prompt, verify
 from src.generation.llm import OpenAICompatLLM
 from src.models import Answer
 from src.retrieval.search import Retriever, guard
+from src.retrieval.spec_router import answer_from_specs
 
 
 def _write_trace(conn, query: str, hits, ans: Answer, report, latency: dict, reason: str = "") -> None:
@@ -41,8 +42,24 @@ def answer_question(question: str, flt: dict | None = None, cfg: Cfg | None = No
                     trace: bool = True, hits=None) -> Answer:
     """hits 可外部传入（评测里复用同一次检索，避免把 rerank 跑两遍）。"""
     cfg = cfg or default_cfg
-    retriever = retriever or Retriever(cfg)
     t0 = time.time()
+
+    # 参数类问题先走结构化路由：查得到就直接用带出处的事实作答，
+    # 省掉检索、生成、校验三段；查不到返回 None，继续走主链由闸门决定拒答。
+    if cfg.use_spec_router:
+        try:
+            spec_text = answer_from_specs(question)
+        except Exception:  # 表不存在/数据库不可用时不能让整条问答挂掉
+            spec_text = None
+        if spec_text:
+            ans = Answer(answer=spec_text, evidence=[{"source": "gear_specs"}],
+                         confidence="high")
+            if trace:
+                _append_trace(question, [], ans, [], {"total": int((time.time() - t0) * 1000)},
+                              "结构化路由命中参数表")
+            return ans
+
+    retriever = retriever or Retriever(cfg)
     if hits is None:
         hits, top = retriever.search(question, flt, cfg)
     else:

@@ -1,0 +1,187 @@
+"""参数表结构化查询（对应 02 文档 D1）。
+
+为什么需要它：向量相似度表达不了"防水 ≥15000mm"这种数值条件，所以参数走模板 SQL。
+本模块只做"字段白名单 + 参数化查询"，不生成 SQL 字符串——用户输入只能是
+字段名枚举与数值，绝无拼接进 SQL 的可能。
+
+设计边界：
+- 列名与操作符来自 ALLOWED_FIELDS / ALLOWED_OPS 白名单，写死在代码里。
+- 值一律走 psycopg 参数绑定（%s），即使被注入也只能当字符串。
+- 查不到就是空列表，调用方据此拒答，不做"猜一个最接近的型号"。
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+import psycopg
+from psycopg import sql
+
+from src.config import Cfg, cfg as default_cfg
+
+# 可查询字段 → (列名, 单位说明)。中文别名用于把口语条件映射到字段。
+FIELDS: dict[str, tuple[str, str]] = {
+    "weight_g": ("weight_g", "g"),
+    "waterproof_mm": ("waterproof_mm", "mmH2O"),
+    "breathability_g": ("breathability_g", "g/(m²·24h)"),
+    "comfort_temp_c": ("comfort_temp_c", "℃"),
+    "limit_temp_c": ("limit_temp_c", "℃"),
+    "capacity_l": ("capacity_l", "L"),
+}
+
+ALIASES: dict[str, str] = {
+    "防水": "waterproof_mm", "防水指数": "waterproof_mm", "耐水压": "waterproof_mm",
+    "透气": "breathability_g", "透湿": "breathability_g", "透湿指数": "breathability_g",
+    "重量": "weight_g", "重": "weight_g", "克重": "weight_g",
+    "舒适温标": "comfort_temp_c", "极限温标": "limit_temp_c",
+    "容量": "capacity_l", "升数": "capacity_l",
+}
+
+OPS: dict[str, str] = {">=": ">=", "<=": "<=", ">": ">", "<": "<", "=": "="}
+
+# 品类词归一：冲锋衣/硬壳/雨衣都是同一张表里的 category 值
+CATEGORIES: dict[str, str] = {
+    "冲锋衣": "shell_jacket", "硬壳": "shell_jacket", "雨衣": "shell_jacket",
+    "睡袋": "sleeping_bag", "睡垫": "sleeping_pad", "蛋巢": "sleeping_pad",
+    "鞋": "shoes", "篮球鞋": "shoes", "登山鞋": "shoes",
+    "背包": "backpack",
+}
+
+
+@dataclass
+class Condition:
+    """一条数值条件，如防水 ≥ 15000。"""
+
+    field: str
+    op: str
+    value: float
+
+    def __post_init__(self) -> None:
+        if self.field not in FIELDS:
+            raise ValueError(f"不支持的字段：{self.field}，可选 {list(FIELDS)}")
+        if self.op not in OPS:
+            raise ValueError(f"不支持的操作符：{self.op}")
+
+
+@dataclass
+class SpecQuery:
+    """结构化查询：品类可选，型号可选，数值条件任意条。"""
+
+    conditions: list[Condition] = field(default_factory=list)
+    category: str | None = None
+    model: str | None = None
+    limit: int = 5
+
+
+# 形如"防水15000""防水 15000mm 以上""15000 克"的片段
+_COND_RE = re.compile(
+    r"(?P<alias>防水指数|耐水压|防水|透湿指数|透湿|透气|舒适温标|极限温标|容量|升数|克重|重量)"
+    r"\s*(?:为|是|有|达|达到)?\s*(?P<value>\d+(?:\.\d+)?)\s*"
+    r"(?:mmH2O|mm|毫米|克|g|升|L|℃|度)?\s*"
+    r"(?P<op>以上|以下|以内|及以上|及以下)?"
+)
+# 口语叫法 → 表内型号。不做模糊匹配：型号对不上就查不到，查不到就拒答。
+MODEL_ALIASES: dict[str, str] = {
+    "欧文一": "KAI 1", "欧文一代": "KAI 1", "欧文1": "KAI 1",
+    "kai1": "KAI 1", "kai 1": "KAI 1", "黑武士": "KAI 1 黑武士",
+    "岩壳": "岩壳", "北极狼": "北极狼",
+}
+
+
+def parse_question(question: str) -> SpecQuery:
+    """把口语条件解析成 SpecQuery。
+
+    只抽取能确定的数值条件；抽不到就返回空条件，由调用方决定是否拒答。
+    温标类"够用吗"是舒适温标 ≥ 环境温度的反向比较，本函数不猜，
+    只抽字面出现的字段与数值。
+    """
+    conds: list[Condition] = []
+    for m in _COND_RE.finditer(question):
+        field_name = ALIASES[m.group("alias")]
+        op_word = m.group("op")
+        # 未写明"以上/以下"时按字段语义给默认值：防水/透气/容量越大越好，
+        # 重量越小越好，温标单独处理（舒适温标取"不高于"）。
+        if op_word in ("以上", "及以上"):
+            op = ">="
+        elif op_word in ("以下", "以内", "及以下"):
+            op = "<="
+        elif field_name == "weight_g":
+            op = "<="
+        elif field_name == "comfort_temp_c":
+            op = "<="
+        else:
+            op = ">="
+        conds.append(Condition(field_name, op, float(m.group("value"))))
+
+    category = None
+    for word, cat in CATEGORIES.items():
+        if word in question:
+            category = cat
+            break
+    model = None
+    lowered = question.lower()
+    for word, m in MODEL_ALIASES.items():
+        if word.lower() in lowered:
+            model = m
+            break
+    return SpecQuery(conditions=conds, category=category, model=model)
+
+
+def query_specs(q: SpecQuery, cfg: Cfg | None = None) -> list[dict]:
+    """按白名单模板查 gear_specs，返回行字典列表。"""
+    cfg = cfg or default_cfg
+    where = []
+    params: list = []
+    for c in q.conditions:
+        col = FIELDS[c.field][0]
+        where.append(sql.SQL("{} {} %s").format(sql.Identifier(col), sql.SQL(OPS[c.op])))
+        params.append(c.value)
+    if q.category:
+        where.append(sql.SQL("category = %s"))
+        params.append(q.category)
+    if q.model:
+        where.append(sql.SQL("model ILIKE %s"))
+        params.append(f"%{q.model}%")
+
+    stmt = sql.SQL(
+        "SELECT category, brand, model, weight_g, waterproof_mm, breathability_g,"
+        " comfort_temp_c, limit_temp_c, capacity_l, source_url, updated_at"
+        " FROM gear_specs"
+    )
+    if where:
+        stmt += sql.SQL(" WHERE ") + sql.SQL(" AND ").join(where)
+    stmt += sql.SQL(" ORDER BY updated_at DESC LIMIT %s")
+    params.append(max(1, min(q.limit, 20)))
+
+    with psycopg.connect(cfg.pg_dsn) as conn, conn.cursor() as cur:
+        cur.execute(stmt, params)
+        cols = [d.name for d in cur.description]
+        return [dict(zip(cols, row)) for row in cur.fetchall()]
+
+
+def format_rows(rows: list[dict]) -> str:
+    """把参数行格式化成可引用的文本，供生成器拼进上下文。"""
+    if not rows:
+        return ""
+    lines = []
+    for r in rows:
+        parts = [f"{r['brand']} {r['model']}（{r['category']}）"]
+        for f, (col, unit) in FIELDS.items():
+            if r.get(col) is not None:
+                parts.append(f"{col}={r[col]}{unit}")
+        parts.append(f"来源：{r['source_url']}")
+        lines.append("；".join(parts))
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    import sys
+
+    question = " ".join(sys.argv[1:]) or "防水15000以上的冲锋衣"
+    q = parse_question(question)
+    print(f"query={question}")
+    print(f"  category={q.category} conditions={q.conditions}")
+    rows = query_specs(q)
+    print(f"  命中 {len(rows)} 行")
+    print(format_rows(rows) or "  （参数表为空或无匹配，应拒答）")
