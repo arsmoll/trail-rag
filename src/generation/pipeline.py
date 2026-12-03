@@ -21,11 +21,11 @@ from src.retrieval.spec_router import answer_from_specs
 from src.retrieval.rewrite import dual_search, rewrite_query
 
 
-def _write_trace(conn, query: str, hits, ans: Answer, report, latency: dict, reason: str = "") -> None:
+def _write_trace(conn, query: str, hits, ans: Answer, report, latency: dict, reason: str = "") -> int:
     with conn.cursor() as cur:
         cur.execute(
             "INSERT INTO traces (query, hits, answer, citations, refused, refuse_reason, degraded, latency_ms)"
-            " VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
+            " VALUES (%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id",
             (query,
              json.dumps([{"doc_id": h.doc_id, "chunk_id": h.chunk_id,
                           "vec": round(h.vec_score, 4), "bm25": round(h.bm25_score, 3),
@@ -36,6 +36,7 @@ def _write_trace(conn, query: str, hits, ans: Answer, report, latency: dict, rea
                           "claim": c.claim[:80]} for c in report.citations], ensure_ascii=False),
              ans.refuse, ans.refuse_reason, ans.degraded, json.dumps(latency)),
         )
+        return cur.fetchone()[0]
 
 
 def answer_question(question: str, flt: dict | None = None, cfg: Cfg | None = None,
@@ -119,7 +120,7 @@ def _append_trace(question, hits, ans, citations, latency, reason="") -> None:
     """追踪落库失败不应影响回答本身。"""
     try:
         with psycopg.connect(default_cfg.pg_dsn) as conn:
-            _write_trace(conn, question, hits, ans, type("R", (), {"citations": citations})(), latency, reason)
+            ans.trace_id = _write_trace(conn, question, hits, ans, type("R", (), {"citations": citations})(), latency, reason)
     except Exception as e:  # noqa: BLE001
         print(f"[warn] trace 写入失败：{e}", file=sys.stderr)
 

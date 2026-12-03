@@ -50,6 +50,19 @@ CREATE INDEX IF NOT EXISTS gear_specs_cat_idx ON gear_specs (category);
 CREATE UNIQUE INDEX IF NOT EXISTS gear_specs_uniq
   ON gear_specs (brand, model, category, COALESCE(test_standard, ''));
 
+-- 语义缓存：filters 参与隔离；query_text 含最近历史，避免多轮指代串答案。
+CREATE TABLE IF NOT EXISTS semantic_cache (
+  id          BIGSERIAL PRIMARY KEY,
+  query_text  TEXT NOT NULL,
+  filters     JSONB NOT NULL DEFAULT '{}',
+  embedding   VECTOR(1024) NOT NULL,
+  payload     JSONB NOT NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS semantic_cache_embedding_idx
+  ON semantic_cache USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX IF NOT EXISTS semantic_cache_filters_idx ON semantic_cache USING gin (filters jsonb_path_ops);
+
 -- 评测集（文件是主源，表用于快速统计与回放）
 CREATE TABLE IF NOT EXISTS eval_cases (
   id          TEXT PRIMARY KEY,

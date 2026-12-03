@@ -170,6 +170,7 @@ def build(docs: list, parent_size: int | None = None, child_size: int | None = N
                 continue
             for ptext, ctexts in chunk_section(section, parent_size, child_size, overlap):
                 meta = doc.meta.to_dict()
+                meta["title"] = doc.title  # API 证据卡片与原文页需要标题
                 pid += 1
                 parents.append(Parent(local_id=pid, doc_id=doc.id, section_path=section.path,
                                       content=ptext, token_count=count_tokens(ptext), meta=meta))

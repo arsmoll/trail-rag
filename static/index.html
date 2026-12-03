@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrailRAG · 有出处的徒步问答</title>
+<style>
+:root{--bg:#f4f5f1;--panel:#fff;--ink:#1d2923;--muted:#68736c;--line:#dfe4dc;--green:#23664b;--soft:#e9f2ec;--warn:#a04b27}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#183e2e;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 2px 10px #0001}
+header strong{font-size:20px;letter-spacing:.4px}header span{color:#d4e5da}#health{margin-left:auto;font-size:12px}
+.layout{max-width:1380px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.85fr);gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 105px);min-height:600px}.messages{flex:1;overflow:auto;padding:20px}.empty{text-align:center;color:var(--muted);margin-top:90px}.empty h2{color:var(--ink);font-weight:600}.suggestions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.suggestions button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:7px 12px;cursor:pointer}
+.msg{margin:0 0 18px;max-width:88%}.msg.user{margin-left:auto}.bubble{padding:11px 14px;border-radius:12px;white-space:pre-wrap;word-break:break-word;background:#f0f2ee}.user .bubble{background:var(--green);color:#fff}.msg.assistant .bubble{background:#fff;border:1px solid var(--line)}.meta{font-size:12px;color:var(--muted);margin-top:5px}.badge{display:inline-block;padding:1px 7px;border-radius:10px;background:var(--soft);color:var(--green);margin-right:6px}.badge.warn{background:#fff0e8;color:var(--warn)}
+.cite{display:inline-block;border:0;background:var(--soft);color:var(--green);border-radius:4px;padding:0 3px;cursor:pointer;font:inherit}.composer{border-top:1px solid var(--line);padding:14px}.controls{display:flex;gap:8px;margin-bottom:9px}select,button,textarea{font:inherit}select{border:1px solid var(--line);border-radius:8px;padding:7px;background:#fff;color:var(--ink)}.inputrow{display:flex;gap:10px}textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:68px;color:var(--ink)}textarea:focus{outline:2px solid #8db9a2}.send{border:0;border-radius:10px;background:var(--green);color:#fff;padding:0 22px;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}
+.evidence{height:calc(100vh - 105px);min-height:600px;display:flex;flex-direction:column}.sidehead,.dochead{padding:15px 18px;border-bottom:1px solid var(--line);font-weight:600}.cards{padding:14px;overflow:auto}.card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;cursor:pointer}.card:hover,.card.active{border-color:var(--green);background:#f5faf6}.card h3{font-size:14px;margin:0 0 5px}.card p{margin:6px 0 0;color:var(--muted);font-size:12px}.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;margin-right:7px;font-size:12px}.placeholder{color:var(--muted);text-align:center;margin-top:50px}
+#docview{display:none;height:100%;flex-direction:column}#doccontent{padding:18px;overflow:auto;white-space:pre-wrap;word-break:break-word}.back{border:0;background:none;color:var(--green);cursor:pointer;margin-right:10px}.status{font-size:12px;color:var(--muted);margin-top:8px}.error{color:var(--warn)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.chat,.evidence{height:auto;min-height:480px}.messages{min-height:400px}.evidence{min-height:300px}header span{display:none}.msg{max-width:96%}}
+</style>
+</head>
+<body>
+<header><strong>TrailRAG</strong><span>户外徒步装备与路线决策 · 回答必须有出处</span><span id="health">检查服务中…</span></header>
+<main class="layout">
+<section class="panel chat">
+  <div class="messages" id="messages"><div class="empty" id="empty"><h2>先问一条你真实走过的路线</h2><p>资料不足会直说不知道，不拿别的路线补齐。</p><div class="suggestions"><button>格聂八月睡袋够吗</button><button>Spark Down 45 Regular睡袋多重</button><button>南太行天梯雨天难走吗</button></div></div></div>
+  <form class="composer" id="form"><div class="controls"><select id="route"><option value="">全部路线</option><option value="格聂牧场">仅格聂</option><option value="武功山">仅武功山</option><option value="南太行">仅南太行</option></select><span class="status" id="status">支持多轮追问；参数题走结构化表</span></div><div class="inputrow"><textarea id="query" required maxlength="500" placeholder="例如：格聂八月夜里睡袋够吗？"></textarea><button class="send" id="send" type="submit">发送</button></div></form>
+</section>
+<aside class="panel evidence"><div id="evidenceview" style="display:flex;flex-direction:column;height:100%"><div class="sidehead">证据区 <span id="evidencecount"></span></div><div class="cards" id="cards"><div class="placeholder">回答后在这里显示出处<br>点击卡片可查看原文</div></div></div><div id="docview"><div class="dochead"><button class="back" id="back">← 返回证据</button><span id="doctitle"></span></div><div id="doccontent"></div></div></aside>
+</main>
+<script>
+const $=s=>document.querySelector(s), messages=$('#messages'), cards=$('#cards');
+let history=[], evidence=[], busy=false;
+function addMsg(role,text,meta=''){
+  $('#empty')?.remove(); const box=document.createElement('div'); box.className='msg '+role;
+  const bubble=document.createElement('div'); bubble.className='bubble';
+  if(role==='assistant') renderAnswer(bubble,text); else bubble.textContent=text;
+  box.appendChild(bubble); if(meta){const m=document.createElement('div');m.className='meta';m.textContent=meta;box.appendChild(m)}
+  messages.appendChild(box);messages.scrollTop=messages.scrollHeight;return bubble;
+}
+function renderAnswer(el,text){
+  el.textContent=''; const parts=String(text).split(/(\[\d+\])/g);
+  for(const part of parts){const m=part.match(/^\[(\d+)\]$/);if(m){const b=document.createElement('button');b.className='cite';b.textContent=part;b.onclick=()=>openDoc(Number(m[1])-1);el.appendChild(b)}else el.appendChild(document.createTextNode(part))}
+}
+function renderEvidence(items){
+  evidence=items||[];cards.textContent='';$('#evidencecount').textContent=evidence.length?`(${evidence.length})`:'';
+  if(!evidence.length){cards.innerHTML='<div class="placeholder">本次没有可展示的文档证据</div>';return}
+  evidence.forEach((e,i)=>{const c=document.createElement('div');c.className='card';c.dataset.i=i;
+    const h=document.createElement('h3'),n=document.createElement('span');n.className='num';n.textContent=i+1;
+    const title=document.createElement('span');title.textContent=e.title||e.doc_id||e.source||'参数表证据';h.append(n,title);c.appendChild(h);
+    const p=document.createElement('p');p.textContent=e.excerpt||e.source_url||'点击参数表来源可查看答案中的原始链接';c.appendChild(p);
+    c.onclick=()=>openDoc(i);cards.appendChild(c)});
+}
+async function openDoc(i){
+  const e=evidence[i];if(!e)return;document.querySelectorAll('.card').forEach(x=>x.classList.toggle('active',Number(x.dataset.i)===i));
+  if(!e.doc_id){alert(e.source_url||'参数表来源已列在答案正文中');return}
+  const res=await fetch('/api/docs/'+encodeURIComponent(e.doc_id));if(!res.ok){alert('原文读取失败');return}
+  const d=await res.json();$('#doctitle').textContent=d.title||d.doc_id;$('#doccontent').textContent=d.content||'';
+  $('#evidenceview').style.display='none';$('#docview').style.display='flex';
+}
+$('#back').onclick=()=>{$('#docview').style.display='none';$('#evidenceview').style.display='flex'};
+async function ask(query){
+  if(busy)return;busy=true;$('#send').disabled=true;addMsg('user',query);const bubble=addMsg('assistant','');let answer='';
+  $('#status').textContent='检索中…';renderEvidence([]);
+  const filters=$('#route').value?{route:$('#route').value}:{};
+  try{
+    const res=await fetch('/api/chat/stream',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,history:history.slice(-6),filters})});
+    if(!res.ok)throw new Error('HTTP '+res.status);const reader=res.body.getReader(),decoder=new TextDecoder();let buffer='';
+    while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const blocks=buffer.split('\n\n');buffer=blocks.pop();
+      for(const block of blocks){const ev=(block.match(/^event: (.+)$/m)||[])[1],raw=(block.match(/^data: (.+)$/m)||[])[1];if(!ev||!raw)continue;const data=JSON.parse(raw);
+        if(ev==='evidence'){renderEvidence(data.items);$('#status').textContent='生成与校验完成'}
+        if(ev==='token'){answer+=data.text;renderAnswer(bubble,answer);messages.scrollTop=messages.scrollHeight}
+        if(ev==='done'){$('#status').textContent=data.refused?'已拒答：'+(data.refuse_reason||'资料不足'):`${data.latency_ms||0} ms · ${data.confidence||''}`;
+          if(data.error){const m=document.createElement('div');m.className='meta error';m.textContent=data.error;bubble.parentElement.appendChild(m)}
+          if(data.uncertainty){const m=document.createElement('div');m.className='meta';m.textContent=data.uncertainty;bubble.parentElement.appendChild(m)}
+        }
+      }
+    }
+    history.push({role:'user',content:query},{role:'assistant',content:answer});history=history.slice(-6);
+  }catch(err){bubble.textContent='请求失败：'+err.message;$('#status').textContent='服务异常'}
+  busy=false;$('#send').disabled=false;$('#query').value='';$('#query').focus();
+}
+$('#form').onsubmit=e=>{e.preventDefault();ask($('#query').value.trim())};
+document.querySelectorAll('.suggestions button').forEach(b=>b.onclick=()=>ask(b.textContent));
+fetch('/api/health').then(r=>r.json()).then(d=>{$('#health').textContent=`语料 ${d.db.chunks||0} 块 · 参数 ${d.db.gear_specs||0} 行`}).catch(()=>{$('#health').textContent='服务未就绪'});
+</script>
+</body></html>

@@ -152,3 +152,4 @@ class Answer:
     confidence: str = "unknown"   # high | medium | low | unknown
     # 校验结果随答案一起返回，评测/API 就不必再跑第二遍重排
     citations: list[Citation] = field(default_factory=list)
+    trace_id: int | None = None
