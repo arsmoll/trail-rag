@@ -1,65 +1,166 @@
-# TrailRAG · 户外徒步装备与路线决策助手
+# TrailRAG
 
-一次提问，拿到**带出处**的装备与路线决策建议；资料不足时明确说"不知道"。
+**有出处、该拒会拒的户外徒步装备与路线决策系统。**
 
-> 当前状态：**Step 0 完成（环境 + 骨架）**，检索与生成链路尚未接入，指标表待实测填充。
+语料来自三次真实徒步：格聂牧场（8 月）、武功山（12 月）、南太行（8 月）。系统把本人实测、公开商品标称、结构化参数查询分开；资料不足时明确拒答或指出缺口，不用网上同款替代实物，不编造数字。
 
-## 效果
+## 已实现
 
-| 指标 | 数值 |
-|---|---|
-| Recall@5 | 待测（Step 2 后填入） |
-| 引用准确率 | 待测（Step 10 后填入） |
-| 越界拒答率 / 误拒率 | 待测 |
-| P95 首字延迟 | 待测 |
-
-数字只从 `docs/eval_report.md` 抄，不在此处估算。
-
-## 架构
-
-分层：接入层（FastAPI + SSE）→ 编排层（routing → retrieve → generate → verify → guard）→ 子系统（检索 / 结构化查询 / 生成）→ 存储（pgvector + Redis）。
-详见 `docs/02_系统架构设计.md` 与仓库内 Mermaid 图（Step 4 后导出 PNG）。
+- Parent-Child 切块、bge-m3 向量、BM25、RRF、bge-reranker-v2-m3 重排。
+- DeepSeek API 生成，OpenAI 兼容协议；引用角标校验、失败改写、过重失败降级。
+- 双阈值拒答；未覆盖的路线、季节和设施不乱答。
+- 116 行参数表：模板 SQL、字段/操作符白名单、参数绑定，不走自由 Text-to-SQL。
+- 型号别名、温度档与尺码定位；充绒量与整件重量分列，JIS/ISO 标准随答案返回。
+- 多轮查询改写：最近 3 轮，改写问 + 原问双路检索，失败回退原问。
+- FastAPI 同步问答与 SSE，证据卡片、引用定位、拒答原因、多轮对话。
+- Redis 精确缓存 + pgvector 语义缓存，filters 与历史隔离，命中显示相似度。
+- Trace 查询与记录回放；128 题六类分层评测；C0–C4 七档消融。
+- 98 个单元/契约测试。
 
 ## 快速开始
 
-```bash
-cp .env.example .env        # 填 LLM_API_KEY；无 GPU 时保持 EMBED_DEVICE=cpu
-docker compose up -d        # db(5433) / redis(6380) / api(8000)
-curl http://localhost:8000/api/health
+### 环境
+
+- Windows + PowerShell（当前验证环境）
+- Python 3.11
+- Docker Desktop
+- DeepSeek API Key
+
+```powershell
+git clone <repo> trail-rag
+cd trail-rag
+python -m venv .venv
+.\.venv\Scripts\pip.exe install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\pip.exe install -r requirements-lock.txt
+Copy-Item .env.example .env
+# 在 .env 填 LLM_API_KEY；不要把 .env 提交到 Git
+.\scripts\fetch_model.py   # 若本机无模型缓存，按脚本实际参数下载
 ```
 
-建索引（Step 4 后可用）：
+### 初始化数据
 
-```bash
-python -m src.index.build_index
+```powershell
+$env:PYTHONPATH="."
+docker compose up -d db redis
+.\.venv\Scripts\python.exe -m src.ingest.run
+.\.venv\Scripts\python.exe -m src.index.chunker
+.\.venv\Scripts\python.exe -m src.index.build_index
 ```
+
+### 启动完整演示
+
+```powershell
+.\scripts\demo.ps1
+# 打开 http://127.0.0.1:8001
+```
+
+另开终端做真实冒烟：
+
+```powershell
+.\.venv\Scripts\python.exe scripts\smoke_api.py
+```
+
+本机完整模式：PostgreSQL/Redis 在 Docker，向量、重排和 API 在宿主机。端口 8001。
+
+轻量核心容器：
+
+```powershell
+docker compose up -d api
+# http://127.0.0.1:8000/api/health
+```
+
+核心容器不含 Torch，只用于健康检查、文档和页面查看，**不是完整问答服务**。`Dockerfile.full` 是完整镜像构建方案；本次构建在 Torch 下载阶段长时间无进展，未声称构建成功。
+
+## 命令行问答
+
+```powershell
+$env:PYTHONPATH="."
+.\.venv\Scripts\python.exe -m src.generation.pipeline "格聂八月带舒适温标5℃的睡袋够不够"
+.\.venv\Scripts\python.exe -m src.retrieval.spec_router "Spark Down 45 Regular睡袋多重"
+```
+
+## API
+
+| 接口 | 用途 |
+|---|---|
+| `GET /api/health` | DB、Redis、模型配置、语料与参数数量 |
+| `POST /api/chat` | 同步问答，接收 query/history/filters |
+| `POST /api/chat/stream` | SSE：retrieval → evidence → token → done |
+| `GET /api/docs/{doc_id}` | 查看原文、标题和来源 |
+| `GET /api/traces` | 查询最近链路 |
+| `GET /api/traces/{id}` | 查询单条链路 |
+| `GET /api/traces/{id}/replay` | 回放当时记录，不冒充新执行 |
+
+SSE 当前是在完整答案校验后分片推送，不宣称 LLM 原生逐 token 流式生成。
+
+## 真实评测结果
+
+评测集：`data/eval/eval_set_v1.0.jsonl`，共 128 题。
+
+| 指标 | 实测值 |
+|---|---:|
+| Recall@5 | **0.9885** |
+| MRR@5 | **0.9090** |
+| 域外拒答率 | **1.0000** |
+| 误拒率 | **0.0000** |
+| 引用准确率 | **0.9816** |
+| spec_accuracy | **1.0000（24/24）** |
+| colloquial Recall@5 | **1.0000（18/18）** |
+
+分层：fact 42、multi_hop 24、out_of_scope 12、boundary 8、spec 24、colloquial 18。84 道有文档 gold 的题命中 83 道，仍有一道 multi_hop 漏检。
+
+**128 题合并自三批真实结果，不是一次连续 128 题跑批**。不同批机器负载不同，因此不合并 P95，不做跨批延迟比较。来源与计算见 `results/C4_128_combined.json` 和 `scripts/combine_eval_results.py`。
+
+复现新增题：
+
+```powershell
+$env:PYTHONPATH="."
+.\.venv\Scripts\python.exe -m src.eval.run_eval --config C4 --only-types spec --out results/spec24_v1.json
+.\.venv\Scripts\python.exe -m src.eval.run_eval --config C4 --only-types colloquial --by-type --out results/colloquial18_v3.json
+.\.venv\Scripts\python.exe scripts\combine_eval_results.py
+.\.venv\Scripts\python.exe -m pytest tests -q   # 98 passed
+```
+
+消融脚本与报告：`scripts/run_ablation.py`、`scripts/ablation_report.py`、`results/ablation_*.json`。
+
+## 参数采集
+
+公开新增数据来自 Sea to Summit 官方商品站公开 JSON，与商品页规格表同源。采集器区分 Weight/Packed Weight、充绒量/总重、ISO Comfort/Lower，保留原始快照。
+
+```powershell
+.\.venv\Scripts\python.exe scripts\fetch_public_specs.py
+.\.venv\Scripts\python.exe -m src.index.build_index
+```
+
+当前 116 行中睡眠系统占大多数，**数量达标不等于全品类覆盖**。睡垫 R 值尚无 schema 列，未偷塞到温标字段。
+
+## 缓存实测
+
+同一进程、模型预热后：冷查询 7121.6ms；精确命中 101.3ms；语义命中 2577.7ms（相似度 0.9982）。这是单组 A/B，不是统计稳定的平均加速比。复跑：`scripts/bench_cache.py`。
 
 ## 目录
 
+```text
+src/
+  ingest/       解析、校验、frontmatter
+  index/        切块、向量化、建索引、参数入库
+  retrieval/    向量+BM25、RRF、重排、拒答、参数路由、查询改写
+  generation/   prompt、DeepSeek、引用校验、编排、Trace
+  eval/         跑批与指标
+  api/          FastAPI、SSE、证据、Trace
+  cache/        Redis 精确缓存、pgvector 语义缓存
+static/         内置演示前端
+scripts/        采集、启动、评测、消融、冒烟与缓存 A/B
+data/raw/       本人实测语料（本目录内容不默认入库提交）
+data/structured/参数表、公开快照
+data/eval/     128 题
+results/        本地真实跑批结果（不作为可随时重建的源码）
 ```
-src/        config / models / ingest / index / retrieval / generation / api / eval / obs
-data/raw    语料（不进 Git，见 data/raw/README.md）
-scripts/    init.sql、后续的 ingest_all / run_ablation / scan_threshold
-docs/       设计文档与评测报告
-```
 
-## 本机环境（开发机实测）
+## 边界
 
-| 项 | 值 | 影响 |
-|---|---|---|
-| CPU / RAM | 7.8 GB | 低于设计文档的 8 GB 底线，`EMBED_BATCH` 建议 8–16 |
-| GPU | GTX 1650 4 GB | bge-m3 与 reranker 不建议同时驻显存，走 CPU 或 fp16 单模型 |
-| Docker | 29.9.3（WSL2，内存 4 GB） | 三容器可跑；不要同时开大模型本地推理 |
-| Python | 3.11（独立 venv） | 与 requirements 对齐 |
-
-## 已知局限
-
-- 语料目前仅 1 篇实测（格聂 8 月睡眠系统），24 篇目标未完成
-- 评测集未建立，所有指标为空
-- 语料为单人标注，后续需隔天重标
-
-## 后续规划
-
-- 24 篇语料 + 100 行参数表（Step 1）
-- Parent-Child 切分与双索引（Step 2–4）
-- 引用校验闭环与拒答阈值扫描（Step 10）
+- 24 篇是单次个人实测，不是统计结论，不外推到所有路线与季节。
+- 公开商品参数是厂商标称，不等于本人实测；吊牌丢失的型号标为同型号公开标称。
+- 未知总重、背包自重、批次保持 NULL，系统会明确说未记录。
+- 录屏脚本已提供，实际演示视频尚未生成。
+- 完整 Docker 镜像未构建成功；当前验证通过的是本机完整模式与轻量核心容器。
