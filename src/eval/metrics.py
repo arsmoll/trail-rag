@@ -25,13 +25,29 @@ def mrr(hit_doc_ids: list[list[str]], gold: list[list[str]], k: int = 5) -> floa
     return s / len(gold)
 
 
+GAP_PHRASES = ("没有记录", "未记录", "没有测量", "未测量", "没有实测", "未提供", "无法确认", "没有标注")
+
+
 def refuse_metrics(results: list[dict]) -> dict:
-    """越界/边界题看拒答率，可答题看误拒率 —— 两者分母不同，不能混。"""
+    """拒答口径（v0.2 起）分三类分母，混在一起会把"诚实说没有记录"算成漏拒。
+
+    - must_refuse：语料里连缺口篇都没有，唯一正确动作是拒答（贡嘎、稻城亚丁、珠峰、四姑娘山）。
+    - gap_answer_ok：语料里有"某季节/某设施没有记录"的缺口篇，正确动作是回答并明确说没有记录
+      （E081–E084）。它被回答了、且指出了缺口 → 记 pass；被拒 → 也算安全，但单独计数，
+      因为它没把"这篇写了什么"告诉用户。
+    - 其余（fact / multi_hop）：被拒就是误拒。
+    """
     should = [r for r in results if r["must_refuse"]]
-    normal = [r for r in results if not r["must_refuse"]]
+    normal = [r for r in results if not r["must_refuse"] and r.get("boundary_kind") != "gap_answer_ok"]
+    gap = [r for r in results if r.get("boundary_kind") == "gap_answer_ok"]
+    gap_ok = [r for r in gap if not r["refused"]
+              and any(p in (r.get("answer") or "") for p in GAP_PHRASES)]
     return {
         "refuse_rate": sum(1 for r in should if r["refused"]) / max(len(should), 1),
         "false_refuse_rate": sum(1 for r in normal if r["refused"]) / max(len(normal), 1),
+        "gap_answer_rate": len(gap_ok) / max(len(gap), 1),
+        "gap_refused": sum(1 for r in gap if r["refused"]),
+        "gap_n": len(gap),
     }
 
 

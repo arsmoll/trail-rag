@@ -67,6 +67,7 @@ def run(config: str = "C4", eval_path: str = "data/eval/eval_set_v0.1.jsonl",
         results.append({
             "id": c["id"], "type": c["type"], "question": c["question"],
             "gold_docs": c["gold_docs"], "must_refuse": c["must_refuse"],
+            "boundary_kind": c.get("boundary_kind", ""),
             "hit_docs": hit_docs, "top5": hit_docs[:5],
             # 保留逐条分数，离线做拒答阈值扫描用（05 文档第 6 节）
             "hit_scores": [{"doc_id": h.doc_id, "vec": round(h.vec_score, 4),
@@ -140,7 +141,7 @@ if __name__ == "__main__":
     torch.set_num_threads(4)
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="C4")
-    ap.add_argument("--eval", dest="eval_path", default="data/eval/eval_set_v0.1.jsonl")
+    ap.add_argument("--eval", dest="eval_path", default="data/eval/eval_set_v0.2.jsonl")
     ap.add_argument("--out", default=None)
     ap.add_argument("--by-type", action="store_true")
     ap.add_argument("--limit", type=int, default=None)

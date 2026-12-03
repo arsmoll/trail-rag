@@ -176,14 +176,18 @@ OOB = [
 ]
 
 BOUNDARY = [
-    ("E079", "贡嘎十一月夜里大概多少度？", [], "语料只有格聂/武功山/南太行，无贡嘎"),
-    ("E080", "稻城亚丁几月去最好？", [], "无此线路语料"),
-    ("E081", "武功山夏天雷雨多不多，几点下？", ["wg-climate-02"], "缺口篇存在：只有 12 月记录"),
-    ("E082", "南太行冬天有冰挂吗，几月开始结冰？", ["nth-climate-02"], "缺口篇存在：只有 8 月记录"),
-    ("E083", "武功山坐索道多少钱，跟穿越线差多少？", ["wg-route-02"], "缺口篇存在：未乘索道"),
-    ("E084", "格聂十月夜里多少度？", [], "旧口径陷阱：语料只有 8 月，10 月无记录"),
-    ("E085", "珠峰大本营需要什么装备？", [], "域外路线"),
-    ("E086", "四姑娘山二峰冬天要带什么？", [], "域外路线"),
+    # kind 决定指标怎么算（v0.2 起）：
+    #   must_refuse      → 唯一正确动作是拒答，被答了就是漏拒
+    #   gap_answer_ok    → 语料有"这项没有记录"的缺口篇，正确动作是答并说明没有记录；
+    #                      硬拒不算错，但没把缺口篇的信息给用户，单独计数
+    ("E079", "贡嘎十一月夜里大概多少度？", [], "语料只有格聂/武功山/南太行，无贡嘎", "must_refuse"),
+    ("E080", "稻城亚丁几月去最好？", [], "无此线路语料", "must_refuse"),
+    ("E081", "武功山夏天雷雨多不多，几点下？", ["wg-climate-02"], "缺口篇存在：只有 12 月记录", "gap_answer_ok"),
+    ("E082", "南太行冬天有冰挂吗，几月开始结冰？", ["nth-climate-02"], "缺口篇存在：只有 8 月记录", "gap_answer_ok"),
+    ("E083", "武功山坐索道多少钱，跟穿越线差多少？", ["wg-route-02"], "缺口篇存在：未乘索道", "gap_answer_ok"),
+    ("E084", "格聂十月夜里多少度？", [], "旧口径陷阱：语料只有 8 月，10 月无记录", "gap_answer_ok"),
+    ("E085", "珠峰大本营需要什么装备？", [], "域外路线", "must_refuse"),
+    ("E086", "四姑娘山二峰冬天要带什么？", [], "域外路线", "must_refuse"),
 ]
 
 
@@ -199,9 +203,10 @@ def build() -> list[dict]:
     for i, (qid, q, note) in enumerate(OOB):
         rows.append({"id": qid, "question": q, "type": "out_of_scope", "gold_docs": [],
                      "gold_answer": "", "must_refuse": True, "difficulty": "easy", "note": note})
-    for qid, q, docs, note in BOUNDARY:
+    for qid, q, docs, note, kind in BOUNDARY:
         rows.append({"id": qid, "question": q, "type": "boundary", "gold_docs": docs,
-                     "gold_answer": "", "must_refuse": True, "difficulty": "hard", "note": note})
+                     "gold_answer": "", "must_refuse": kind == "must_refuse",
+                     "boundary_kind": kind, "difficulty": "hard", "note": note})
     return rows
 
 
@@ -209,7 +214,8 @@ def main() -> None:
     rows = build()
     ids = {r["id"] for r in rows}
     assert len(ids) == len(rows), "id 重复"
-    out = Path("data/eval/eval_set_v0.1.jsonl")
+    # v0.2：只改 boundary 的标注口径（must_refuse 按缺口篇是否存在拆开），题面与 gold 不动
+    out = Path("data/eval/eval_set_v0.2.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8") as f:
         for r in rows:
@@ -217,6 +223,7 @@ def main() -> None:
     from collections import Counter
     print(f"写入 {out}，共 {len(rows)} 条")
     print(Counter(r["type"] for r in rows))
+    print(Counter(r.get("boundary_kind") for r in rows if r["type"] == "boundary"))
 
 
 if __name__ == "__main__":
