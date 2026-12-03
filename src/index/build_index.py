@@ -102,14 +102,15 @@ def _load_gear_specs(conn) -> int:
                 " breathability_g, comfort_temp_c, limit_temp_c, capacity_l, source_url,"
                 " updated_at, test_standard, evidence_type, fill_weight_g)"
                 " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
-                (r["category"], r["brand"], r["model"], int(r["weight_g"] or 0) or None,
-                 int(r["waterproof_mm"] or 0) or None, int(r["breathability_g"] or 0) or None,
+                (r["category"], r["brand"], r["model"], int(float(r["weight_g"] or 0)) or None,
+                 int(float(r["waterproof_mm"] or 0)) or None,
+                 int(float(r["breathability_g"] or 0)) or None,
                  float(r["comfort_temp_c"]) if r["comfort_temp_c"] else None,
                  float(r["limit_temp_c"]) if r["limit_temp_c"] else None,
                  float(r["capacity_l"]) if r["capacity_l"] else None,
                  r["source_url"], r["updated_at"],
                  r.get("test_standard") or None, r.get("evidence_type") or None,
-                 int(r.get("fill_weight_g") or 0) or None),
+                 int(float(r.get("fill_weight_g") or 0)) or None),
             )
     return len(rows)
 
