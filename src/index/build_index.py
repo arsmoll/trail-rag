@@ -76,24 +76,40 @@ def _load_gear_specs(conn) -> int:
         # 兼容老库：只加列，不改已有数据；新库由 scripts/init.sql 建好。
         cur.execute("ALTER TABLE gear_specs ADD COLUMN IF NOT EXISTS test_standard TEXT")
         cur.execute("ALTER TABLE gear_specs ADD COLUMN IF NOT EXISTS evidence_type TEXT")
+        cur.execute("ALTER TABLE gear_specs ADD COLUMN IF NOT EXISTS fill_weight_g INT")
         cur.execute(
             "CREATE UNIQUE INDEX IF NOT EXISTS gear_specs_uniq ON gear_specs"
             " (brand, model, category, COALESCE(test_standard, ''))"
         )
         cur.execute("TRUNCATE gear_specs RESTART IDENTITY")
+        numeric_cols = ("weight_g", "fill_weight_g", "waterproof_mm", "breathability_g",
+                        "comfort_temp_c", "limit_temp_c", "capacity_l")
         for r in rows:
+            # CSV 少写一个逗号会让后续列整体左移，报成"无法转换"却很难定位。
+            # 这里先逐列校验，把出错的型号与列名直接抛出来。
+            for col in numeric_cols:
+                v = (r.get(col) or "").strip()
+                if v:
+                    try:
+                        float(v)
+                    except ValueError:
+                        raise ValueError(
+                            f"gear_specs.csv 数值列异常：model={r.get('model')!r} "
+                            f"column={col} value={v!r}（多为该行列数与表头不一致）"
+                        ) from None
             cur.execute(
                 "INSERT INTO gear_specs (category, brand, model, weight_g, waterproof_mm,"
                 " breathability_g, comfort_temp_c, limit_temp_c, capacity_l, source_url,"
-                " updated_at, test_standard, evidence_type)"
-                " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+                " updated_at, test_standard, evidence_type, fill_weight_g)"
+                " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
                 (r["category"], r["brand"], r["model"], int(r["weight_g"] or 0) or None,
                  int(r["waterproof_mm"] or 0) or None, int(r["breathability_g"] or 0) or None,
                  float(r["comfort_temp_c"]) if r["comfort_temp_c"] else None,
                  float(r["limit_temp_c"]) if r["limit_temp_c"] else None,
                  float(r["capacity_l"]) if r["capacity_l"] else None,
                  r["source_url"], r["updated_at"],
-                 r.get("test_standard") or None, r.get("evidence_type") or None),
+                 r.get("test_standard") or None, r.get("evidence_type") or None,
+                 int(r.get("fill_weight_g") or 0) or None),
             )
     return len(rows)
 

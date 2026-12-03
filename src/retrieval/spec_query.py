@@ -23,6 +23,7 @@ from src.config import Cfg, cfg as default_cfg
 # 可查询字段 → (列名, 单位说明)。中文别名用于把口语条件映射到字段。
 FIELDS: dict[str, tuple[str, str]] = {
     "weight_g": ("weight_g", "g"),
+    "fill_weight_g": ("fill_weight_g", "g"),
     "waterproof_mm": ("waterproof_mm", "mmH2O"),
     "breathability_g": ("breathability_g", "g/(m²·24h)"),
     "comfort_temp_c": ("comfort_temp_c", "℃"),
@@ -34,6 +35,7 @@ ALIASES: dict[str, str] = {
     "防水": "waterproof_mm", "防水指数": "waterproof_mm", "耐水压": "waterproof_mm",
     "透气": "breathability_g", "透湿": "breathability_g", "透湿指数": "breathability_g",
     "重量": "weight_g", "重": "weight_g", "克重": "weight_g",
+    "充绒量": "fill_weight_g", "充绒": "fill_weight_g",
     "舒适温标": "comfort_temp_c", "极限温标": "limit_temp_c",
     "容量": "capacity_l", "升数": "capacity_l",
 }
@@ -76,7 +78,7 @@ class SpecQuery:
 
 # 形如"防水15000""防水 15000mm 以上""15000 克"的片段
 _COND_RE = re.compile(
-    r"(?P<alias>防水指数|耐水压|防水|透湿指数|透湿|透气|舒适温标|极限温标|容量|升数|克重|重量)"
+    r"(?P<alias>防水指数|耐水压|防水|透湿指数|透湿|透气|舒适温标|极限温标|充绒量|充绒|容量|升数|克重|重量)"
     r"\s*(?:为|是|有|达|达到)?\s*(?P<value>\d+(?:\.\d+)?)\s*"
     r"(?:mmH2O|mm|毫米|克|g|升|L|℃|度)?\s*"
     r"(?P<op>以上|以下|以内|及以上|及以下)?"
@@ -86,6 +88,10 @@ MODEL_ALIASES: dict[str, str] = {
     "欧文一": "KAI 1", "欧文一代": "KAI 1", "欧文1": "KAI 1",
     "kai1": "KAI 1", "kai 1": "KAI 1", "黑武士": "KAI 1 黑武士",
     "岩壳": "岩壳", "北极狼": "北极狼",
+    "山野经典3.0": "山野经典 3.0", "山野经典 3.0": "山野经典 3.0",
+    "经典3.0": "山野经典 3.0", "经典 3.0": "山野经典 3.0",
+    "山野3.0": "山野经典 3.0", "山野 3.0": "山野经典 3.0",
+    "玛丁图": "玛丁图", "mardingtop": "玛丁图",
 }
 
 
@@ -128,6 +134,18 @@ def parse_question(question: str) -> SpecQuery:
     return SpecQuery(conditions=conds, category=category, model=model)
 
 
+def requested_fields(question: str) -> set[str]:
+    """问题里明确问了哪些字段（不要求带数值）。
+
+    用于区分"玛丁图背包多重"（问 weight_g）与"玛丁图背包"（泛问）。
+    只认长度≥2的别名，"重"这种单字会误伤"重大/严重"，不纳入。
+    """
+    found = {field for alias, field in ALIASES.items() if len(alias) >= 2 and alias in question}
+    if "多重" in question or "自重" in question:
+        found.add("weight_g")
+    return found
+
+
 def query_specs(q: SpecQuery, cfg: Cfg | None = None) -> list[dict]:
     """按白名单模板查 gear_specs，返回行字典列表。"""
     cfg = cfg or default_cfg
@@ -141,12 +159,14 @@ def query_specs(q: SpecQuery, cfg: Cfg | None = None) -> list[dict]:
         where.append(sql.SQL("category = %s"))
         params.append(q.category)
     if q.model:
-        where.append(sql.SQL("model ILIKE %s"))
-        params.append(f"%{q.model}%")
+        # 型号别名可能命中品牌列：用户说"北极狼"，表里 model 是"具体型号未确认"。
+        # 只查 model 会把已入库的行误判为不存在。
+        where.append(sql.SQL("(model ILIKE %s OR brand ILIKE %s)"))
+        params.extend([f"%{q.model}%", f"%{q.model}%"])
 
     stmt = sql.SQL(
-        "SELECT category, brand, model, weight_g, waterproof_mm, breathability_g,"
-        " comfort_temp_c, limit_temp_c, capacity_l, source_url, updated_at"
+        "SELECT category, brand, model, weight_g, fill_weight_g, waterproof_mm, breathability_g,"
+        " comfort_temp_c, limit_temp_c, capacity_l, source_url, updated_at, test_standard, evidence_type"
         " FROM gear_specs"
     )
     if where:
@@ -170,6 +190,10 @@ def format_rows(rows: list[dict]) -> str:
         for f, (col, unit) in FIELDS.items():
             if r.get(col) is not None:
                 parts.append(f"{col}={r[col]}{unit}")
+        if r.get("test_standard"):
+            parts.append(f"测试标准={r['test_standard']}")
+        if r.get("evidence_type"):
+            parts.append(f"证据类型={r['evidence_type']}")
         parts.append(f"来源：{r['source_url']}")
         lines.append("；".join(parts))
     return "\n".join(lines)

@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS gear_specs (
   brand            TEXT NOT NULL,
   model            TEXT NOT NULL,
   weight_g         INT,
+  fill_weight_g    INT,  -- 填充物重量（如羽绒充绒量），与整件重量分开，禁止混填
   waterproof_mm    INT,
   breathability_g  INT,
   comfort_temp_c   NUMERIC(4,1),

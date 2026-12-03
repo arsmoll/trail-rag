@@ -8,22 +8,39 @@
 
 from __future__ import annotations
 
-from src.retrieval.spec_query import SpecQuery, format_rows, parse_question, query_specs
+from src.retrieval.spec_query import (
+    FIELDS,
+    SpecQuery,
+    format_rows,
+    parse_question,
+    query_specs,
+    requested_fields,
+)
 
 # 只有出现参数字段或型号才认为是参数问题。
 # 像"格聂八月睡袋够不够"没有数值条件、也没提型号，不该被路由进来。
-def is_spec_question(q: SpecQuery) -> bool:
-    return bool(q.conditions) or q.model is not None
+def is_spec_question(q: SpecQuery, question: str = "") -> bool:
+    return bool(q.conditions) or q.model is not None or bool(requested_fields(question) and q.category)
 
 
 def answer_from_specs(question: str) -> str | None:
     """命中参数表则返回带出处的事实文本；未命中或不是参数问题则返回 None。"""
     q = parse_question(question)
-    if not is_spec_question(q):
+    if not is_spec_question(q, question):
         return None
     rows = query_specs(q)
     if not rows:
         return None
+    asked = requested_fields(question)
+    if asked and not any(all(r.get(FIELDS[f][0]) is not None for f in asked) for r in rows):
+        # 行存在但所问字段为空：明说缺口，不能把其他字段当答案，也不能泛化成"没有这款装备"。
+        labels = {"weight_g": "整件重量", "fill_weight_g": "充绒量",
+                  "waterproof_mm": "防水指数", "breathability_g": "透湿指数",
+                  "comfort_temp_c": "舒适温标", "limit_temp_c": "极限温标",
+                  "capacity_l": "容量"}
+        missing = "、".join(labels[f] for f in sorted(asked))
+        return ("参数表有对应装备，但未记录" + missing + "，因此不能给出该数值。\n"
+                "已记录的其他参数如下：\n" + format_rows(rows))
     return "参数表查询结果（均为官方标称，未标测试标准的以商品页为准）：\n" + format_rows(rows)
 
 

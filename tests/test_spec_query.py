@@ -44,6 +44,28 @@ def test_parse_model_alias():
     assert parse_question("推荐一件冲锋衣").model is None
 
 
+def test_parse_fill_weight_is_not_total_weight():
+    """"充绒量1050g"必须落到 fill_weight_g，绝不能当成整件重量。"""
+    q = parse_question("北极狼睡袋充绒量1050")
+    assert len(q.conditions) == 1
+    c = q.conditions[0]
+    assert c.field == "fill_weight_g"
+    assert c.value == 1050.0
+
+
+def test_fill_weight_alias_ordered_before_weight():
+    """"充绒量"里含"重量"，正则必须把长别名放前面，否则会被截成 weight_g。"""
+    assert parse_question("充绒量1000").conditions[0].field == "fill_weight_g"
+    assert parse_question("重量1000").conditions[0].field == "weight_g"
+
+
+def test_parse_new_model_aliases():
+    assert parse_question("山野经典3.0防水多少").model == "山野经典 3.0"
+    assert parse_question("经典3.0冲锋衣").model == "山野经典 3.0"
+    assert parse_question("玛丁图背包多重").model == "玛丁图"
+    assert parse_question("Mardingtop 70L").model == "玛丁图"
+
+
 def test_parse_no_condition_is_empty():
     q = parse_question("推荐一件冲锋衣")
     assert q.conditions == []
@@ -103,6 +125,16 @@ def test_sql_is_whitelisted_and_bound(monkeypatch):
     assert params == [15000.0, "shell_jacket", 5]
 
 
+def test_model_alias_matches_brand_too(monkeypatch):
+    """"北极狼"是品牌，而该行 model 为"具体型号未确认"，只查 model 会漏行。"""
+    cur = _FakeCur()
+    monkeypatch.setattr("src.retrieval.spec_query.psycopg.connect", lambda dsn: _FakeConn(cur))
+    query_specs(SpecQuery(model="北极狼"))
+    stmt, params = cur.executed
+    assert "model ILIKE %s OR brand ILIKE %s" in stmt
+    assert params[:2] == ["%北极狼%", "%北极狼%"]
+
+
 def test_model_condition_is_bound_not_concatenated(monkeypatch):
     cur = _FakeCur()
     monkeypatch.setattr("src.retrieval.spec_query.psycopg.connect", lambda dsn: _FakeConn(cur))
@@ -115,6 +147,20 @@ def test_model_condition_is_bound_not_concatenated(monkeypatch):
 
 def test_format_rows_empty():
     assert format_rows([]) == ""
+
+
+def test_format_rows_shows_test_standard_and_fill_weight():
+    """JIS 37000 与国标 10000 不可比，标准必须出现在答案文本里。"""
+    rows = [{"brand": "伯希和", "model": "山野经典 3.0", "category": "shell_jacket",
+             "weight_g": None, "fill_weight_g": None,
+             "waterproof_mm": 37000, "breathability_g": 23000,
+             "comfort_temp_c": None, "limit_temp_c": None, "capacity_l": None,
+             "test_standard": "日标JIS", "evidence_type": "同型号公开标称",
+             "source_url": "https://example.com/y"}]
+    text = format_rows(rows)
+    assert "测试标准=日标JIS" in text
+    assert "证据类型=同型号公开标称" in text
+    assert "weight_g" not in text  # 整件重量未知，不得拿内胆265g顶替
 
 
 def test_format_rows_includes_units_and_source():

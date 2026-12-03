@@ -1,5 +1,5 @@
-category,brand,model,weight_g,waterproof_mm,breathability_g,comfort_temp_c,limit_temp_c,capacity_l,test_standard,evidence_type,source_url,updated_at,status,note
-shoes,安踏,KAI 1 黑武士,330,,,,,,未标,官方标称（识货商品页）,http://m.shihuo.cn/page/supplierList/453892204?id=3833142&sku_id=453892204,2026-12-03,ready,单只重量330g；鞋底为全地形CPU抓地橡胶大底，适用场地标注室外水泥地；美国站同款配色名Yin货号8126C1102S-10与中文市场货号不同，勿混用
-shell_jacket,伯希和,待补货号,,,,,,,,,,2026-12-03,blocked,在售岩壳/城市户外/山径/追风防水10000-20000mm不等，语料未写型号；岩壳同件日标20000mm/30000g与国标10000mm/9700g并存，必须带测试标准
-sleeping_bag,北极狼,待补充绒量或型号,,,,5.0,-20.0,,厂商标称（非EN13537）,本人实物吊牌,local://self/gn-gear-01,2026-12-03,blocked,实物标称舒适5/极限-20相差25度不可直接采信；公开在售款标称体系与1050g对不上，需吊牌核对，温标暂存待核不录入正式表
-backpack,待补品牌,75L,,,,,,75.0,未标,本人实测,local://self/gn-gear-02,2026-12-03,blocked,仅有容量75L与负重60斤，无品牌型号不采参数
+category,brand,model,weight_g,fill_weight_g,waterproof_mm,breathability_g,comfort_temp_c,limit_temp_c,capacity_l,test_standard,evidence_type,source_url,updated_at,status,note
+shoes,安踏,KAI 1 黑武士,330,,,,,,,未标,官方标称（识货商品页）,http://m.shihuo.cn/page/supplierList/453892204?id=3833142&sku_id=453892204,2026-12-03,ready,单只重量330g；鞋底为全地形CPU抓地橡胶大底，适用场地标注室外水泥地；美国站同款配色名Yin货号8126C1102S-10与中文市场货号不同，勿混用
+shell_jacket,伯希和,山野经典 3.0,,,37000,23000,,,,日标JIS,同型号公开标称（本人吊牌与水洗标已丢失，批次未复核）,https://item.jd.com/product/orQbrOZa4oPC0M9QEwx1pQ.html,2026-12-03,ready,防水标称37000+取保守值37000；透湿23000；耐磨50000+次；外壳75D消光涤纶；配265g双面摇粒绒内胆——265g是内胆不是整件重量故weight_g留空；商品信息图货号115301054/125301055/126301247多SKU并存故不锁定单一货号；同源交叉验证https://pcdetail.taobao.com/SGpZNEpIWmFWaWwrMFVZSUo4RjgrUT09.html；勿与山野鹅绒（10000mm）或经典2.0混用
+sleeping_bag,北极狼,具体型号未确认,,1050,,,5.0,-20.0,,厂商标称（非EN13537）,本人实物吊牌,local://self/gn-gear-01,2026-12-03,partial,2026-12-03本人确认1050g为充绒量非总重故入fill_weight_g而weight_g留空；舒适5/极限-20相差25度不可直接采信；具体型号与整件总重仍未知
+backpack,玛丁图,70L（货号未确认）,,,,,,,70.0,未标,本人口述（容量）,local://self/gn-gear-02,2026-12-03,partial,2026-12-03本人确认品牌玛丁图容量70L，此前语料误记75L已订正；玛丁图70L在售多型号自重不一（M5805标2kg/M6480约2.45kg）货号未定故weight_g留空不采任一款重量；M6480公开参数600D涤纶YKK扣具仅供参考不入库

@@ -1,2 +1,5 @@
-﻿category,brand,model,weight_g,waterproof_mm,breathability_g,comfort_temp_c,limit_temp_c,capacity_l,source_url,updated_at,test_standard,evidence_type
-shoes,安踏,KAI 1 黑武士,330,,,,,,http://m.shihuo.cn/page/supplierList/453892204?id=3833142&sku_id=453892204,2026-12-03,未标,官方标称（识货商品页）
+﻿category,brand,model,weight_g,fill_weight_g,waterproof_mm,breathability_g,comfort_temp_c,limit_temp_c,capacity_l,test_standard,evidence_type,source_url,updated_at
+shoes,安踏,KAI 1 黑武士,330,,,,,,,未标,官方标称（识货商品页）,http://m.shihuo.cn/page/supplierList/453892204?id=3833142&sku_id=453892204,2026-12-03
+shell_jacket,伯希和,山野经典 3.0,,,37000,23000,,,,日标JIS,同型号公开标称（本人吊牌与水洗标已丢失，批次未复核）,https://item.jd.com/product/orQbrOZa4oPC0M9QEwx1pQ.html,2026-12-03
+sleeping_bag,北极狼,具体型号未确认,,1050,,,5.0,-20.0,,厂商标称（非EN13537）,本人实物吊牌,local://self/gn-gear-01,2026-12-03
+backpack,玛丁图,70L（货号未确认）,,,,,,,70.0,未标,本人口述（容量）,local://self/gn-gear-02,2026-12-03

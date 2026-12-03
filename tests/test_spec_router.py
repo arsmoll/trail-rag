@@ -30,6 +30,32 @@ def test_hit_returns_text_with_source(monkeypatch):
     assert "https://example.com/spec" in text
 
 
+def test_asked_field_missing_reports_gap(monkeypatch):
+    """背包只有容量、没有自重，问"多重"要明说缺自重，不能拿容量顶替。"""
+    rows = [{"brand": "玛丁图", "model": "70L（货号未确认）", "category": "backpack",
+             "weight_g": None, "fill_weight_g": None, "waterproof_mm": None,
+             "breathability_g": None, "comfort_temp_c": None, "limit_temp_c": None,
+             "capacity_l": 70.0, "source_url": "local://self/gn-gear-02"}]
+    monkeypatch.setattr("src.retrieval.spec_router.query_specs", lambda q: rows)
+    text = answer_from_specs("玛丁图背包多重")
+    assert "未记录整件重量" in text
+    assert "weight_g=" not in text
+    text = answer_from_specs("玛丁图背包容量多少")
+    assert "capacity_l=70.0L" in text
+
+
+def test_fill_weight_answered_but_total_weight_not(monkeypatch):
+    rows = [{"brand": "北极狼", "model": "具体型号未确认", "category": "sleeping_bag",
+             "weight_g": None, "fill_weight_g": 1050, "waterproof_mm": None,
+             "breathability_g": None, "comfort_temp_c": 5.0, "limit_temp_c": -20.0,
+             "capacity_l": None, "source_url": "local://self/gn-gear-01"}]
+    monkeypatch.setattr("src.retrieval.spec_router.query_specs", lambda q: rows)
+    assert "fill_weight_g=1050g" in answer_from_specs("北极狼睡袋充绒量多少")
+    gap = answer_from_specs("北极狼睡袋多重")
+    assert "未记录整件重量" in gap  # 1050g 是充绒量，不是总重
+    assert "；weight_g=" not in gap  # 防止子串误匹配 fill_weight_g
+
+
 def test_route_question_short_circuits(monkeypatch):
     called = {"n": 0}
 
