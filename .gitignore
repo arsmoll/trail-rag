@@ -30,3 +30,7 @@ data/models/
 Thumbs.db
 .idea/
 .vscode/
+
+# 本地服务日志
+logs_api_*.out
+logs_api_*.err

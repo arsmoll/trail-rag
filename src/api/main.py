@@ -94,10 +94,20 @@ def _evidence_details(answer: Answer) -> list[dict]:
         except Exception:
             details = {}
     result = []
+    by_doc = {}
     for i, evidence in enumerate(answer.evidence, 1):
-        item = dict(details.get(evidence.get("doc_id"), evidence))
+        doc_id = evidence.get("doc_id")
+        item = dict(details.get(doc_id, evidence))
+        if doc_id and doc_id in by_doc:
+            # 同一篇文档的多个片段合并成一张卡：否则证据区会出现三条一模一样的原文，
+            # 引用编号 [1][2][3] 仍全部有效，只是指向同一篇。
+            by_doc[doc_id]["indices"].append(i)
+            continue
         item["index"] = i
+        item["indices"] = [i]
         result.append(item)
+        if doc_id:
+            by_doc[doc_id] = item
     return result
 
 

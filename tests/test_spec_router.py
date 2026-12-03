@@ -30,6 +30,27 @@ def test_hit_returns_text_with_source(monkeypatch):
     assert "https://example.com/spec" in text
 
 
+def test_judgement_question_never_uses_spec_table(monkeypatch):
+    """'够不够'是体验判断，必须留给主线语料；参数表只答表里有的数字。"""
+    called = []
+    monkeypatch.setattr("src.retrieval.spec_router.query_specs",
+                        lambda q, *a: called.append(q) or [{"model": "x"}])
+    for q in ("格聂八月带舒适温标5℃的睡袋够不够",
+              "武功山这套睡袋够用吗",
+              "南太行要不要带抓绒内胆"):
+        assert answer_from_specs(q) is None, q
+    assert called == []  # 判断类问题连库都不该查
+
+
+def test_plain_spec_question_still_routes(monkeypatch):
+    rows = [{"brand": "Sea to Summit", "model": "Spark Down Sleeping Bag 45°F / Regular",
+             "category": "sleeping_bag", "weight_g": 363, "fill_weight_g": 150,
+             "waterproof_mm": None, "breathability_g": None, "comfort_temp_c": 11.0,
+             "limit_temp_c": 7.0, "capacity_l": None, "source_url": "u"}]
+    monkeypatch.setattr("src.retrieval.spec_router.query_specs", lambda q, *a: rows)
+    assert "weight_g=363g" in answer_from_specs("Spark Down 45 Regular睡袋多重")
+
+
 def test_asked_field_missing_reports_gap(monkeypatch):
     """背包只有容量、没有自重，问"多重"要明说缺自重，不能拿容量顶替。"""
     rows = [{"brand": "玛丁图", "model": "70L（货号未确认）", "category": "backpack",

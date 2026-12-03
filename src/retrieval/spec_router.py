@@ -8,6 +8,8 @@
 
 from __future__ import annotations
 
+import re
+
 from src.retrieval.spec_query import (
     FIELDS,
     SpecQuery,
@@ -17,9 +19,24 @@ from src.retrieval.spec_query import (
     requested_fields,
 )
 
+# 判断类问题问的是"够不够/合不合适"，答案要靠路线气候实测，不是参数表能给的。
+# 截图实测踩过：'格聂八月带舒适温标5℃的睡袋够不够' 被当成数值筛选，
+# 列出五条 Sea to Summit 睡袋，用户完全没得到"够不够"的结论。
+JUDGEMENT_RE = re.compile(
+    r"够不够|够吗|够用|够不|合不合适|合适吗|行不行|行吗|能不能用|可不可以|"
+    r"冷不冷|会不会冷|受不受得了|要不要带|需要带|建议|怎么选|哪个好|靠不靠谱"
+)
+
+
+def is_judgement(question: str) -> bool:
+    return bool(JUDGEMENT_RE.search(question))
+
+
 # 只有出现参数字段或型号才认为是参数问题。
 # 像"格聂八月睡袋够不够"没有数值条件、也没提型号，不该被路由进来。
 def is_spec_question(q: SpecQuery, question: str = "") -> bool:
+    if is_judgement(question):
+        return False
     return bool(q.conditions) or q.model is not None or bool(requested_fields(question) and q.category)
 
 

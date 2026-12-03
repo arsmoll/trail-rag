@@ -177,11 +177,15 @@ def build(docs: list, parent_size: int | None = None, child_size: int | None = N
                 for ctext in ctexts:
                     cid += 1
                     head = section.path.split("/")[-1]
+                    # 标题里常常只有起终点（如"龙山村到吊马庄两天行程"），没有路线名。
+                    # 问题却会说"武功山和南太行"，只拼标题会让路线名完全没有进入向量表示，
+                    # 实测 E051 因此一个 gold 都召不回。route/season 来自 frontmatter，属于元数据。
+                    prefix = "｜".join(x for x in (doc.meta.route, doc.meta.season, doc.title, head) if x)
                     children.append(Child(
                         local_id=cid, parent_local_id=pid, doc_id=doc.id,
                         section_path=section.path, content=ctext,
                         token_count=count_tokens(ctext), meta=meta,
-                        embed_text=f"{doc.title}｜{head}\n{ctext}"))
+                        embed_text=f"{prefix}\n{ctext}"))
     return parents, children
 
 

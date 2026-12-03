@@ -14,13 +14,25 @@ import redis
 from src.config import Cfg, cfg as default_cfg
 
 
+# 改路由/索引/提示词后必须 bump 版本号：否则旧代码写下的答案会被继续命中。
+# 实测踩过：修掉"够不够"误路由到参数表之后，同一句问话仍 28ms 返回旧的参数表答案。
+NAMESPACE_VERSION = "v4"  # v4: 证据按文档合并
+
+
 def canonical(query: str, filters: dict | None, history: list | None) -> str:
-    return json.dumps({"query": query.strip(), "filters": filters or {},
+    return json.dumps({"v": NAMESPACE_VERSION, "query": query.strip(), "filters": filters or {},
                        "history": (history or [])[-3:]}, ensure_ascii=False, sort_keys=True)
 
 
 def exact_key(text: str) -> str:
     return "trail:chat:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _bucket(filters: dict | None) -> str:
+    """语义缓存用 filters 做分区，把版本号塞进分区就能让旧版本的行彻底失联。"""
+    merged = dict(filters or {})
+    merged["_v"] = NAMESPACE_VERSION
+    return json.dumps(merged, ensure_ascii=False, sort_keys=True)
 
 
 class SemanticCache:
@@ -51,7 +63,7 @@ class SemanticCache:
                                  AND created_at >= now() - (%s || ' seconds')::interval
                                  AND 1 - (embedding <=> %s::vector) >= %s
                                ORDER BY embedding <=> %s::vector LIMIT 1""",
-                            (vector, json.dumps(filters or {}, ensure_ascii=False, sort_keys=True),
+                            (vector, _bucket(filters),
                              str(self.cfg.cache_ttl_s), vector, self.cfg.cache_sim, vector))
                 row = cur.fetchone()
             if row:
@@ -76,7 +88,7 @@ class SemanticCache:
             with psycopg.connect(self.cfg.pg_dsn) as conn, conn.cursor() as cur:
                 cur.execute("""INSERT INTO semantic_cache(query_text,filters,embedding,payload)
                                VALUES (%s,%s::jsonb,%s::vector,%s::jsonb)""",
-                            (text, json.dumps(filters or {}, ensure_ascii=False, sort_keys=True), vector, raw))
+                            (text, _bucket(filters), vector, raw))
         except Exception:
             # 缓存不可用不影响主问答；健康检查与命中信息会暴露真实状态。
             pass
