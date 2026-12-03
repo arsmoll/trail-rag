@@ -4,6 +4,18 @@
 
 语料来自三次真实徒步：格聂牧场（8 月）、武功山（12 月）、南太行（8 月）。系统把本人实测、公开商品标称、结构化参数查询分开；资料不足时明确拒答或指出缺口，不用网上同款替代实物，不编造数字。
 
+> 仓库地址：<https://github.com/arsmoll/trail-rag>　｜　语料与评测集全部可复现，指标均为本机实测，未跑过的项目会显式标注为未验证。
+
+## 界面
+
+左对话、右证据，引用角标可点、证据卡可回到原文。截图由 `scripts/shoot_demo.py` 驱动无头 Edge 走真实链路生成（输入问题 → 点发送 → 等 SSE 结束 → 点证据卡），不是设计稿。
+
+| 首页 | 真实问答 | 证据原文 |
+|---|---|---|
+| ![首页](docs/shots/home.png) | ![问答](docs/shots/qa_answer.png) | ![原文](docs/shots/evidence_doc.png) |
+
+第三张是被问到“格聂八月带舒适温标5℃的睡袋够不够”时点开的证据原文：答案里每个结论都能落回这段实测记录，末尾还会说明“资料里没有记录该睡袋的实测温标”。
+
 ## 已实现
 
 - Parent-Child 切块、bge-m3 向量、BM25、RRF、bge-reranker-v2-m3 重排。
@@ -15,7 +27,7 @@
 - FastAPI 同步问答与 SSE，证据卡片、引用定位、拒答原因、多轮对话。
 - Redis 精确缓存 + pgvector 语义缓存，filters 与历史隔离，命中显示相似度。
 - Trace 查询与记录回放；128 题六类分层评测；C0–C4 七档消融。
-- 98 个单元/契约测试。
+- 100 个单元/契约测试。
 
 ## 快速开始
 
@@ -27,7 +39,7 @@
 - DeepSeek API Key
 
 ```powershell
-git clone <repo> trail-rag
+git clone https://github.com/arsmoll/trail-rag.git
 cd trail-rag
 python -m venv .venv
 .\.venv\Scripts\pip.exe install torch --index-url https://download.pytorch.org/whl/cpu
@@ -133,7 +145,7 @@ $env:PYTHONPATH="."
 .\.venv\Scripts\python.exe -m src.eval.run_eval --config C4 --only-types spec --out results/spec24_v1.json
 .\.venv\Scripts\python.exe -m src.eval.run_eval --config C4 --only-types colloquial --by-type --out results/colloquial18_v3.json
 .\.venv\Scripts\python.exe scripts\combine_eval_results.py
-.\.venv\Scripts\python.exe -m pytest tests -q   # 98 passed
+.\.venv\Scripts\python.exe -m pytest tests -q   # 100 passed
 ```
 
 消融脚本与报告：`scripts/run_ablation.py`、`scripts/ablation_report.py`、`results/ablation_*.json`。
