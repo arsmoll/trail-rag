@@ -1,8 +1,10 @@
-# Step 0 只装 requirements-core.txt。
-# torch + sentence-transformers 体积约 2.4GB，留到 Step 4（建索引）前再装：
-#   pip install torch --index-url https://download.pytorch.org/whl/cpu   # 4GB 显存建议 CPU 或 fp16 单模型
-#   pip install sentence-transformers==3.3.1
-# 本文件保留完整清单，作为"最终环境"的声明，供别人复现。
+# Step 0 只装 requirements-core.txt（API / 存储 / 解析 / 评测骨架，不含 torch）。
+# Step 4 建索引前补装重依赖，torch 走 CPU 轮子：
+#   pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+#   pip install sentence-transformers==6.3.0
+# 本文件是"最终环境"的声明，版本取自实际跑通评测的那个 venv（pip freeze）。
+# 早先写的 sentence-transformers==3.3.1 是照文档抄的，在 transformers 5.x 下装得上但跑不起来，
+# 现在换成实测版本。
 fastapi==0.115.6
 uvicorn[standard]==0.32.1
 pydantic==2.10.4
@@ -21,5 +23,10 @@ markdown==3.7
 httpx==0.28.1
 tenacity==9.0.0
 tiktoken==0.8.0
-sentence-transformers==3.3.1
 pytest==8.3.4
+# ---- 向量化与重排（Step 4 起需要，torch 单独装）----
+sentence-transformers==6.3.0
+transformers==5.25.0
+tokenizers==0.23.3
+huggingface_hub==2.5.0
+safetensors==0.8.0

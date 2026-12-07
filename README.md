@@ -89,7 +89,19 @@ docker compose up -d api
 # http://127.0.0.1:8000/api/health
 ```
 
-核心容器不含 Torch，只用于健康检查、文档和页面查看，**不是完整问答服务**。`Dockerfile.full` 是完整镜像构建方案；本次构建在 Torch 下载阶段长时间无进展，未声称构建成功。
+核心容器不含 Torch，只用于健康检查、文档和页面查看，**不是完整问答服务**。
+
+完整镜像（含 Torch，能跑向量检索、重排和生成）：
+
+```powershell
+docker build -f Dockerfile.full -t trail-rag:full .
+docker compose --profile full up -d api-full
+# http://127.0.0.1:8001/api/health
+```
+
+实测（2026-12-07，本机 Docker Desktop + WSL2）：构建完成，镜像 **2.82GB**；容器启动后 46 秒进入 healthy；容器内版本 `torch 2.15.0+cpu / sentence-transformers 6.3.0 / transformers 5.25.0`，与宿主机 venv 一致。在容器里直接问了两题——参数题"Ether Light XR Pro 的 R 值是多少"秒回 `R值=7.4`，文档题"格聂八月带舒适温标 5℃ 的睡袋够不够"首问 195 秒（含 bge-m3 与 reranker 首次加载），答案带 [1][2] 角标。
+
+模型权重不进镜像：`data/models/` 两个模型各 2.2GB，塞进镜像会让 pull 变成 10GB 级；compose 里以只读卷挂 `/app/data/models`，没有卷时程序退回 hf-mirror 在线拉取。`requirements.txt` 的版本也换成了实测能跑通的（早先抄文档写的 `sentence-transformers==3.3.1` 在 transformers 5.x 下装得上但跑不起来）。
 
 ## 命令行问答
 
@@ -214,5 +226,5 @@ results/        本地真实跑批结果（不作为可随时重建的源码）
 - 24 篇是单次个人实测，不是统计结论，不外推到所有路线与季节。
 - 公开商品参数是厂商标称，不等于本人实测；吊牌丢失的型号标为同型号公开标称。
 - 未知总重、背包自重、批次保持 NULL，系统会明确说未记录。
-- 录屏脚本已提供，实际演示视频尚未生成。
-- 完整 Docker 镜像未构建成功；当前验证通过的是本机完整模式与轻量核心容器。
+- 录屏脚本已提供，演示视频见上方"演示"一节的 `demo.mp4` / `demo.gif`。
+- 完整 Docker 镜像已构建成功（2.82GB，见"启动完整演示"一节），但镜像不内置模型权重，需挂载 `data/models` 或联网拉取。

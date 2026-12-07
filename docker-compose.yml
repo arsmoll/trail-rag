@@ -41,5 +41,25 @@ services:
       - ./static:/app/static
     command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
 
+  # 完整镜像（含 torch / sentence-transformers），能建索引、跑向量检索与重排。
+  #   docker compose --profile full up -d --build
+  # 与上面的 api 共用 db / redis，只是镜像不同、端口换成 8001，方便两个并排比对。
+  api-full:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: Dockerfile.full
+    ports: ["8001:8000"]
+    env_file: .env
+    environment:
+      PG_DSN: postgresql://trail:trail@db:5432/trail
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    volumes:
+      # 模型权重不进镜像，挂只读卷；本机没有就先跑 python scripts/fetch_model.py
+      - ./data/models:/app/data/models:ro
+
 volumes:
   pgdata:

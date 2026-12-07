@@ -1,9 +1,36 @@
+# 完整镜像：含 torch + sentence-transformers，能直接建索引、跑检索与生成。
+#
+# 镜像里不放模型权重（两个 bge 模型各 2.2GB，塞进镜像只会让拉取变成折磨）：
+#   data/models/bge-m3、data/models/bge-reranker-v2-m3 先在本机跑 scripts/fetch_model.py 落盘，
+#   再由 compose 以只读卷挂到 /app/data/models；没有卷时程序会退回 hf-mirror 在线拉取。
+#
+# 构建：docker build -f Dockerfile.full -t trail-rag:full .
 FROM python:3.11-slim
-ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 TZ=Asia/Shanghai
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    TZ=Asia/Shanghai \
+    HF_HOME=/app/.hf \
+    TOKENIZERS_PARALLELISM=false
+
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev gcc curl && rm -rf /var/lib/apt/lists/*
+
+# libgomp1 是 torch 的运行时依赖，libpq5 给 psycopg 用；gcc 只在编译源码时需要，这里不装
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libgomp1 libpq5 curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+# torch 单独一层：CPU 轮子约 200MB，改依赖时不必重下 CUDA 版
+RUN pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+
 COPY requirements.txt .
-RUN pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt
+RUN pip install -r requirements.txt
+
 COPY . .
+
 EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8000/api/health || exit 1
+
 CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

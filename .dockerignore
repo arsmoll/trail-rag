@@ -9,3 +9,7 @@ results
 .huggingface
 *.log
 .env
+
+data/models
+.hf
+docs/shots/demo_raw

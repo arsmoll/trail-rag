@@ -44,3 +44,6 @@ logs_api_*.err
 _citest/
 docs/shots/demo_raw/
 !results/C4_run10_gen86.json
+
+logs_build_*.err
+logs_build_*.log
