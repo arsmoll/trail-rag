@@ -62,12 +62,6 @@ def number(text: str) -> float | None:
     return float(m.group(1)) if m else None
 
 
-def litres(text: str) -> float | None:
-    """容量单元格，如 "20 L" / "20-35 L"（多档取上限并保留原文另存于 model）。"""
-    nums = re.findall(r"(\d+(?:\.\d+)?)\s*L\b", text, re.I)
-    return float(nums[-1]) if nums else None
-
-
 # 商品页规格区：<h4>R Value</h4><ul><li>4.1</li></ul>
 R_VALUE_RE = re.compile(r"<h4>\s*R\s*Value\s*</h4>\s*<ul>\s*<li>\s*([0-9.]+)\s*</li>", re.I)
 TODAY = time.strftime("%Y-%m-%d")
@@ -171,42 +165,6 @@ def sleeping_pad_rows(products: list[dict]) -> list[dict]:
     return rows
 
 
-def backpack_rows(products: list[dict]) -> list[dict]:
-    """背包：容量(升)与整件重量；尺码/背长不同则分行，与睡袋同口径。"""
-    rows = []
-    for p in products:
-        if p["product_type"] != "Backpacks":
-            continue
-        parser = TableParser()
-        parser.feed(p["body_html"] or "")
-        for table in parser.tables:
-            if not table:
-                continue
-            header = [re.sub(r"[()]", "", h) for h in table[0]]
-            if "Weight" not in header:
-                continue
-            vol_key = next((h for h in header if h.startswith("Volume")), None)
-            if vol_key is None:
-                continue
-            idx = {name: header.index(name) for name in header}
-            for cells in table[1:]:
-                if len(cells) < len(header):
-                    continue
-                weight = number(cells[idx["Weight"]])
-                vol = litres(cells[idx[vol_key]])
-                if weight is None and vol is None:
-                    continue
-                rows.append({
-                    "category": "backpack", "brand": "Sea to Summit",
-                    "model": f"{p['title']} {cells[0]}".strip(),
-                    "weight_g": weight, "fill_weight_g": None, "waterproof_mm": None,
-                    "breathability_g": None, "comfort_temp_c": None, "limit_temp_c": None,
-                    "capacity_l": vol, "r_value": None,
-                    "test_standard": "未标", "evidence_type": "品牌官方商品页公开参数",
-                    "source_url": f"{BASE}/products/{p['handle']}", "updated_at": TODAY,
-                })
-    return rows
-
 
 def main() -> None:
     offline = "--from-snapshot" in sys.argv
@@ -218,15 +176,15 @@ def main() -> None:
         products = {
             "sleeping-bags": fetch_collection("sleeping-bags"),
             "sleeping-pads": fetch_collection("sleeping-pads"),
-            # 官网没有 backpacks 合集；背包在 Luggage & Packs 里，按 product_type 过滤
-            "backpacks": fetch_collection("luggage-and-packs"),
+            # 官网 Luggage & Packs 合集里已没有 product_type=Backpacks 的产品（只剩驮包/干袋），
+            # 另一品牌公开页只有含包装的运输重量（60L 标 8000g/10000g），不满足"只用页面明确标称"，
+            # 因此不采集背包，表里的背包行仍是自有装备。
         }
         RAW.write_text(json.dumps(products, ensure_ascii=False, indent=2), encoding="utf-8")
 
     rows = (
         sleeping_bag_rows(products.get("sleeping-bags", []))
         + sleeping_pad_rows(products.get("sleeping-pads", []))
-        + backpack_rows(products.get("backpacks", []))
     )
     # 同型号重复只保留第一次；任何重复都应暴露给报告，而非静默制造“更多行”。
     unique = {}
