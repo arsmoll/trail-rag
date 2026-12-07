@@ -8,6 +8,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+import sys
 import time
 from html.parser import HTMLParser
 from pathlib import Path
@@ -61,17 +62,38 @@ def number(text: str) -> float | None:
     return float(m.group(1)) if m else None
 
 
+def litres(text: str) -> float | None:
+    """容量单元格，如 "20 L" / "20-35 L"（多档取上限并保留原文另存于 model）。"""
+    nums = re.findall(r"(\d+(?:\.\d+)?)\s*L\b", text, re.I)
+    return float(nums[-1]) if nums else None
+
+
+# 商品页规格区：<h4>R Value</h4><ul><li>4.1</li></ul>
+R_VALUE_RE = re.compile(r"<h4>\s*R\s*Value\s*</h4>\s*<ul>\s*<li>\s*([0-9.]+)\s*</li>", re.I)
+TODAY = time.strftime("%Y-%m-%d")
+
+
 def fetch_collection(collection: str) -> list[dict]:
+    """按页拉取公开 products.json；遇到 429 退避重试，不静默返回空列表。"""
     products: list[dict] = []
     for page in range(1, 20):
         url = f"{BASE}/collections/{collection}/products.json?limit=250&page={page}"
-        r = requests.get(url, timeout=40)
-        r.raise_for_status()
+        for attempt in range(5):
+            r = requests.get(url, timeout=40, headers={"User-Agent": "Mozilla/5.0"})
+            if r.status_code == 429:
+                wait = 15 * (attempt + 1)
+                print(f"[429] {collection} page={page}，{wait}s 后重试")
+                time.sleep(wait)
+                continue
+            r.raise_for_status()
+            break
+        else:
+            raise RuntimeError(f"{collection} 连续 429，放弃；可用 --from-snapshot 复用本地快照")
         batch = r.json()["products"]
         products.extend(batch)
         if not batch:
             break
-        time.sleep(0.15)
+        time.sleep(1.0)
     return products
 
 
@@ -106,21 +128,24 @@ def sleeping_bag_rows(products: list[dict]) -> list[dict]:
                     "model": f"{p['title']} {variant}", "weight_g": weight,
                     "fill_weight_g": fill, "waterproof_mm": None,
                     "breathability_g": None, "comfort_temp_c": comfort,
-                    "limit_temp_c": limit, "capacity_l": None,
+                    "limit_temp_c": limit, "capacity_l": None, "r_value": None,
                     "test_standard": "ISO 23537（商品页标称）", "evidence_type": "品牌官方商品页公开参数",
-                    "source_url": f"{BASE}/products/{p['handle']}", "updated_at": "2026-12-03",
+                    "source_url": f"{BASE}/products/{p['handle']}", "updated_at": TODAY,
                 })
     return rows
 
 
 def sleeping_pad_rows(products: list[dict]) -> list[dict]:
-    """睡垫只采页面明确给出的整件重量；R 值不在当前 schema，不偷塞到其他列。"""
+    """睡垫：整件重量按尺码采；R 值只在商品页明确写 R Value 时采，不按厚度倒推。"""
     rows = []
     for p in products:
         if p["product_type"] != "Sleeping Pads":
             continue
+        body = p["body_html"] or ""
+        rm = R_VALUE_RE.search(body)
+        r_value = float(rm.group(1)) if rm else None
         parser = TableParser()
-        parser.feed(p["body_html"] or "")
+        parser.feed(body)
         for table in parser.tables:
             if not table:
                 continue
@@ -139,26 +164,77 @@ def sleeping_pad_rows(products: list[dict]) -> list[dict]:
                     "model": f"{p['title']} {cells[idx['Size']]}", "weight_g": weight,
                     "fill_weight_g": None, "waterproof_mm": None, "breathability_g": None,
                     "comfort_temp_c": None, "limit_temp_c": None, "capacity_l": None,
+                    "r_value": r_value,
                     "test_standard": "未标", "evidence_type": "品牌官方商品页公开参数",
-                    "source_url": f"{BASE}/products/{p['handle']}", "updated_at": "2026-12-03",
+                    "source_url": f"{BASE}/products/{p['handle']}", "updated_at": TODAY,
+                })
+    return rows
+
+
+def backpack_rows(products: list[dict]) -> list[dict]:
+    """背包：容量(升)与整件重量；尺码/背长不同则分行，与睡袋同口径。"""
+    rows = []
+    for p in products:
+        if p["product_type"] != "Backpacks":
+            continue
+        parser = TableParser()
+        parser.feed(p["body_html"] or "")
+        for table in parser.tables:
+            if not table:
+                continue
+            header = [re.sub(r"[()]", "", h) for h in table[0]]
+            if "Weight" not in header:
+                continue
+            vol_key = next((h for h in header if h.startswith("Volume")), None)
+            if vol_key is None:
+                continue
+            idx = {name: header.index(name) for name in header}
+            for cells in table[1:]:
+                if len(cells) < len(header):
+                    continue
+                weight = number(cells[idx["Weight"]])
+                vol = litres(cells[idx[vol_key]])
+                if weight is None and vol is None:
+                    continue
+                rows.append({
+                    "category": "backpack", "brand": "Sea to Summit",
+                    "model": f"{p['title']} {cells[0]}".strip(),
+                    "weight_g": weight, "fill_weight_g": None, "waterproof_mm": None,
+                    "breathability_g": None, "comfort_temp_c": None, "limit_temp_c": None,
+                    "capacity_l": vol, "r_value": None,
+                    "test_standard": "未标", "evidence_type": "品牌官方商品页公开参数",
+                    "source_url": f"{BASE}/products/{p['handle']}", "updated_at": TODAY,
                 })
     return rows
 
 
 def main() -> None:
-    products = {
-        "sleeping-bags": fetch_collection("sleeping-bags"),
-        "sleeping-pads": fetch_collection("sleeping-pads"),
-    }
-    rows = sleeping_bag_rows(products["sleeping-bags"]) + sleeping_pad_rows(products["sleeping-pads"])
+    offline = "--from-snapshot" in sys.argv
+    if offline:
+        # 复用本地快照：数据仍来自官方商品页，只是不再重复请求（对方会 429）
+        products = json.loads(RAW.read_text(encoding="utf-8"))
+        print(f"[offline] 复用 {RAW.name}：{ {k: len(v) for k, v in products.items()} }")
+    else:
+        products = {
+            "sleeping-bags": fetch_collection("sleeping-bags"),
+            "sleeping-pads": fetch_collection("sleeping-pads"),
+            # 官网没有 backpacks 合集；背包在 Luggage & Packs 里，按 product_type 过滤
+            "backpacks": fetch_collection("luggage-and-packs"),
+        }
+        RAW.write_text(json.dumps(products, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    rows = (
+        sleeping_bag_rows(products.get("sleeping-bags", []))
+        + sleeping_pad_rows(products.get("sleeping-pads", []))
+        + backpack_rows(products.get("backpacks", []))
+    )
     # 同型号重复只保留第一次；任何重复都应暴露给报告，而非静默制造“更多行”。
     unique = {}
     for row in rows:
         unique.setdefault((row["brand"], row["model"], row["test_standard"]), row)
     rows = list(unique.values())
-    RAW.write_text(json.dumps(products, ensure_ascii=False, indent=2), encoding="utf-8")
     fields = ["category", "brand", "model", "weight_g", "fill_weight_g", "waterproof_mm",
-              "breathability_g", "comfort_temp_c", "limit_temp_c", "capacity_l",
+              "breathability_g", "comfort_temp_c", "limit_temp_c", "capacity_l", "r_value",
               "test_standard", "evidence_type", "source_url", "updated_at"]
     with OUT.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)

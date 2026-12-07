@@ -29,6 +29,8 @@ FIELDS: dict[str, tuple[str, str]] = {
     "comfort_temp_c": ("comfort_temp_c", "℃"),
     "limit_temp_c": ("limit_temp_c", "℃"),
     "capacity_l": ("capacity_l", "L"),
+    # 睡垫隔热值，厂商页标 R Value；没标就是 NULL，不用厚度/克重倒推
+    "r_value": ("r_value", ""),
 }
 
 ALIASES: dict[str, str] = {
@@ -38,6 +40,7 @@ ALIASES: dict[str, str] = {
     "充绒量": "fill_weight_g", "充绒": "fill_weight_g",
     "舒适温标": "comfort_temp_c", "极限温标": "limit_temp_c",
     "容量": "capacity_l", "升数": "capacity_l",
+    "r值": "r_value", "r 值": "r_value", "r-value": "r_value", "隔热值": "r_value",
 }
 
 OPS: dict[str, str] = {">=": ">=", "<=": "<=", ">": ">", "<": "<", "=": "="}
@@ -79,7 +82,7 @@ class SpecQuery:
 
 # 形如"防水15000""防水 15000mm 以上""15000 克"的片段
 _COND_RE = re.compile(
-    r"(?P<alias>防水指数|耐水压|防水|透湿指数|透湿|透气|舒适温标|极限温标|充绒量|充绒|容量|升数|克重|重量)"
+    r"(?P<alias>防水指数|耐水压|防水|透湿指数|透湿|透气|舒适温标|极限温标|充绒量|充绒|容量|升数|克重|重量|隔热值|R\s*-?\s*[Vv]alue|R\s*值)"
     r"\s*(?:为|是|有|达|达到)?\s*(?P<value>-?\d+(?:\.\d+)?)\s*"
     r"(?:mmH2O|mm|毫米|克|g|升|L|℃|度)?\s*"
     r"(?P<op>以上|以下|以内|及以上|及以下)?"
@@ -123,7 +126,10 @@ def parse_question(question: str) -> SpecQuery:
     """
     conds: list[Condition] = []
     for m in _COND_RE.finditer(question):
-        field_name = ALIASES[m.group("alias")]
+        raw = m.group("alias")
+        field_name = ALIASES.get(raw) or ALIASES.get(re.sub(r"\s+", "", raw).lower())
+        if field_name is None:
+            continue
         op_word = m.group("op")
         # 未写明"以上/以下"时按字段语义给默认值：防水/透气/容量越大越好，
         # 重量越小越好，温标单独处理（舒适温标取"不高于"）。
@@ -198,7 +204,8 @@ def query_specs(q: SpecQuery, cfg: Cfg | None = None) -> list[dict]:
 
     stmt = sql.SQL(
         "SELECT category, brand, model, weight_g, fill_weight_g, waterproof_mm, breathability_g,"
-        " comfort_temp_c, limit_temp_c, capacity_l, source_url, updated_at, test_standard, evidence_type"
+        " comfort_temp_c, limit_temp_c, capacity_l, r_value, source_url, updated_at,"
+        " test_standard, evidence_type"
         " FROM gear_specs"
     )
     if where:
@@ -216,12 +223,13 @@ def format_rows(rows: list[dict]) -> str:
     """把参数行格式化成可引用的文本，供生成器拼进上下文。"""
     if not rows:
         return ""
+    labels = {"r_value": "R值"}
     lines = []
     for r in rows:
         parts = [f"{r['brand']} {r['model']}（{r['category']}）"]
         for f, (col, unit) in FIELDS.items():
             if r.get(col) is not None:
-                parts.append(f"{col}={r[col]}{unit}")
+                parts.append(f"{labels.get(col, col)}={r[col]}{unit}")
         if r.get("test_standard"):
             parts.append(f"测试标准={r['test_standard']}")
         if r.get("evidence_type"):

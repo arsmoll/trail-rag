@@ -36,3 +36,17 @@ def test_sleeping_pad_only_weight_other_fields_null():
 def test_unrelated_product_type_not_collected():
     body = "<table><tr><th>Weight</th></tr><tr><td>1 g</td></tr></table>"
     assert sleeping_bag_rows([product(body, "Accessories")]) == []
+
+def test_sleeping_pad_r_value_only_when_declared():
+    body = """<h4>R Value</h4><ul><li>4.1</li></ul>
+    <table><tr><th>Size</th><th>Weight</th></tr><tr><td>Regular</td><td>470 g</td></tr></table>"""
+    row = sleeping_pad_rows([product(body, "Sleeping Pads")])[0]
+    assert row["r_value"] == 4.1
+    assert row["weight_g"] == 470  # R 值不影响重量列
+
+
+def test_sleeping_pad_without_r_value_stays_null():
+    body = """<table><tr><th>Size</th><th>Weight</th></tr>
+    <tr><td>Regular</td><td>395 g</td></tr></table>"""
+    row = sleeping_pad_rows([product(body, "Sleeping Pads")])[0]
+    assert row["r_value"] is None  # 页面没写 R 值就不推算

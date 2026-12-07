@@ -6,7 +6,7 @@
 
 > 仓库地址：<https://github.com/arsmoll/trail-rag>　｜　语料与评测集全部可复现，指标均为本机实测，未跑过的项目会显式标注为未验证。
 >
-> ![CI](https://github.com/arsmoll/trail-rag/actions/workflows/ci.yml/badge.svg)　测试只依赖 `requirements-core.txt`，不装 torch；GitHub Runner 上 100 项约 3 秒跑完，当前为 passing。
+> ![CI](https://github.com/arsmoll/trail-rag/actions/workflows/ci.yml/badge.svg)　测试只依赖 `requirements-core.txt`，不装 torch；GitHub Runner 上 104 项约 3 秒跑完，当前为 passing。
 
 ## 界面
 
@@ -29,13 +29,13 @@
 - Parent-Child 切块、bge-m3 向量、BM25、RRF、bge-reranker-v2-m3 重排。
 - DeepSeek API 生成，OpenAI 兼容协议；引用角标校验、失败改写、过重失败降级。
 - 双阈值拒答；未覆盖的路线、季节和设施不乱答。
-- 116 行参数表：模板 SQL、字段/操作符白名单、参数绑定，不走自由 Text-to-SQL。
+- 116 行参数表：模板 SQL、字段/操作符白名单、参数绑定，不走自由 Text-to-SQL；睡垫 R 值可查也可当数值条件筛选。
 - 型号别名、温度档与尺码定位；充绒量与整件重量分列，JIS/ISO 标准随答案返回。
 - 多轮查询改写：最近 3 轮，改写问 + 原问双路检索，失败回退原问。
 - FastAPI 同步问答与 SSE，证据卡片、引用定位、拒答原因、多轮对话。
 - Redis 精确缓存 + pgvector 语义缓存，filters 与历史隔离，命中显示相似度。
 - Trace 查询与记录回放；128 题六类分层评测；C0–C4 七档消融。
-- 100 个单元/契约测试。
+- 104 个单元/契约测试。
 
 ## 快速开始
 
@@ -155,7 +155,7 @@ $env:PYTHONPATH="."
 .\.venv\Scripts\python.exe -m src.eval.run_eval --config C4 --only-types spec --out results/spec24_v1.json
 .\.venv\Scripts\python.exe -m src.eval.run_eval --config C4 --only-types colloquial --by-type --out results/colloquial18_v3.json
 .\.venv\Scripts\python.exe scripts\combine_eval_results.py
-.\.venv\Scripts\python.exe -m pytest tests -q   # 100 passed
+.\.venv\Scripts\python.exe -m pytest tests -q   # 104 passed
 ```
 
 消融脚本与报告：`scripts/run_ablation.py`、`scripts/ablation_report.py`、`results/ablation_*.json`。
@@ -164,12 +164,22 @@ $env:PYTHONPATH="."
 
 公开新增数据来自 Sea to Summit 官方商品站公开 JSON，与商品页规格表同源。采集器区分 Weight/Packed Weight、充绒量/总重、ISO Comfort/Lower，保留原始快照。
 
+睡垫的 R 值单独成列：只采商品页规格区里明确写出的 `R Value`，没写就留空，不用厚度或克重倒推。116 行里 41 行睡垫有官方 R 值，覆盖 Ether Light XR（4.1）、Ultralight XR（3.6）、Ether Light XR Pro（7.4）、Camp Plus（5.3）、Comfort Deluxe（7.7）等型号。
+
 ```powershell
-.\.venv\Scripts\python.exe scripts\fetch_public_specs.py
+.\.venv\Scripts\python.exe scripts\fetch_public_specs.py            # 联网采集
+.\.venv\Scripts\python.exe scripts\fetch_public_specs.py --from-snapshot   # 用本地快照重放
 .\.venv\Scripts\python.exe -m src.index.build_index
 ```
 
-当前 116 行中睡眠系统占大多数，**数量达标不等于全品类覆盖**。睡垫 R 值尚无 schema 列，未偷塞到温标字段。
+问法示例（都走参数表模板 SQL，不经过 LLM）：
+
+```powershell
+.\.venv\Scripts\python.exe -m src.retrieval.spec_router "Ether Light XR Pro 的 R 值是多少"
+.\.venv\Scripts\python.exe -m src.retrieval.spec_router "R值4以上的睡垫"
+```
+
+当前 116 行仍以睡眠系统为主：睡袋 70、睡垫 43、自有装备 3。**数量达标不等于全品类覆盖**；背包只有 1 行自有数据，官网 Luggage & Packs 合集的 `products.json` 在采集时被对方限流（429），补齐代码已写好（`backpack_rows`），数据待限流解除后重跑采集。
 
 ## 缓存实测
 

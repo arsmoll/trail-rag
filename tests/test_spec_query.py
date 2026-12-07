@@ -190,3 +190,16 @@ def test_format_rows_includes_units_and_source():
     assert "weight_g=430g" in text
     assert "comfort_temp_c" not in text  # 空值不该出现
     assert "https://example.com/x" in text
+
+def test_parse_r_value_condition():
+    q = parse_question("R值4以上的睡垫")
+    assert q.category == "sleeping_pad"
+    assert len(q.conditions) == 1
+    c = q.conditions[0]
+    assert (c.field, c.op, c.value) == ("r_value", ">=", 4.0)
+
+
+def test_format_rows_shows_r_value():
+    text = format_rows([{"brand": "Sea to Summit", "model": "Ether Light XR", "category": "sleeping_pad",
+                         "weight_g": 470, "r_value": 4.1, "source_url": "https://example.com/p"}])
+    assert "R值=4.1" in text

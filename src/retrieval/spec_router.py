@@ -54,7 +54,7 @@ def answer_from_specs(question: str) -> str | None:
         labels = {"weight_g": "整件重量", "fill_weight_g": "充绒量",
                   "waterproof_mm": "防水指数", "breathability_g": "透湿指数",
                   "comfort_temp_c": "舒适温标", "limit_temp_c": "极限温标",
-                  "capacity_l": "容量"}
+                  "capacity_l": "容量", "r_value": "R 值"}
         missing = "、".join(labels[f] for f in sorted(asked))
         return ("参数表有对应装备，但未记录" + missing + "，因此不能给出该数值。\n"
                 "已记录的其他参数如下：\n" + format_rows(rows))
