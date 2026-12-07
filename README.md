@@ -18,6 +18,12 @@
 
 第三张是被问到“格聂八月带舒适温标5℃的睡袋够不够”时点开的证据原文：答案里每个结论都能落回这段实测记录，末尾还会说明“资料里没有记录该睡袋的实测温标”。
 
+## 演示
+
+![TrailRAG 演示](docs/shots/demo.gif)
+
+17 秒 GIF 是 2 倍速，[原始时长 MP4（35 秒，0.4MB）](docs/shots/demo.mp4)。录制脚本 `scripts/record_demo.py` 驱动无头 Edge 真实提问两次：先问判断类问题（走语料、带引用角标），点开证据卡回到原文，再问参数类问题（走结构化参数表，返回重量、充填量、温标与 ISO 标准）。录制前清空 Redis 与 pgvector 两级缓存，等待过程没有剪辑掉。
+
 ## 已实现
 
 - Parent-Child 切块、bge-m3 向量、BM25、RRF、bge-reranker-v2-m3 重排。

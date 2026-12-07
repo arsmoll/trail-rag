@@ -42,3 +42,4 @@ Thumbs.db
 logs_api_*.out
 logs_api_*.err
 _citest/
+docs/shots/demo_raw/
