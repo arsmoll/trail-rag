@@ -203,3 +203,38 @@ def test_format_rows_shows_r_value():
     text = format_rows([{"brand": "Sea to Summit", "model": "Ether Light XR", "category": "sleeping_pad",
                          "weight_g": 470, "r_value": 4.1, "source_url": "https://example.com/p"}])
     assert "R值=4.1" in text
+
+
+def test_parse_fill_power_chinese_word_order():
+    """'1000 蓬以上' 是数字在前的口语说法，要归一成蓬松度条件。"""
+    q = parse_question("1000 蓬以上的羽绒服")
+    assert q.category == "down_jacket"
+    assert len(q.conditions) == 1
+    c = q.conditions[0]
+    assert (c.field, c.op, c.value) == ("fill_power", ">=", 1000.0)
+
+
+def test_parse_fill_power_fp_suffix():
+    q = parse_question("800FP 以上的羽绒服")
+    c = q.conditions[0]
+    assert (c.field, c.op, c.value) == ("fill_power", ">=", 800.0)
+
+
+def test_model_alias_prefers_longest_match():
+    """表里同时有 alpine 与 mythic alpine light，必须命中更长的那个。"""
+    q = parse_question("Rab Mythic Alpine Light 多重")
+    assert q.model == "Mythic Alpine Light Down Jacket"
+
+
+def test_rab_jackets_in_gear_specs():
+    """Rab 羽绒服必须真的在参数表里，且重量/充绒量/蓬松度三项齐全。"""
+    import csv
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "data" / "structured" / "gear_specs.csv"
+    rows = [r for r in csv.DictReader(path.open(encoding="utf-8-sig"))
+            if r["brand"] == "Rab" and r["category"] == "down_jacket"]
+    assert len(rows) >= 8
+    mythic_g = next(r for r in rows if r["model"] == "Mythic G Down Jacket")
+    assert (mythic_g["weight_g"], mythic_g["fill_weight_g"], mythic_g["fill_power"]) == ("277", "127", "1000")
+    assert all(r["source_url"].startswith("https://rab.equipment/") for r in rows)

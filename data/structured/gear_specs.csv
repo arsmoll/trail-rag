@@ -1,117 +1,125 @@
-﻿category,brand,model,weight_g,fill_weight_g,waterproof_mm,breathability_g,comfort_temp_c,limit_temp_c,capacity_l,r_value,test_standard,evidence_type,source_url,updated_at
-shoes,安踏,KAI 1 黑武士,330,,,,,,,,未标,官方标称（识货商品页）,http://m.shihuo.cn/page/supplierList/453892204?id=3833142&sku_id=453892204,2026-12-03
-shell_jacket,伯希和,山野经典 3.0,,,37000,23000,,,,,日标JIS,同型号公开标称（本人吊牌与水洗标已丢失，批次未复核）,https://item.jd.com/product/orQbrOZa4oPC0M9QEwx1pQ.html,2026-12-03
-sleeping_bag,北极狼,具体型号未确认,,1050,,,5.0,-20.0,,,厂商标称（非EN13537）,本人实物吊牌,local://self/gn-gear-01,2026-12-03
-backpack,玛丁图,70L（货号未确认）,,,,,,,70.0,,未标,本人口述（容量）,local://self/gn-gear-02,2026-12-03
-sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 45°F / Regular,363.0,150.0,,,11.0,7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 45°F / Long,387.0,172.0,,,11.0,7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 30°F / Regular,493.0,265.0,,,4.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 30°F / Long,536.0,305.0,,,4.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 15°F / Regular,730.0,480.0,,,-2.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 15°F / Long,786.0,540.0,,,-2.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 15°F / Double,1543.0,985.0,,,-2.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 0°F / Regular,1113.0,840.0,,,-10.0,-18.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 0°F / Long,1204.0,945.0,,,-10.0,-18.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Pro Down Sleeping Bag 30°F / Regular,619.0,310.0,,,3.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-pro-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Pro Down Sleeping Bag 30°F / Long,672.0,356.0,,,3.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-pro-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Pro Down Sleeping Bag 15°F / Regular,784.0,480.0,,,-3.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-pro-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Pro Down Sleeping Bag 15°F / Long,861.0,504.0,,,-3.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-pro-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 30°F / Short,1227.0,743.0,,,2.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 30°F / Regular,1391.0,850.0,,,2.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 30°F / Regular Wide,1550.0,955.0,,,2.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 30°F / Long,1563.0,955.0,,,2.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 15°F / Short,1674.0,1200.0,,,-4.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 15°F / Regular,1914.0,1400.0,,,-4.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 15°F / Regular Wide,2135.0,1500.0,,,-4.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 15°F / Long,2140.0,1500.0,,,-4.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 45°F / Regular,382.0,200.0,,,7.0,4.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 45°F / Long,432.0,230.0,,,7.0,4.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 30°F / Regular,584.0,375.0,,,-1.0,-7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 30°F / Long,639.0,430.0,,,-1.0,-7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 15°F / Regular,930.0,685.0,,,-9.0,-15.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 15°F / Long,1027.0,780.0,,,-9.0,-15.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Hamelin Synthetic Sleeping Bag 30°F / Regular,1124.0,710.0,,,3.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Hamelin Synthetic Sleeping Bag 30°F / Long,1263.0,805.0,,,3.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Hamelin Synthetic Sleeping Bag 15°F / Regular,1626.0,1210.0,,,-3.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Hamelin Synthetic Sleeping Bag 15°F / Long,1837.0,1375.0,,,-3.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 30°F / Short,770.0,384.0,,,2.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 30°F / Regular,820.0,411.0,,,2.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 30°F / Regular Wide,890.0,460.0,,,2.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 30°F / Long,910.0,469.0,,,2.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 15°F / Short,1080.0,664.0,,,-5.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 15°F / Regular,1160.0,715.0,,,-5.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 15°F / Regular Wide,1260.0,798.0,,,-5.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 15°F / Long,1290.0,814.0,,,-5.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Hamelin Women's Synthetic Sleeping Bag 30°F / Regular,1447.0,1070.0,,,-1.0,-8.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-womens-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Hamelin Women's Synthetic Sleeping Bag 30°F / Long,1645.0,1220.0,,,-1.0,-8.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-womens-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Hamelin Women's Synthetic Sleeping Bag 15°F / Regular,2015.0,1620.0,,,-9.0,-16.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-womens-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Hamelin Women's Synthetic Sleeping Bag 15°F / Long,2290.0,1866.0,,,-9.0,-16.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-womens-synthetic-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Ember Down Quilt 45°F / Regular,423.0,,,,11.0,7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-ember-down-quilt,2026-12-07
-sleeping_bag,Sea to Summit,Ember Down Quilt 45°F / Long,486.0,,,,11.0,7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-ember-down-quilt,2026-12-07
-sleeping_bag,Sea to Summit,Ember Down Quilt 30°F / Regular,544.0,,,,4.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-ember-down-quilt,2026-12-07
-sleeping_bag,Sea to Summit,Ember Down Quilt 30°F / Long,619.0,,,,4.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-ember-down-quilt,2026-12-07
-sleeping_bag,Sea to Summit,Traveller Down Sleeping Bag 45°F / Regular,546.0,200.0,,,11.0,7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-traveller-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Traveller Down Sleeping Bag 45°F / Long,617.0,240.0,,,11.0,7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-traveller-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 30°F / Regular,1119.0,380.0,,,3.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 30°F / Long,1253.0,437.0,,,3.0,-1.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 15°F / Regular,1436.0,635.0,,,-3.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 15°F / Long,1611.0,735.0,,,-3.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 0°F / Regular,1895.0,1000.0,,,-11.0,-18.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 0°F / Long,2098.0,1163.0,,,-11.0,-18.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Basecamp Down Sleeping Bag 15°F / Regular,1823.0,750.0,,,-4.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/basecamp-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Basecamp Down Sleeping Bag 15°F / Long,2033.0,860.0,,,-4.0,-9.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/basecamp-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Women's Down Sleeping Bag 30°F / Regular,1239.0,556.0,,,-1.0,-11.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Women's Down Sleeping Bag 30°F / Long,1418.0,655.0,,,-1.0,-11.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Women's Down Sleeping Bag 15°F / Regular,1612.0,800.0,,,-9.0,-16.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Trek Women's Down Sleeping Bag 15°F / Long,1800.0,925.0,,,-9.0,-16.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Alpine Down Sleeping Bag -20°F / Regular,1459.0,1000.0,,,-19.0,-29.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/alpine-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Alpine Down Sleeping Bag -20°F / Long,1645.0,1135.0,,,-19.0,-29.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/alpine-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Tanami Down Comforter 45°F / Single,595.0,700.0,,,11.0,7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/tanami-down-comforter,2026-12-07
-sleeping_bag,Sea to Summit,Tanami Down Comforter 45°F / Queen,927.0,350.0,,,11.0,7.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/tanami-down-comforter,2026-12-07
-sleeping_bag,Sea to Summit,Ascent Women's Down Sleeping Bag 30°F / Regular,893.0,520.0,,,-1.0,-8.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/ascent-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Ascent Women's Down Sleeping Bag 30°F / Long,1002.0,580.0,,,-1.0,-8.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/ascent-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Ascent Women's Down Sleeping Bag 15°F / Regular,1251.0,720.0,,,-9.0,-15.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/ascent-womens-down-sleeping-bag,2026-12-07
-sleeping_bag,Sea to Summit,Ascent Women's Down Sleeping Bag 15°F / Long,1403.0,800.0,,,-9.0,-15.0,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/ascent-womens-down-sleeping-bag,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Small,445.0,,,,,,,4.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Regular,470.0,,,,,,,4.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Regular Rectangular Wide,605.0,,,,,,,4.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Large,605.0,,,,,,,4.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Large Rectangular,665.0,,,,,,,4.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ultralight XR Insulated Air Sleeping Pad Small,390.0,,,,,,,3.6,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-xr-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ultralight XR Insulated Air Sleeping Pad Regular,415.0,,,,,,,3.6,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-xr-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ultralight XR Insulated Air Sleeping Pad Large,530.0,,,,,,,3.6,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-xr-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Small,525.0,,,,,,,7.4,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Regular,560.0,,,,,,,7.4,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Regular Rectangular Wide,720.0,,,,,,,7.4,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Large,720.0,,,,,,,7.4,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Large Rectangular,790.0,,,,,,,7.4,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Pursuit Self Inflating Sleeping Pad Regular Contour,605.0,,,,,,,3.0,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Pursuit Self Inflating Sleeping Pad Regular Rectangular Wide,775.0,,,,,,,3.0,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Pursuit Self Inflating Sleeping Pad Large Contour,730.0,,,,,,,3.0,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Pursuit Self Inflating Sleeping Pad Large Rectangular Wide,1045.0,,,,,,,3.0,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad Regular,840.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad,2026-12-07
-sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad Regular Rectangular Wide,1080.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad,2026-12-07
-sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad Large,1050.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad,2026-12-07
-sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad Large Rectangular,1180.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad,2026-12-07
-sleeping_pad,Sea to Summit,Camp Plus Self Inflating Sleeping Pad Regular,1050.0,,,,,,,5.3,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-plus-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Camp Plus Self Inflating Sleeping Pad Regular Rectangular Wide,1370.0,,,,,,,5.3,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-plus-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Camp Plus Self Inflating Sleeping Pad Large,1295.0,,,,,,,5.3,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-plus-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Camp Plus Self Inflating Sleeping Pad Large Rectangular,1495.0,,,,,,,5.3,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-plus-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Pursuit Plus Self Inflating Sleeping Pad Regular Contour,805.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-plus-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Pursuit Plus Self Inflating Sleeping Pad Regular Rectangular Wide,1040.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-plus-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Pursuit Plus Self Inflating Sleeping Pad Large Contour,1000.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-plus-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Pursuit Plus Self Inflating Sleeping Pad Large Rectangular Wide,1410.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-plus-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Comfort Deluxe Self Inflating Sleeping Pad Regular Rectangular Wide,1895.0,,,,,,,7.7,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-deluxe-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Comfort Deluxe Self Inflating Sleeping Pad Large Rectangular Wide,2390.0,,,,,,,7.7,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-deluxe-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Comfort Deluxe Self Inflating Sleeping Pad Double,4060.0,,,,,,,7.7,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-deluxe-self-inflating-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Air Chair Regular,260.0,,,,,,,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/air-chair,2026-12-07
-sleeping_pad,Sea to Summit,Air Chair Large,270.0,,,,,,,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/air-chair,2026-12-07
-sleeping_pad,Sea to Summit,Ultralight Air Sleeping Pad Small,345.0,,,,,,,1.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ultralight Air Sleeping Pad Regular,395.0,,,,,,,1.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Ultralight Air Sleeping Pad Large,495.0,,,,,,,1.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-sleeping-pad,2026-12-07
-sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad - Past Season Regular,780.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad-past-season,2026-12-07
-sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad - Past Season Regular Rectangular Wide,1115.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad-past-season,2026-12-07
-sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad - Past Season Large,1020.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad-past-season,2026-12-07
-sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad - Past Season Large Rectangular,1180.0,,,,,,,4.2,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad-past-season,2026-12-07
-sleeping_pad,Sea to Summit,Comfort Plus Insulated Air Sleeping Pad (Past Season) Regular,845.0,,,,,,,4.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-plus-insulated-pad,2026-12-07
-sleeping_pad,Sea to Summit,Comfort Plus Insulated Air Sleeping Pad (Past Season) Large,1045.0,,,,,,,4.1,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-plus-insulated-pad,2026-12-07
+category,brand,model,weight_g,fill_weight_g,waterproof_mm,breathability_g,comfort_temp_c,limit_temp_c,capacity_l,r_value,fill_power,test_standard,evidence_type,source_url,updated_at
+backpack,玛丁图,70L（货号未确认）,,,,,,,70.0,,,未标,本人口述（容量）,local://self/gn-gear-02,2026-12-03
+down_jacket,Rab,Electron Pro Down Jacket,477,179,,,,,,,800,未标,官方标称（Rab 商品页 Features）,https://rab.equipment/us/mens-electron-pro-down-jacket,2026-12-07
+down_jacket,Rab,Glaceon Pro Down Jacket,584,,,,,,,,700,未标,官方标称（Rab 商品页 Features）,https://rab.equipment/us/mens-glaceon-pro-down-jacket,2026-12-07
+down_jacket,Rab,Mythic Alpine Down Jacket,313,140,,,,,,,900,未标,官方标称（Rab 商品页 Features）,https://rab.equipment/us/mythic-alpine-jacket,2026-12-07
+down_jacket,Rab,Mythic Alpine Light Down Jacket,252,80,,,,,,,900,未标,官方标称（Rab 商品页 Features）,https://rab.equipment/us/mythic-alpine-light-jacket,2026-12-07
+down_jacket,Rab,Mythic G Down Jacket,277,127,,,,,,,1000,未标,官方标称（Rab 商品页 Features）,https://rab.equipment/us/mens-mythic-g-down-jacket,2026-12-07
+down_jacket,Rab,Mythic Ultra Down Jacket,537,240,,,,,,,900,未标,官方标称（Rab 商品页 Features）,https://rab.equipment/us/mythic-ultra-jacket,2026-12-07
+down_jacket,Rab,Neutrino Pro Down Jacket,563,212,,,,,,,800,未标,官方标称（Rab 商品页 Features）,https://rab.equipment/us/mens-neutrino-pro-down-jacket,2026-12-07
+down_jacket,Rab,Positron Pro Down Jacket,788,279,,,,,,,800,未标,官方标称（Rab 商品页 Features）,https://rab.equipment/us/mens-positron-pro-down-jacket,2026-12-07
+shell_jacket,伯希和,山野经典 3.0,,,37000,23000,,,,,,日标JIS,同型号公开标称（本人吊牌与水洗标已丢失，批次未复核）,https://item.jd.com/product/orQbrOZa4oPC0M9QEwx1pQ.html,2026-12-03
+shoes,安踏,KAI 1 黑武士,330,,,,,,,,,未标,官方标称（识货商品页）,http://m.shihuo.cn/page/supplierList/453892204?id=3833142&sku_id=453892204,2026-12-03
+sleeping_bag,Sea to Summit,Alpine Down Sleeping Bag -20°F / Long,1645.0,1135.0,,,-19.0,-29.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/alpine-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Alpine Down Sleeping Bag -20°F / Regular,1459.0,1000.0,,,-19.0,-29.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/alpine-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Ascent Women's Down Sleeping Bag 15°F / Long,1403.0,800.0,,,-9.0,-15.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/ascent-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Ascent Women's Down Sleeping Bag 15°F / Regular,1251.0,720.0,,,-9.0,-15.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/ascent-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Ascent Women's Down Sleeping Bag 30°F / Long,1002.0,580.0,,,-1.0,-8.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/ascent-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Ascent Women's Down Sleeping Bag 30°F / Regular,893.0,520.0,,,-1.0,-8.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/ascent-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Basecamp Down Sleeping Bag 15°F / Long,2033.0,860.0,,,-4.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/basecamp-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Basecamp Down Sleeping Bag 15°F / Regular,1823.0,750.0,,,-4.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/basecamp-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 15°F / Long,2140.0,1500.0,,,-4.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 15°F / Regular,1914.0,1400.0,,,-4.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 15°F / Regular Wide,2135.0,1500.0,,,-4.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 15°F / Short,1674.0,1200.0,,,-4.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 30°F / Long,1563.0,955.0,,,2.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 30°F / Regular,1391.0,850.0,,,2.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 30°F / Regular Wide,1550.0,955.0,,,2.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Boab Synthetic Sleeping Bag 30°F / Short,1227.0,743.0,,,2.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/boab-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 15°F / Long,1290.0,814.0,,,-5.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 15°F / Regular,1160.0,715.0,,,-5.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 15°F / Regular Wide,1260.0,798.0,,,-5.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 15°F / Short,1080.0,664.0,,,-5.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 30°F / Long,910.0,469.0,,,2.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 30°F / Regular,820.0,411.0,,,2.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 30°F / Regular Wide,890.0,460.0,,,2.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Circuit Down Sleeping Bag 30°F / Short,770.0,384.0,,,2.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/circuit-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Ember Down Quilt 30°F / Long,619.0,,,,4.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-ember-down-quilt,2026-12-07
+sleeping_bag,Sea to Summit,Ember Down Quilt 30°F / Regular,544.0,,,,4.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-ember-down-quilt,2026-12-07
+sleeping_bag,Sea to Summit,Ember Down Quilt 45°F / Long,486.0,,,,11.0,7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-ember-down-quilt,2026-12-07
+sleeping_bag,Sea to Summit,Ember Down Quilt 45°F / Regular,423.0,,,,11.0,7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-ember-down-quilt,2026-12-07
+sleeping_bag,Sea to Summit,Hamelin Synthetic Sleeping Bag 15°F / Long,1837.0,1375.0,,,-3.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Hamelin Synthetic Sleeping Bag 15°F / Regular,1626.0,1210.0,,,-3.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Hamelin Synthetic Sleeping Bag 30°F / Long,1263.0,805.0,,,3.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Hamelin Synthetic Sleeping Bag 30°F / Regular,1124.0,710.0,,,3.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Hamelin Women's Synthetic Sleeping Bag 15°F / Long,2290.0,1866.0,,,-9.0,-16.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-womens-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Hamelin Women's Synthetic Sleeping Bag 15°F / Regular,2015.0,1620.0,,,-9.0,-16.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-womens-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Hamelin Women's Synthetic Sleeping Bag 30°F / Long,1645.0,1220.0,,,-1.0,-8.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-womens-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Hamelin Women's Synthetic Sleeping Bag 30°F / Regular,1447.0,1070.0,,,-1.0,-8.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/hamelin-womens-synthetic-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 0°F / Long,1204.0,945.0,,,-10.0,-18.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 0°F / Regular,1113.0,840.0,,,-10.0,-18.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 15°F / Double,1543.0,985.0,,,-2.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 15°F / Long,786.0,540.0,,,-2.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 15°F / Regular,730.0,480.0,,,-2.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 30°F / Long,536.0,305.0,,,4.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 30°F / Regular,493.0,265.0,,,4.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 45°F / Long,387.0,172.0,,,11.0,7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Down Sleeping Bag 45°F / Regular,363.0,150.0,,,11.0,7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Pro Down Sleeping Bag 15°F / Long,861.0,504.0,,,-3.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-pro-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Pro Down Sleeping Bag 15°F / Regular,784.0,480.0,,,-3.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-pro-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Pro Down Sleeping Bag 30°F / Long,672.0,356.0,,,3.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-pro-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Pro Down Sleeping Bag 30°F / Regular,619.0,310.0,,,3.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-pro-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 15°F / Long,1027.0,780.0,,,-9.0,-15.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 15°F / Regular,930.0,685.0,,,-9.0,-15.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 30°F / Long,639.0,430.0,,,-1.0,-7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 30°F / Regular,584.0,375.0,,,-1.0,-7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 45°F / Long,432.0,230.0,,,7.0,4.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Spark Women's Down Sleeping Bag 45°F / Regular,382.0,200.0,,,7.0,4.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/spark-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Tanami Down Comforter 45°F / Queen,927.0,350.0,,,11.0,7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/tanami-down-comforter,2026-12-07
+sleeping_bag,Sea to Summit,Tanami Down Comforter 45°F / Single,595.0,700.0,,,11.0,7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/tanami-down-comforter,2026-12-07
+sleeping_bag,Sea to Summit,Traveller Down Sleeping Bag 45°F / Long,617.0,240.0,,,11.0,7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-traveller-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Traveller Down Sleeping Bag 45°F / Regular,546.0,200.0,,,11.0,7.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/the-traveller-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 0°F / Long,2098.0,1163.0,,,-11.0,-18.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 0°F / Regular,1895.0,1000.0,,,-11.0,-18.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 15°F / Long,1611.0,735.0,,,-3.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 15°F / Regular,1436.0,635.0,,,-3.0,-9.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 30°F / Long,1253.0,437.0,,,3.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Down Sleeping Bag 30°F / Regular,1119.0,380.0,,,3.0,-1.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Women's Down Sleeping Bag 15°F / Long,1800.0,925.0,,,-9.0,-16.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Women's Down Sleeping Bag 15°F / Regular,1612.0,800.0,,,-9.0,-16.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Women's Down Sleeping Bag 30°F / Long,1418.0,655.0,,,-1.0,-11.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,Sea to Summit,Trek Women's Down Sleeping Bag 30°F / Regular,1239.0,556.0,,,-1.0,-11.0,,,,ISO 23537（商品页标称）,品牌官方商品页公开参数,https://seatosummit.com/products/trek-womens-down-sleeping-bag,2026-12-07
+sleeping_bag,北极狼,具体型号未确认,,1050,,,5.0,-20.0,,,,厂商标称（非EN13537）,本人实物吊牌,local://self/gn-gear-01,2026-12-03
+sleeping_pad,Sea to Summit,Air Chair Large,270.0,,,,,,,,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/air-chair,2026-12-07
+sleeping_pad,Sea to Summit,Air Chair Regular,260.0,,,,,,,,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/air-chair,2026-12-07
+sleeping_pad,Sea to Summit,Camp Plus Self Inflating Sleeping Pad Large,1295.0,,,,,,,5.3,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-plus-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Camp Plus Self Inflating Sleeping Pad Large Rectangular,1495.0,,,,,,,5.3,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-plus-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Camp Plus Self Inflating Sleeping Pad Regular,1050.0,,,,,,,5.3,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-plus-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Camp Plus Self Inflating Sleeping Pad Regular Rectangular Wide,1370.0,,,,,,,5.3,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-plus-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad - Past Season Large,1020.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad-past-season,2026-12-07
+sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad - Past Season Large Rectangular,1180.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad-past-season,2026-12-07
+sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad - Past Season Regular,780.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad-past-season,2026-12-07
+sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad - Past Season Regular Rectangular Wide,1115.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad-past-season,2026-12-07
+sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad Large,1050.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad,2026-12-07
+sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad Large Rectangular,1180.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad,2026-12-07
+sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad Regular,840.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad,2026-12-07
+sleeping_pad,Sea to Summit,Camp Self Inflating Sleeping Pad Regular Rectangular Wide,1080.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/camp-self-inflating-pad,2026-12-07
+sleeping_pad,Sea to Summit,Comfort Deluxe Self Inflating Sleeping Pad Double,4060.0,,,,,,,7.7,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-deluxe-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Comfort Deluxe Self Inflating Sleeping Pad Large Rectangular Wide,2390.0,,,,,,,7.7,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-deluxe-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Comfort Deluxe Self Inflating Sleeping Pad Regular Rectangular Wide,1895.0,,,,,,,7.7,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-deluxe-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Comfort Plus Insulated Air Sleeping Pad (Past Season) Large,1045.0,,,,,,,4.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-plus-insulated-pad,2026-12-07
+sleeping_pad,Sea to Summit,Comfort Plus Insulated Air Sleeping Pad (Past Season) Regular,845.0,,,,,,,4.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/comfort-plus-insulated-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Large,605.0,,,,,,,4.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Large Rectangular,665.0,,,,,,,4.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Regular,470.0,,,,,,,4.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Regular Rectangular Wide,605.0,,,,,,,4.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Insulated Air Sleeping Pad Small,445.0,,,,,,,4.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Large,720.0,,,,,,,7.4,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Large Rectangular,790.0,,,,,,,7.4,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Regular,560.0,,,,,,,7.4,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Regular Rectangular Wide,720.0,,,,,,,7.4,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ether Light XR Pro Insulated Air Sleeping Pad Small,525.0,,,,,,,7.4,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ether-light-xr-pro-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Pursuit Plus Self Inflating Sleeping Pad Large Contour,1000.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-plus-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Pursuit Plus Self Inflating Sleeping Pad Large Rectangular Wide,1410.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-plus-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Pursuit Plus Self Inflating Sleeping Pad Regular Contour,805.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-plus-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Pursuit Plus Self Inflating Sleeping Pad Regular Rectangular Wide,1040.0,,,,,,,4.2,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-plus-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Pursuit Self Inflating Sleeping Pad Large Contour,730.0,,,,,,,3.0,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Pursuit Self Inflating Sleeping Pad Large Rectangular Wide,1045.0,,,,,,,3.0,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Pursuit Self Inflating Sleeping Pad Regular Contour,605.0,,,,,,,3.0,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Pursuit Self Inflating Sleeping Pad Regular Rectangular Wide,775.0,,,,,,,3.0,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/pursuit-self-inflating-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ultralight Air Sleeping Pad Large,495.0,,,,,,,1.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ultralight Air Sleeping Pad Regular,395.0,,,,,,,1.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ultralight Air Sleeping Pad Small,345.0,,,,,,,1.1,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ultralight XR Insulated Air Sleeping Pad Large,530.0,,,,,,,3.6,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-xr-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ultralight XR Insulated Air Sleeping Pad Regular,415.0,,,,,,,3.6,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-xr-insulated-air-sleeping-pad,2026-12-07
+sleeping_pad,Sea to Summit,Ultralight XR Insulated Air Sleeping Pad Small,390.0,,,,,,,3.6,,未标,品牌官方商品页公开参数,https://seatosummit.com/products/ultralight-xr-insulated-air-sleeping-pad,2026-12-07

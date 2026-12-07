@@ -31,6 +31,8 @@ FIELDS: dict[str, tuple[str, str]] = {
     "capacity_l": ("capacity_l", "L"),
     # 睡垫隔热值，厂商页标 R Value；没标就是 NULL，不用厚度/克重倒推
     "r_value": ("r_value", ""),
+    # 羽绒服的蓬松度，厂商页标 XXFP；没标就是 NULL，不按充绒量估
+    "fill_power": ("fill_power", "FP"),
 }
 
 ALIASES: dict[str, str] = {
@@ -41,6 +43,10 @@ ALIASES: dict[str, str] = {
     "舒适温标": "comfort_temp_c", "极限温标": "limit_temp_c",
     "容量": "capacity_l", "升数": "capacity_l",
     "r值": "r_value", "r 值": "r_value", "r-value": "r_value", "隔热值": "r_value",
+    "蓬松度": "fill_power", "填充力": "fill_power", "fp": "fill_power",
+    # "1000 蓬以上" 是口语说法；单字"蓬"只在 _COND_RE 里跟着数字才生效，
+    # 这里的映射不会让"蓬"单独被当成"用户在问蓬松度"
+    "蓬": "fill_power",
 }
 
 OPS: dict[str, str] = {">=": ">=", "<=": "<=", ">": ">", "<": "<", "=": "="}
@@ -51,6 +57,7 @@ CATEGORIES: dict[str, str] = {
     "睡袋": "sleeping_bag", "睡垫": "sleeping_pad", "蛋巢": "sleeping_pad",
     "鞋": "shoes", "篮球鞋": "shoes", "登山鞋": "shoes",
     "背包": "backpack",
+    "羽绒服": "down_jacket", "羽绒衣": "down_jacket", "排骨羽绒": "down_jacket",
 }
 
 
@@ -82,7 +89,7 @@ class SpecQuery:
 
 # 形如"防水15000""防水 15000mm 以上""15000 克"的片段
 _COND_RE = re.compile(
-    r"(?P<alias>防水指数|耐水压|防水|透湿指数|透湿|透气|舒适温标|极限温标|充绒量|充绒|容量|升数|克重|重量|隔热值|R\s*-?\s*[Vv]alue|R\s*值)"
+    r"(?P<alias>防水指数|耐水压|防水|透湿指数|透湿|透气|舒适温标|极限温标|充绒量|充绒|容量|升数|克重|重量|蓬松度|填充力|蓬|隔热值|R\s*-?\s*[Vv]alue|R\s*值)"
     r"\s*(?:为|是|有|达|达到)?\s*(?P<value>-?\d+(?:\.\d+)?)\s*"
     r"(?:mmH2O|mm|毫米|克|g|升|L|℃|度)?\s*"
     r"(?P<op>以上|以下|以内|及以上|及以下)?"
@@ -109,6 +116,16 @@ MODEL_ALIASES: dict[str, str] = {
     "ultralight xr": "Ultralight XR Insulated Air Sleeping Pad",
     "pursuit": "Pursuit Self Inflating Sleeping Pad",
     "comfort deluxe": "Comfort Deluxe Self Inflating Sleeping Pad",
+    # Rab 羽绒服：长名写在短名前，否则 "mythic alpine" 会先把
+    # "mythic alpine light" 吃掉，给出错型号的重量
+    "mythic alpine light": "Mythic Alpine Light Down Jacket",
+    "mythic alpine": "Mythic Alpine Down Jacket",
+    "mythic ultra": "Mythic Ultra Down Jacket",
+    "mythic g": "Mythic G Down Jacket",
+    "electron pro": "Electron Pro Down Jacket",
+    "neutrino pro": "Neutrino Pro Down Jacket",
+    "positron pro": "Positron Pro Down Jacket",
+    "glaceon pro": "Glaceon Pro Down Jacket",
 }
 
 _VARIANT_RE = re.compile(
@@ -125,7 +142,10 @@ def parse_question(question: str) -> SpecQuery:
     只抽字面出现的字段与数值。
     """
     conds: list[Condition] = []
-    for m in _COND_RE.finditer(question):
+    # 口语里蓬松度常写成"1000 蓬以上"（数字在前），正规写成"蓬松度 1000"。
+    # 先统一成后者，免得为同一个字段维护两条正则。
+    normalized = re.sub(r"(\d+(?:\.\d+)?)\s*(?:蓬|FP|fp)(?![A-Za-z])\s*(以上|以下)?", r"蓬松度 \1 \2", question)
+    for m in _COND_RE.finditer(normalized):
         raw = m.group("alias")
         field_name = ALIASES.get(raw) or ALIASES.get(re.sub(r"\s+", "", raw).lower())
         if field_name is None:
@@ -152,10 +172,12 @@ def parse_question(question: str) -> SpecQuery:
             break
     model = None
     lowered = question.lower()
-    for word, m in MODEL_ALIASES.items():
-        if word.lower() in lowered:
-            model = m
-            break
+    # 取"命中的最长别名"，不是"第一个命中的别名"：
+    # 表里既有 "alpine"（Sea to Summit 睡袋），也有 "mythic alpine light"（Rab 羽绒服），
+    # 按字典顺序取第一个会把 "Rab Mythic Alpine Light 多重" 答成睡袋。
+    hits = [(word, m) for word, m in MODEL_ALIASES.items() if word.lower() in lowered]
+    if hits:
+        model = max(hits, key=lambda kv: len(kv[0]))[1]
     variant = None
     vm = _VARIANT_RE.search(question)
     if vm:
@@ -204,7 +226,7 @@ def query_specs(q: SpecQuery, cfg: Cfg | None = None) -> list[dict]:
 
     stmt = sql.SQL(
         "SELECT category, brand, model, weight_g, fill_weight_g, waterproof_mm, breathability_g,"
-        " comfort_temp_c, limit_temp_c, capacity_l, r_value, source_url, updated_at,"
+        " comfort_temp_c, limit_temp_c, capacity_l, r_value, fill_power, source_url, updated_at,"
         " test_standard, evidence_type"
         " FROM gear_specs"
     )
@@ -223,7 +245,7 @@ def format_rows(rows: list[dict]) -> str:
     """把参数行格式化成可引用的文本，供生成器拼进上下文。"""
     if not rows:
         return ""
-    labels = {"r_value": "R值"}
+    labels = {"r_value": "R值", "fill_power": "蓬松度"}
     lines = []
     for r in rows:
         parts = [f"{r['brand']} {r['model']}（{r['category']}）"]

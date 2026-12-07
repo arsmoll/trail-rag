@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS gear_specs (
   capacity_l       NUMERIC(4,1),
   -- 睡垫隔热值：厂商页明确标 R Value 才填，没标保持 NULL，不按克重或厚度推算
   r_value          NUMERIC(3,1),
+  -- 羽绒服蓬松度：厂商页明确标 800FP/1000FP 才填，没标保持 NULL，不按充绒量估
+  fill_power       INT,
   source_url       TEXT NOT NULL,
   updated_at       DATE NOT NULL,
   -- 测试标准与证据类型：同一件硬壳日标 JIS 与国标 GB 的防水/透湿可差一倍，

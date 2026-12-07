@@ -29,7 +29,7 @@
 - Parent-Child 切块、bge-m3 向量、BM25、RRF、bge-reranker-v2-m3 重排。
 - DeepSeek API 生成，OpenAI 兼容协议；引用角标校验、失败改写、过重失败降级。
 - 双阈值拒答；未覆盖的路线、季节和设施不乱答。
-- 116 行参数表：模板 SQL、字段/操作符白名单、参数绑定，不走自由 Text-to-SQL；睡垫 R 值可查也可当数值条件筛选。
+- 124 行参数表：模板 SQL、字段/操作符白名单、参数绑定，不走自由 Text-to-SQL；睡垫 R 值、羽绒服蓬松度可查也可当数值条件筛选。
 - 型号别名、温度档与尺码定位；充绒量与整件重量分列，JIS/ISO 标准随答案返回。
 - 多轮查询改写：最近 3 轮，改写问 + 原问双路检索，失败回退原问。
 - FastAPI 同步问答与 SSE，证据卡片、引用定位、拒答原因、多轮对话。
@@ -179,11 +179,14 @@ $env:PYTHONPATH="."
 
 公开新增数据来自 Sea to Summit 官方商品站公开 JSON，与商品页规格表同源。采集器区分 Weight/Packed Weight、充绒量/总重、ISO Comfort/Lower，保留原始快照。
 
-睡垫的 R 值单独成列：只采商品页规格区里明确写出的 `R Value`，没写就留空，不用厚度或克重倒推。116 行里 41 行睡垫有官方 R 值，覆盖 Ether Light XR（4.1）、Ultralight XR（3.6）、Ether Light XR Pro（7.4）、Camp Plus（5.3）、Comfort Deluxe（7.7）等型号。
+睡垫的 R 值单独成列：只采商品页规格区里明确写出的 `R Value`，没写就留空，不用厚度或克重倒推。124 行里 41 行睡垫有官方 R 值，覆盖 Ether Light XR（4.1）、Ultralight XR（3.6）、Ether Light XR Pro（7.4）、Camp Plus（5.3）、Comfort Deluxe（7.7）等型号。
+
+羽绒服的蓬松度同样单独成列（`fill_power`），只采商品页 Features 区写明的 `1000FP / 900FP`。8 件 Rab 羽绒服的整件重量、充绒量、蓬松度三项都取自 `rab.equipment` 对应商品页，逐行带 `source_url`，例：Mythic G 277g / 充绒 127g / 1000FP，Electron Pro 477g / 179g / 800FP。
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\fetch_public_specs.py            # 联网采集
 .\.venv\Scripts\python.exe scripts\fetch_public_specs.py --from-snapshot   # 用本地快照重放
+.\.venv\Scripts\python.exe scripts\fetch_rab_specs.py               # Rab 外套（顺站内商品链接爬一层）
 .\.venv\Scripts\python.exe -m src.index.build_index
 ```
 
@@ -192,11 +195,13 @@ $env:PYTHONPATH="."
 ```powershell
 .\.venv\Scripts\python.exe -m src.retrieval.spec_router "Ether Light XR Pro 的 R 值是多少"
 .\.venv\Scripts\python.exe -m src.retrieval.spec_router "R值4以上的睡垫"
+.\.venv\Scripts\python.exe -m src.retrieval.spec_router "1000 蓬以上的羽绒服"
+.\.venv\Scripts\python.exe -m src.retrieval.spec_router "Rab Electron Pro 的蓬松度和充绒量是多少"
 ```
 
-当前 116 行仍以睡眠系统为主：睡袋 70、睡垫 43、自有装备 3。**数量达标不等于全品类覆盖**。
+当前 124 行：睡袋 70、睡垫 43、羽绒服 8、自有装备 3（背包/冲锋衣/鞋各 1）。**数量达标不等于全品类覆盖**。
 
-背包只有 1 行自有数据，没有硬凑公开参数：Sea to Summit 官网的 Luggage & Packs 合集里已经没有任何 `product_type=Backpacks` 的产品（只剩驮包、干袋）；换一个品牌的公开页试过，其变体重量字段出现 60L 标 8000g / 10000g 这种明显含包装的运输重量，不满足本表"只用页面明确标称"的口径，因此宁缺不填。
+背包仍只有 1 行自有数据，没有硬凑：Sea to Summit 官网 Luggage & Packs 合集里已无 `product_type=Backpacks` 产品；Rab 官网是 Magento 站，没有 `/products.json`，分类页商品卡由 Algolia 前端渲染、sitemap 返回的是占位图，虽然单件商品页能打开并抓到重量，但枚举不到背包的商品链接（试了 exion/aeon/tensor/muon/latok 十余种 URL 形态全是 404）；换一个品牌试过，其变体重量出现 60L 标 8000g / 10000g 这种含包装的运输重量。三条都不满足"只用页面明确标称"，因此宁缺不填。
 
 ## 缓存实测
 

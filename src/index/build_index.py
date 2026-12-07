@@ -78,13 +78,15 @@ def _load_gear_specs(conn) -> int:
         cur.execute("ALTER TABLE gear_specs ADD COLUMN IF NOT EXISTS evidence_type TEXT")
         cur.execute("ALTER TABLE gear_specs ADD COLUMN IF NOT EXISTS fill_weight_g INT")
         cur.execute("ALTER TABLE gear_specs ADD COLUMN IF NOT EXISTS r_value NUMERIC(3,1)")
+        cur.execute("ALTER TABLE gear_specs ADD COLUMN IF NOT EXISTS fill_power INT")
         cur.execute(
             "CREATE UNIQUE INDEX IF NOT EXISTS gear_specs_uniq ON gear_specs"
             " (brand, model, category, COALESCE(test_standard, ''))"
         )
         cur.execute("TRUNCATE gear_specs RESTART IDENTITY")
         numeric_cols = ("weight_g", "fill_weight_g", "waterproof_mm", "breathability_g",
-                        "comfort_temp_c", "limit_temp_c", "capacity_l", "r_value")
+                        "comfort_temp_c", "limit_temp_c", "capacity_l", "r_value",
+                        "fill_power")
         for r in rows:
             # CSV 少写一个逗号会让后续列整体左移，报成"无法转换"却很难定位。
             # 这里先逐列校验，把出错的型号与列名直接抛出来。
@@ -101,8 +103,8 @@ def _load_gear_specs(conn) -> int:
             cur.execute(
                 "INSERT INTO gear_specs (category, brand, model, weight_g, waterproof_mm,"
                 " breathability_g, comfort_temp_c, limit_temp_c, capacity_l, source_url,"
-                " updated_at, test_standard, evidence_type, fill_weight_g, r_value)"
-                " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+                " updated_at, test_standard, evidence_type, fill_weight_g, r_value, fill_power)"
+                " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
                 (r["category"], r["brand"], r["model"], int(float(r["weight_g"] or 0)) or None,
                  int(float(r["waterproof_mm"] or 0)) or None,
                  int(float(r["breathability_g"] or 0)) or None,
@@ -112,7 +114,8 @@ def _load_gear_specs(conn) -> int:
                  r["source_url"], r["updated_at"],
                  r.get("test_standard") or None, r.get("evidence_type") or None,
                  int(float(r.get("fill_weight_g") or 0)) or None,
-                 float(r["r_value"]) if r.get("r_value") else None),
+                 float(r["r_value"]) if r.get("r_value") else None,
+                 int(float(r["fill_power"])) if r.get("fill_power") else None),
             )
     return len(rows)
 
